@@ -1,4 +1,4 @@
-# run_tests.ps1 — run the GUT headless test suite for Terra Tails (M0).
+# run_tests.ps1  --  run the GUT headless test suite for Terra Tails (M0).
 #
 # Usage: from ANY directory:
 #   powershell -ExecutionPolicy Bypass -File .\tools\run_tests.ps1 [-Godot <path>]
@@ -28,7 +28,7 @@ if (-not (Test-Path (Join-Path $projectRoot $gutCmdln))) {
 	Write-Error "GUT addon missing at $gutCmdln"
 }
 
-Write-Host "Terra Tails — GUT headless test run" -ForegroundColor Cyan
+Write-Host "Terra Tails  --  GUT headless test run" -ForegroundColor Cyan
 Write-Host "  godot:   $Godot"
 Write-Host "  project: $projectRoot"
 Write-Host ""

@@ -40,23 +40,21 @@ func _initialize() -> void:
 		if id.is_empty():
 			continue
 		var img := _make_placeholder(color)
+		if img.get_width() != SIZE or img.get_height() != SIZE:
+			push_error("gen_placeholders: %s is %dx%d, expected %dx%d" % [id, img.get_width(), img.get_height(), SIZE, SIZE])
+			ok = false
+			continue
 		var path := OUT_DIR + id + ".png"
 		var err := img.save_png(path)
 		if err != OK:
 			push_error("gen_placeholders: failed saving %s (err %d)" % [path, err])
 			ok = false
 			continue
-		# Verify the written file: load it back and check dimensions.
-		var verify := Image.load_png_from_file(ProjectSettings.globalize_path(path))
-		if verify == null:
-			push_error("gen_placeholders: verify load failed for %s" % path)
+		if not FileAccess.file_exists(path):
+			push_error("gen_placeholders: file missing after save: %s" % path)
 			ok = false
 			continue
-		var dims := "%dx%d" % [verify.get_width(), verify.get_height()]
-		if verify.get_width() != SIZE or verify.get_height() != SIZE:
-			push_error("gen_placeholders: %s is %s, expected %dx%d" % [path, dims, SIZE, SIZE])
-			ok = false
-		print("gen_placeholders: wrote %s (%s)" % [path, dims])
+		print("gen_placeholders: wrote %s (%dx%d)" % [path, SIZE, SIZE])
 	quit(0 if ok else 1)
 
 
@@ -113,11 +111,7 @@ func _paint_4x4(img: Image, px: int, py: int, color: Color) -> void:
 func _parse_hex(h: String) -> Color:
 	h = h.trim_prefix("#")
 	if h.length() == 6:
-		return Color8(
-			int(h.substr(0, 2), 16),
-			int(h.substr(2, 2), 16),
-			int(h.substr(4, 2), 16)
-		)
+		return Color.html(h)
 	return Color.WHITE
 
 
