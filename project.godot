@@ -1,0 +1,35 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly, because the parameters
+; can change between versions.
+;
+; For details on all available options, refer to the official documentation:
+; https://docs.godotengine.org/en/stable/classes/class_projectsettings.html
+
+config_version=5
+
+[application]
+
+config/name="Terra Tails"
+run/main_scene="res://scenes/main/Main.tscn"
+config/features=PackedStringArray("4.8", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameData="*res://autoload/game_data.gd"
+GameState="*res://autoload/game_state.gd"
+SaveManager="*res://autoload/save_manager.gd"
+Encounters="*res://autoload/encounters.gd"
+Audio="*res://autoload/audio.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/canvas_textures/default_texture_filter=0

@@ -1,0 +1,111 @@
+## GameState — the mutable, player-owned world state: party, box, bag, flags.
+##
+## Creature instance shape (documented contract, used by saves and battle):
+##   {
+##     "species_id": String,   # key into GameData.species
+##     "level": int,           # 1..100
+##     "xp": int,              # cumulative XP toward the NEXT level
+##     "hp": int,              # current HP (1..max_hp)
+##     "stats": {              # derived at creation via StatCalc
+##       "hp": int, "atk": int, "def": int,
+##       "spa": int, "spd": int, "spe": int
+##     },
+##     "moves": Array[String], # move ids currently known (ordered)
+##     "max_hp": int
+##   }
+extends Node
+
+const MAX_PARTY := 6
+const BOX_SIZE := 60
+
+var party: Array = []
+var box: Array = []
+var bag: Dictionary = {}
+var flags: Dictionary = {}
+var dex_seen: Array[String] = []
+var dex_caught: Array[String] = []
+
+
+## Wipe all state and start a fresh game.
+func new_game() -> void:
+	party.clear()
+	box.clear()
+	bag.clear()
+	flags.clear()
+	dex_seen.clear()
+	dex_caught.clear()
+
+
+## Add a creature instance to the party. Returns true on success.
+## Party is capped at MAX_PARTY; refuses to overflow (caller should box).
+func add_to_party(creature: Dictionary) -> bool:
+	if party.size() >= MAX_PARTY:
+		push_warning("GameState.add_to_party: party full (max %d)" % MAX_PARTY)
+		return false
+	party.append(creature)
+	return true
+
+
+## Move the whole party into the box, if there is room. Returns true if the
+## party was evacuated; false if the box lacks space (nothing is moved).
+func move_party_to_box() -> bool:
+	var needed := party.size()
+	if box.size() + needed > BOX_SIZE:
+		push_warning("GameState.move_party_to_box: box full (size %d + %d > %d)" % [box.size(), needed, BOX_SIZE])
+		return false
+	for c in party:
+		box.append(c)
+	party.clear()
+	return true
+
+
+## Fully restore HP and rebuild derived stats for every party member.
+func heal_party() -> void:
+	for i in party.size():
+		var c: Dictionary = party[i]
+		_rebuild_stats(c)
+		c["hp"] = int(c.get("max_hp", 1))
+
+
+## Build a fresh creature instance from species data at the given level.
+func make_creature(species_id: String, level: int) -> Dictionary:
+	var sp := GameData.get_species(species_id)
+	if sp.is_empty():
+		push_error("GameState.make_creature: unknown species '%s'" % species_id)
+		return {}
+	var base: Dictionary = sp.get("base_stats", {})
+	var c := {
+		"species_id": species_id,
+		"level": level,
+		"xp": 0,
+		"hp": 0,
+		"stats": {
+			"hp": StatCalc.hp_at_level(int(base.get("hp", 40)), level),
+			"atk": StatCalc.stat_at_level(int(base.get("atk", 40)), level),
+			"def": StatCalc.stat_at_level(int(base.get("def", 40)), level),
+			"spa": StatCalc.stat_at_level(int(base.get("spa", 40)), level),
+			"spd": StatCalc.stat_at_level(int(base.get("spd", 40)), level),
+			"spe": StatCalc.stat_at_level(int(base.get("spe", 40)), level),
+		},
+		"moves": (sp.get("learnset", [])),
+		"max_hp": 0,
+	}
+	c["max_hp"] = int(c["stats"]["hp"])
+	c["hp"] = int(c["max_hp"])
+	return c
+
+
+func _rebuild_stats(c: Dictionary) -> void:
+	var sp := GameData.get_species(str(c.get("species_id", "")))
+	if sp.is_empty():
+		return
+	var base: Dictionary = sp.get("base_stats", {})
+	var level := int(c.get("level", 1))
+	var stats: Dictionary = c.get("stats", {})
+	stats["hp"] = StatCalc.hp_at_level(int(base.get("hp", 40)), level)
+	stats["atk"] = StatCalc.stat_at_level(int(base.get("atk", 40)), level)
+	stats["def"] = StatCalc.stat_at_level(int(base.get("def", 40)), level)
+	stats["spa"] = StatCalc.stat_at_level(int(base.get("spa", 40)), level)
+	stats["spd"] = StatCalc.stat_at_level(int(base.get("spd", 40)), level)
+	stats["spe"] = StatCalc.stat_at_level(int(base.get("spe", 40)), level)
+	c["max_hp"] = int(stats["hp"])

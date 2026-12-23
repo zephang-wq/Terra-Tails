@@ -1,0 +1,13 @@
+{
+  "types": ["normal", "fire", "water", "grass", "electric", "steel", "rock", "ghost"],
+  "chart": {
+    "normal":   { "normal": 1, "fire": 1, "water": 1, "grass": 1, "electric": 1, "steel": 0.5, "rock": 1, "ghost": 0 },
+    "fire":     { "normal": 1, "fire": 0.5, "water": 0.5, "grass": 2, "electric": 1, "steel": 2, "rock": 0.5, "ghost": 1 },
+    "water":    { "normal": 1, "fire": 2, "water": 0.5, "grass": 0.5, "electric": 1, "steel": 1, "rock": 2, "ghost": 1 },
+    "grass":    { "normal": 1, "fire": 0.5, "water": 2, "grass": 0.5, "electric": 0.5, "steel": 0.5, "rock": 2, "ghost": 1 },
+    "electric": { "normal": 1, "fire": 1, "water": 2, "grass": 0.5, "electric": 0.5, "steel": 0, "rock": 1, "ghost": 1 },
+    "steel":    { "normal": 1, "fire": 0.5, "water": 1, "grass": 1, "electric": 0.5, "steel": 0.5, "rock": 2, "ghost": 1 },
+    "rock":     { "normal": 1, "fire": 2, "water": 1, "grass": 0, "electric": 2, "steel": 0.5, "rock": 0.5, "ghost": 1 },
+    "ghost":    { "normal": 0, "fire": 1, "water": 1, "grass": 1, "electric": 1, "steel": 1, "rock": 1, "ghost": 2 }
+  }
+}

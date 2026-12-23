@@ -1,0 +1,73 @@
+## Encounters — wild encounter tables and the step-based encounter roll.
+##
+## Zone entry shape:
+##   { "species_id": String, "weight": int, "level_min": int, "level_max": int }
+##
+## Step rule (documented): one roll happens every 2 steps; each roll is a 10%
+## chance to trigger an encounter in the current zone.
+extends Node
+
+const ROLL_EVERY_STEPS := 2
+const ROLL_CHANCE := 0.10
+
+var current_zone: String = ""
+var _steps := 0
+
+const ZONES := {
+	"seawall_route": [
+		{ "species_id": "tidepinch", "weight": 60, "level_min": 3, "level_max": 5 },
+		{ "species_id": "anvil_golem", "weight": 10, "level_min": 5, "level_max": 6 },
+	],
+	"saltgrass_marsh": [
+		{ "species_id": "marshwisp", "weight": 55, "level_min": 3, "level_max": 5 },
+		{ "species_id": "staticrat", "weight": 35, "level_min": 3, "level_max": 5 },
+	],
+}
+
+
+## Enter a zone (resets the step counter). Empty string clears it.
+func set_zone(zone: String) -> void:
+	current_zone = zone
+	_steps = 0
+
+
+## Get the raw zone table. Returns [] for unknown zones.
+func get_zone(zone: String) -> Array:
+	return (ZONES.get(zone, []))
+
+
+## Weighted roll of one entry from the zone (random level within range).
+## Returns a copy of the entry with "level" filled in, or {} if the zone is
+## unknown or empty.
+func roll_encounter(zone: String, rng: RandomNumberGenerator) -> Dictionary:
+	var table: Array = get_zone(zone)
+	if table.is_empty():
+		return {}
+	var total := 0
+	for e in table:
+		total += int(e.get("weight", 0))
+	if total <= 0:
+		return {}
+	var roll := rng.randi_range(1, total)
+	var picked: Dictionary = table[0]
+	for e in table:
+		roll -= int(e.get("weight", 0))
+		if roll <= 0:
+			picked = e
+			break
+	var out := picked.duplicate()
+	var lmin := int(picked.get("level_min", 1))
+	var lmax := int(picked.get("level_max", lmin))
+	out["level"] = rng.randi_range(lmin, max(lmin, lmax))
+	return out
+
+
+## Advance the step counter by 1. Returns true if this step triggered an
+## encounter (10% every 2 steps, per the documented rule above).
+func on_step() -> bool:
+	_steps += 1
+	if _steps % ROLL_EVERY_STEPS != 0:
+		return false
+	if current_zone.is_empty():
+		return false
+	return randf() < ROLL_CHANCE

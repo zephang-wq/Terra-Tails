@@ -1,0 +1,100 @@
+{
+  "species": [
+    {
+      "id": "cinderpup",
+      "name": "Cinderpup",
+      "types": ["fire"],
+      "base_stats": { "hp": 55, "atk": 58, "def": 50, "spa": 52, "spd": 48, "spe": 62 },
+      "catch_rate": 0.25,
+      "base_xp": 62,
+      "evolve": { "level": 16 },
+      "learnset": ["pounce", "flare_fang", "guard_up"],
+      "description": "A small ember-tailed pup that sniffs out kindling and sets its own playthings ablaze.",
+      "color": "#e8663c"
+    },
+    {
+      "id": "tidepinch",
+      "name": "Tidepinch",
+      "types": ["water"],
+      "base_stats": { "hp": 56, "atk": 52, "def": 56, "spa": 54, "spd": 50, "spe": 58 },
+      "catch_rate": 0.25,
+      "base_xp": 62,
+      "evolve": { "level": 16 },
+      "learnset": ["pounce", "bubble_jet", "guard_up"],
+      "description": "A briny pinch-crustacean that surfs the seawall breakers and spits brine in the eyes of rivals.",
+      "color": "#3f7fb5"
+    },
+    {
+      "id": "marshwisp",
+      "name": "Marshwisp",
+      "types": ["grass"],
+      "base_stats": { "hp": 54, "atk": 50, "def": 52, "spa": 58, "spd": 54, "spe": 56 },
+      "catch_rate": 0.25,
+      "base_xp": 62,
+      "evolve": { "level": 16 },
+      "learnset": ["pounce", "reed_slash", "guard_up"],
+      "description": "A glowing wisp of marsh-lichen that drifts over the saltgrass and hums when rain approaches.",
+      "color": "#7fae3f"
+    },
+    {
+      "id": "blazeclaw",
+      "name": "Blazeclaw",
+      "types": ["fire"],
+      "base_stats": { "hp": 68, "atk": 72, "def": 60, "spa": 66, "spd": 58, "spe": 74 },
+      "catch_rate": 0.15,
+      "base_xp": 130,
+      "evolve": null,
+      "learnset": ["flare_fang", "ember_rush", "anvil_strike", "guard_up"],
+      "description": "A clawed hound of living flame whose charge melts the dunes it runs across.",
+      "color": "#c93a2a"
+    },
+    {
+      "id": "brineshield",
+      "name": "Brineshield",
+      "types": ["water"],
+      "base_stats": { "hp": 70, "atk": 62, "def": 74, "spa": 64, "spd": 66, "spe": 66 },
+      "catch_rate": 0.15,
+      "base_xp": 130,
+      "evolve": null,
+      "learnset": ["bubble_jet", "tidal_slam", "guard_up"],
+      "description": "A banded crustacean armored in dried brine-plate, slamming foes under a wall of its own current.",
+      "color": "#2d6a9e"
+    },
+    {
+      "id": "reedstallion",
+      "name": "Reedstallion",
+      "types": ["grass"],
+      "base_stats": { "hp": 66, "atk": 64, "def": 62, "spa": 68, "spd": 64, "spe": 70 },
+      "catch_rate": 0.15,
+      "base_xp": 130,
+      "evolve": null,
+      "learnset": ["reed_slash", "gale_peck", "guard_up"],
+      "description": "A marsh-born stallion of woven reeds whose hooves part the water and its mane whips saltgrass.",
+      "color": "#5f8f2f"
+    },
+    {
+      "id": "staticrat",
+      "name": "Staticrat",
+      "types": ["electric"],
+      "base_stats": { "hp": 45, "atk": 50, "def": 42, "spa": 60, "spd": 45, "spe": 68 },
+      "catch_rate": 0.5,
+      "base_xp": 55,
+      "evolve": null,
+      "learnset": ["pounce", "static_nip", "guard_up"],
+      "description": "A crackling rodent that charges itself by rubbing its whiskers against dried kelp fronds.",
+      "color": "#d8c34a"
+    },
+    {
+      "id": "anvil_golem",
+      "name": "Anvil Golem",
+      "types": ["steel", "rock"],
+      "base_stats": { "hp": 65, "atk": 68, "def": 75, "spa": 40, "spd": 40, "spe": 42 },
+      "catch_rate": 0.2,
+      "base_xp": 80,
+      "evolve": null,
+      "learnset": ["anvil_strike", "guard_up"],
+      "description": "A slow colossus of scrap and boulders that walks the seawall, dropping anvil-shoulders at its prey.",
+      "color": "#6b7280"
+    }
+  ]
+}

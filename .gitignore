@@ -1,0 +1,7 @@
+# .godot/
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+desktop.ini
+*.log

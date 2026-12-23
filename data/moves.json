@@ -1,0 +1,114 @@
+{
+  "moves": [
+    {
+      "id": "pounce",
+    "name": "Pounce",
+    "type": "normal",
+    "category": "physical",
+    "power": 35,
+    "accuracy": 95,
+    "pp": 17,
+    "effect": "none",
+    "description": "A quick, unassuming leap into the foe. Reliable, if unremarkable."
+  },
+  {
+    "id": "flare_fang",
+    "name": "Flare Fang",
+    "type": "fire",
+    "category": "physical",
+    "power": 45,
+    "accuracy": 100,
+    "pp": 13,
+    "effect": "none",
+    "description": "Bites with a mouthful of licking flame, singeing the target."
+  },
+  {
+    "id": "bubble_jet",
+    "name": "Bubble Jet",
+    "type": "water",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 15,
+    "effect": "none",
+    "description": "Hurls a pressurized burst of brine that slams into the foe."
+  },
+  {
+    "id": "reed_slash",
+    "name": "Reed Slash",
+    "type": "grass",
+    "category": "physical",
+    "power": 45,
+    "accuracy": 100,
+    "pp": 13,
+    "effect": "none",
+    "description": "Whips a hardened stalk like a blade across the target."
+  },
+  {
+    "id": "static_nip",
+    "name": "Static Nip",
+    "type": "electric",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 15,
+    "effect": "none",
+    "description": "Nips with a crackling charge that stuns the senses."
+  },
+  {
+    "id": "anvil_strike",
+    "name": "Anvil Strike",
+    "type": "steel",
+    "category": "physical",
+    "power": 55,
+    "accuracy": 90,
+    "pp": 11,
+    "effect": "none",
+    "description": "Drives a dense shoulder of iron and stone straight into the foe."
+  },
+  {
+    "id": "ember_rush",
+    "name": "Ember Rush",
+    "type": "fire",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 10,
+    "effect": "none",
+    "description": "A blazing charge that smashes through anything in its path."
+  },
+  {
+    "id": "tidal_slam",
+    "name": "Tidal Slam",
+    "type": "water",
+    "category": "special",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 10,
+    "effect": "none",
+    "description": "Conjures a wall of seawater and drives it into the foe."
+  },
+  {
+    "id": "gale_peck",
+    "name": "Gale Peck",
+    "type": "grass",
+    "category": "special",
+    "power": 55,
+    "accuracy": 100,
+    "pp": 11,
+    "effect": "none",
+    "description": "A rapid beak strike whipped up into a cutting gust."
+  },
+  {
+    "id": "guard_up",
+    "name": "Guard Up",
+    "type": "normal",
+    "category": "status",
+    "power": null,
+    "accuracy": 100,
+    "pp": 15,
+    "effect": "def_up",
+    "description": "Tenses up, raising the user's defense for the rest of the battle."
+    }
+  ]
+}
