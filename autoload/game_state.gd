@@ -25,6 +25,10 @@ var flags: Dictionary = {}
 var dex_seen: Array[String] = []
 var dex_caught: Array[String] = []
 
+## Player overworld position (zone id + tile coordinate [x, y]).
+var player_zone := "portmery"
+var player_tile := Vector2i(16, 12)
+
 
 ## Wipe all state and start a fresh game.
 func new_game() -> void:
@@ -34,6 +38,8 @@ func new_game() -> void:
 	flags.clear()
 	dex_seen.clear()
 	dex_caught.clear()
+	player_zone = "portmery"
+	player_tile = Vector2i(16, 12)
 
 
 ## Add a creature instance to the party. Returns true on success.

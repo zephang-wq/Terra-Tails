@@ -1,0 +1,129 @@
+## DialogueBox — Black-style bottom dialogue panel (CanvasLayer).
+##
+## Shows lines one at a time; advance with E, Enter, Space, or Z.
+## Emits `closed` once the final line is dismissed. While open, the panel
+## swallows nothing — but the owning Main gates player input on `is_open()`.
+class_name DialogueBox
+extends CanvasLayer
+
+signal closed
+
+const ADVANCE_KEYS := [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_Z]
+
+var _name: Label
+var _text: Label
+var _arrow: Label
+var _tween: Tween
+
+var _open := false
+var _lines: Array[String] = []
+var _index := 0
+
+
+func _ready() -> void:
+	layer = 10
+
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+
+	var panel := Panel.new()
+	panel.position = Vector2(80, 470)
+	panel.size = Vector2(1120, 220)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.07, 0.12, 0.24, 0.96)
+	style.border_color = Color(0.72, 0.8, 0.95)
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(10)
+	panel.add_theme_stylebox_override("panel", style)
+	root.add_child(panel)
+
+	var vbox := VBoxContainer.new()
+	vbox.position = Vector2(18, 14)
+	vbox.size = Vector2(1084, 192)
+	vbox.add_theme_constant_override("separation", 6)
+	panel.add_child(vbox)
+
+	_name = Label.new()
+	_name.add_theme_font_size_override("font_size", 20)
+	_name.add_theme_color_override("font_color", Color(0.98, 0.87, 0.45))
+	vbox.add_child(_name)
+
+	_text = Label.new()
+	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_text.add_theme_font_size_override("font_size", 22)
+	_text.add_theme_color_override("font_color", Color(0.95, 0.96, 1.0))
+	vbox.add_child(_text)
+
+	_arrow = Label.new()
+	_arrow.text = "▼"
+	_arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_arrow.add_theme_font_size_override("font_size", 18)
+	_arrow.add_theme_color_override("font_color", Color(0.95, 0.96, 1.0))
+	_arrow.visible = false
+	vbox.add_child(_arrow)
+
+
+## Whether a dialogue is currently showing.
+func is_open() -> bool:
+	return _open
+
+
+## Present `lines` (one at a time). An empty `speaker` hides the name line.
+## With zero lines, closes immediately (emits `closed`).
+## Named `begin` because `show()` collides with CanvasLayer.show().
+func begin(speaker: String, lines: Array[String]) -> void:
+	# Rebuild element-by-element into a fresh typed array; a bare
+	# `.duplicate()`/assignment from an untyped source is rejected by
+	# Godot 4.8 when the target is Array[String].
+	var copy: Array[String] = []
+	for l in lines:
+		copy.append(str(l))
+	_lines = copy
+	_index = 0
+	_name.visible = not speaker.is_empty()
+	_name.text = speaker
+	_open = _lines.size() > 0
+	if _open:
+		_text.text = str(_lines[0])
+		_start_blink()
+		_arrow.visible = true
+	else:
+		_arrow.visible = false
+		closed.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _open:
+		return
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if k.keycode in ADVANCE_KEYS:
+		_advance()
+
+
+func _advance() -> void:
+	_index += 1
+	if _index >= _lines.size():
+		_open = false
+		_arrow.visible = false
+		_stop_blink()
+		closed.emit()
+	else:
+		_text.text = str(_lines[_index])
+
+
+func _start_blink() -> void:
+	_stop_blink()
+	_arrow.modulate.a = 1.0
+	_tween = create_tween()
+	_tween.set_loops()
+	_tween.tween_property(_arrow, "modulate:a", 0.25, 0.4)
+	_tween.tween_property(_arrow, "modulate:a", 1.0, 0.4)
+
+
+func _stop_blink() -> void:
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	_tween = null

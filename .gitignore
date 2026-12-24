@@ -1,4 +1,5 @@
 .godot/
+.godot_bak/
 *.tmp
 *.temp
 Thumbs.db

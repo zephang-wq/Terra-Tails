@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# run_tests.sh — run the GUT headless test suite for Terra Tails (M0).
+# run_tests.sh — run the GUT headless test suite for Terra Tails.
 #
 # Usage: from ANY directory:  tools/run_tests.sh [godot-exe]
 # - Resolves the project root relative to this script's location (tools/..).
+# - First runs `godot --headless --import` to build the .godot/ class cache
+#   (a fresh checkout has none; without it headless Godot silently exits 0
+#   running nothing, so a naive exit-code check reports a false PASS).
 # - Runs GUT via addons/gut/gut_cmdln.gd over res://tests with -gexit.
 # - Prints GUT's full summary; exits non-zero if any test fails.
 set -u
@@ -24,6 +27,18 @@ fi
 echo "Terra Tails — GUT headless test run"
 echo "  godot:   $GODOT"
 echo "  project: $PROJECT_ROOT"
+echo
+
+# Build the .godot class cache / imported resources first. A fresh checkout has
+# none, and headless Godot with no cache silently exits 0 without running the
+# script (autoloads never resolve) -- so we MUST import before trusting GUT's
+# exit code. --import may exit non-zero on import warnings; that is harmless.
+echo "Building class cache (godot --headless --import)..."
+"$GODOT" --headless --path "$PROJECT_ROOT" --import >/dev/null 2>&1
+IMPORT_CODE=$?
+if [ "$IMPORT_CODE" -ne 0 ]; then
+	echo "  note: --import exited $IMPORT_CODE (often just import warnings); continuing to GUT."
+fi
 echo
 
 "$GODOT" --headless --path "$PROJECT_ROOT" -s addons/gut/gut_cmdln.gd -- -gdir=tests -gexit

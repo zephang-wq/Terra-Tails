@@ -1,9 +1,12 @@
-# run_tests.ps1  --  run the GUT headless test suite for Terra Tails (M0).
+# run_tests.ps1  --  run the GUT headless test suite for Terra Tails.
 #
 # Usage: from ANY directory:
 #   powershell -ExecutionPolicy Bypass -File .\tools\run_tests.ps1 [-Godot <path>]
 #
 # - Resolves the project root relative to this script's location (tools/..).
+# - First runs `godot --headless --import` to build the .godot/ class cache
+#   (a fresh checkout has none; without it headless Godot silently exits 0
+#   running nothing, so a naive exit-code check reports a false PASS).
 # - Runs GUT via addons/gut/gut_cmdln.gd over res://tests with -gexit.
 # - Prints GUT's full summary; exits non-zero if any test fails.
 param(
@@ -31,6 +34,18 @@ if (-not (Test-Path (Join-Path $projectRoot $gutCmdln))) {
 Write-Host "Terra Tails  --  GUT headless test run" -ForegroundColor Cyan
 Write-Host "  godot:   $Godot"
 Write-Host "  project: $projectRoot"
+Write-Host ""
+
+# Build the .godot class cache / imported resources first. A fresh checkout has
+# none, and headless Godot with no cache silently exits 0 without running the
+# script (autoloads never resolve) -- so we MUST import before trusting GUT's
+# exit code. --import may exit non-zero on import warnings; that is harmless.
+Write-Host "Building class cache (godot --headless --import)..." -ForegroundColor DarkCyan
+& $Godot --headless --path $projectRoot --import
+$importCode = $LASTEXITCODE
+if ($importCode -ne 0) {
+	Write-Warning "--import exited $importCode (often just import warnings); continuing to GUT."
+}
 Write-Host ""
 
 & $Godot --headless --path $projectRoot -s $gutCmdln -- -gdir=tests -gexit

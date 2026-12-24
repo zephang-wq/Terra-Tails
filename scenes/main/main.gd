@@ -1,19 +1,205 @@
-## Boot scene (M0): confirms the project runs and data loaded.
+## Main — M1 overworld orchestrator.
+##
+## Owns: the current Zone, the Player, the DialogueBox, battle spawning,
+## the HUD, and the save-on-zone-change / save-on-battle-end rules.
+## Everything is built in code (see zone.gd / player.gd / dialogue_box.gd /
+## battle_layer.gd); the scene is a bare Node + this script.
 extends Node
+
+const ZONES_DIR := "res://data/zones/"
+const HOME_ZONE := "portmery"
+const HOME_TILE := Vector2i(16, 12)
+
+var _zone: Zone
+var _player: Player
+var _dialogue: DialogueBox
+var _battle: BattleLayer
+var _zone_label: Label
+var _rng := RandomNumberGenerator.new()
+var _busy := false  # dialogue or battle in progress
 
 
 func _ready() -> void:
-	var info: Label = $Panel/VBox/Info
-	var status: Label = $Panel/VBox/Status
-	var types := GameData.type_ids.size()
-	info.text = "species: %d   moves: %d   types: %d" % [
-		GameData.species_count,
-		GameData.move_count,
-		types,
-	]
-	status.text = "OK"
-	print("Terra Tails M0 boot OK: %d species, %d moves, %d types" % [
-		GameData.species_count,
-		GameData.move_count,
-		types,
-	])
+	_rng.randomize()
+	_build_hud()
+
+	_dialogue = DialogueBox.new()
+	add_child(_dialogue)
+	_dialogue.closed.connect(_on_dialogue_closed)
+
+	# Starter: auto-grant a level-5 Cinderpup when the party is empty.
+	if GameState.party.is_empty():
+		GameState.add_to_party(GameState.make_creature("cinderpup", 5))
+		if not GameState.dex_caught.has("cinderpup"):
+			GameState.dex_caught.append("cinderpup")
+
+	var needs_welcome := not GameState.flags.has("seen_welcome")
+	_enter_zone(GameState.player_zone, GameState.player_tile)
+
+	if needs_welcome:
+		GameState.flags["seen_welcome"] = true
+		SaveManager.save_game()
+		_show_dialogue("Mara", [
+			"Welcome to Portmery, traveler! I heard the harbor crew just gave you a Cinderpup.",
+			"The Seawall Route runs past the pier. Wild pals hide in the tall grass out there.",
+			"Step on a pal — or a person — to talk. Hold Shift to run.",
+		])
+
+
+# ---------------------------------------------------------------------------
+# Zones
+# ---------------------------------------------------------------------------
+
+func _enter_zone(zone_id: String, tile: Vector2i) -> void:
+	if _zone != null:
+		_zone.free()
+		_zone = null
+
+	var data := _load_zone(zone_id)
+	if data.is_empty():
+		push_warning("Main: zone '%s' failed to load; falling back to %s" % [zone_id, HOME_ZONE])
+		zone_id = HOME_ZONE
+		data = _load_zone(zone_id)
+		tile = HOME_TILE
+
+	_zone = Zone.new()
+	_zone.setup(zone_id, data)
+	add_child(_zone)  # _ready builds the tilemap and positions the NPCs
+
+	if _player == null:
+		_player = Player.new()
+		_player.stepped.connect(_on_player_stepped)
+	add_child(_player)  # (re)adding keeps the player drawn above the zone
+	_player.setup(_zone)
+	_player.set_tile(tile)
+	_player.enabled = not _busy
+
+	Encounters.set_zone(zone_id)
+	GameState.player_zone = zone_id
+	GameState.player_tile = tile
+	_zone_label.text = str(_zone.zone_name)
+	SaveManager.save_game()
+
+
+func _load_zone(zone_id: String) -> Dictionary:
+	var path := ZONES_DIR + zone_id + ".json"
+	if not ResourceLoader.exists(path):
+		return {}
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return {}
+	var parsed = JSON.parse_string(f.get_as_text())
+	f.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return {}
+	return parsed
+
+
+# ---------------------------------------------------------------------------
+# Player stepping: portal -> NPC -> encounter
+# ---------------------------------------------------------------------------
+
+func _on_player_stepped(t: Vector2i) -> void:
+	if _busy or _zone == null:
+		return
+
+	# 1) Portal.
+	var portal := _zone.portal_at(t.x, t.y)
+	if not portal.is_empty():
+		var dest := str(portal.get("dest_zone", ""))
+		var dest_raw: Array = portal.get("dest_tile", [HOME_TILE.x, HOME_TILE.y])
+		var dest_tile := Vector2i(
+			int(dest_raw[0]) if dest_raw.size() > 0 else HOME_TILE.x,
+			int(dest_raw[1]) if dest_raw.size() > 1 else HOME_TILE.y
+		)
+		if not dest.is_empty():
+			_enter_zone(dest, dest_tile)
+		return
+
+	# 2) NPC (step on their tile to talk).
+	for npc in _zone.npcs:
+		if npc.tile == t:
+			_show_dialogue(npc.speaker, npc.lines)
+			return
+
+	# 3) Wild encounter (tall grass only).
+	if _zone.is_encounter_tile(t.x, t.y) and Encounters.on_step():
+		var entry := Encounters.roll_encounter(GameState.player_zone, _rng)
+		if not entry.is_empty():
+			_start_battle(str(entry.get("species_id", "")), int(entry.get("level", 3)))
+
+
+# ---------------------------------------------------------------------------
+# Dialogue
+# ---------------------------------------------------------------------------
+
+func _show_dialogue(speaker: String, lines: Array[String]) -> void:
+	_busy = true
+	if _player != null:
+		_player.enabled = false
+	_dialogue.begin(speaker, lines)
+
+
+func _on_dialogue_closed() -> void:
+	_busy = false
+	if _player != null:
+		_player.enabled = true
+
+
+# ---------------------------------------------------------------------------
+# Battle
+# ---------------------------------------------------------------------------
+
+func _start_battle(species_id: String, level: int) -> void:
+	if GameState.party.is_empty() or species_id.is_empty():
+		return
+	_busy = true
+	_player.enabled = false
+	_battle = BattleLayer.new()
+	_battle.start(GameState.party[0], species_id, level)
+	_battle.battle_ended.connect(_on_battle_ended)
+	add_child(_battle)
+
+
+func _on_battle_ended(result: String) -> void:
+	if _battle != null:
+		_battle.queue_free()
+		_battle = null
+	_busy = false
+	match result:
+		"lose":
+			GameState.heal_party()
+			_enter_zone(HOME_ZONE, HOME_TILE)
+			_show_dialogue("Mara", ["You made it back in one piece. Take it easy for a bit."])
+		"win":
+			# XP was applied in the battle; save below.
+			pass
+		"run":
+			pass
+	SaveManager.save_game()
+
+
+# ---------------------------------------------------------------------------
+# HUD
+# ---------------------------------------------------------------------------
+
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 5
+	add_child(layer)
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+
+	_zone_label = Label.new()
+	_zone_label.position = Vector2(24, 14)
+	_zone_label.add_theme_font_size_override("font_size", 26)
+	_zone_label.add_theme_color_override("font_color", Color(0.98, 0.98, 1.0))
+	root.add_child(_zone_label)
+
+	var hint := Label.new()
+	hint.position = Vector2(24, 48)
+	hint.text = "WASD/Arrows: move    Shift: run    Step on people/pals to talk"
+	hint.add_theme_font_size_override("font_size", 15)
+	hint.add_theme_color_override("font_color", Color(0.75, 0.8, 0.9, 0.9))
+	root.add_child(hint)

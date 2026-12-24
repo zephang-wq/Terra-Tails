@@ -2,14 +2,17 @@
 ##
 ## Save file shape:
 ##   {
-##     "version": 1,
-##     "state": { ...snapshot of GameState... }
+##     "version": 2,
+##     "state": {
+##       "party": [...], "box": [...], "bag": {...}, "flags": {...},
+##       "dex_seen": [...], "dex_caught": [...],
+##       "player": { "zone": String, "tile": [x, y] }
+##     }
 ##   }
-## Unknown versions pass through `migrate()` version-by-version; the stub
-## currently copies unknown data through unchanged (documented M1 pattern).
+## Versions older than SAVE_VERSION pass through `migrate()` version-by-version.
 extends Node
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 const SAVE_PATH := "user://save.json"
 
 
@@ -36,6 +39,10 @@ func save_game() -> bool:
 		"flags": GameState.flags,
 		"dex_seen": GameState.dex_seen,
 		"dex_caught": GameState.dex_caught,
+		"player": {
+			"zone": GameState.player_zone,
+			"tile": [GameState.player_tile.x, GameState.player_tile.y],
+		},
 	}
 	var doc := {
 		"version": SAVE_VERSION,
@@ -67,25 +74,52 @@ func load_game() -> bool:
 	GameState.box = state.get("box", [])
 	GameState.bag = state.get("bag", {})
 	GameState.flags = state.get("flags", {})
-	GameState.dex_seen = state.get("dex_seen", [])
-	GameState.dex_caught = state.get("dex_caught", [])
+	# JSON.parse_string yields untyped arrays; GameState.dex_* are typed
+	# Array[String], so rebuild them element-by-element (Godot 4.8 rejects
+	# a plain Array assignment into a typed-array property).
+	GameState.dex_seen = _str_array(state.get("dex_seen", []))
+	GameState.dex_caught = _str_array(state.get("dex_caught", []))
+	var player: Dictionary = state.get("player", {})
+	if player is Dictionary and player.has("zone") and player.has("tile"):
+		GameState.player_zone = str(player["zone"])
+		var t: Array = player["tile"]
+		if t.size() == 2:
+			GameState.player_tile = Vector2i(int(t[0]), int(t[1]))
 	return true
 
 
 ## Migrate a save document to the current version.
 ##
-## Pattern (M1): for `v = version .. SAVE_VERSION - 1`, run `migrate_vN_to_vN+1`.
-## The stub below is the extension point; for M0 it copies unknown versions
-## through unchanged and stamps them with SAVE_VERSION.
+## Runs version steps in order; add a new `_migrate_N_to_N+1` for each
+## future SAVE_VERSION bump.
 func migrate(data: Dictionary) -> Dictionary:
 	var v := int(data.get("version", 0))
-	if v < SAVE_VERSION:
-		# Stub: future versions hook in here, e.g.
-		#   if v == 1: data = _migrate_1_to_2(data)
-		data["version"] = SAVE_VERSION
-	elif v > SAVE_VERSION:
+	while v < SAVE_VERSION:
+		if v == 1:
+			data = _migrate_1_to_2(data)
+		v += 1
+		data["version"] = v
+	if int(data.get("version", 0)) > SAVE_VERSION:
 		push_warning(
 			"SaveManager.migrate: save version %d is newer than supported %d; loading as-is"
-			% [v, SAVE_VERSION]
+			% [int(data.get("version", 0)), SAVE_VERSION]
 		)
+	return data
+
+
+## Rebuild a JSON array value as a typed Array[String].
+func _str_array(v: Variant) -> Array[String]:
+	var out: Array[String] = []
+	if typeof(v) == TYPE_ARRAY:
+		for item in (v as Array):
+			out.append(str(item))
+	return out
+
+
+## v1 -> v2: add the player position (v1 had no overworld).
+func _migrate_1_to_2(data: Dictionary) -> Dictionary:
+	var state: Dictionary = data.get("state", {})
+	if not state.has("player"):
+		state["player"] = {"zone": "portmery", "tile": [16, 12]}
+	data["state"] = state
 	return data
