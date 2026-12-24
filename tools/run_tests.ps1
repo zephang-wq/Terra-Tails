@@ -48,8 +48,24 @@ if ($importCode -ne 0) {
 }
 Write-Host ""
 
-& $Godot --headless --path $projectRoot -s $gutCmdln -- -gdir=tests -gexit
+# Capture GUT's output. Drop to Continue for the native call so a non-zero exit
+# + stderr doesn't raise a terminating NativeCommandError under PS 5.1.
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+$out = (& $Godot --headless --path $projectRoot -s $gutCmdln -- -gdir=tests -gexit 2>&1 | Out-String)
 $code = $LASTEXITCODE
+$ErrorActionPreference = $prevEap
+Write-Host $out
+
+# Self-verification: GUT must have ACTUALLY executed. A headless Godot with no
+# .godot class cache exits 0 WITHOUT running the script, so a bare exit-0 is
+# NOT proof the tests ran. Require GUT's run summary in the output; otherwise
+# refuse to report PASS (kills the false-green class on any platform).
+$plain = $out -replace "`e\[[0-9;]*m", ""
+if ($plain -notmatch 'Totals|GUT version|Passing Tests|Failing Tests|All tests passed') {
+	Write-Error "RESULT: ABORT (exit 3) -- GUT produced no test summary; refusing to report PASS (likely no-cache silent exit)."
+	exit 3
+}
 
 Write-Host ""
 if ($code -eq 0) {

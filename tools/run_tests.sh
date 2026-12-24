@@ -41,8 +41,19 @@ if [ "$IMPORT_CODE" -ne 0 ]; then
 fi
 echo
 
-"$GODOT" --headless --path "$PROJECT_ROOT" -s addons/gut/gut_cmdln.gd -- -gdir=tests -gexit
+OUT="$( "$GODOT" --headless --path "$PROJECT_ROOT" -s addons/gut/gut_cmdln.gd -- -gdir=tests -gexit 2>&1 )"
 CODE=$?
+printf '%s\n' "$OUT"
+
+# Self-verification: GUT must have ACTUALLY executed. A headless Godot with no
+# .godot class cache exits 0 WITHOUT running the script, so a bare exit-0 is
+# NOT proof the tests ran. Require GUT's run summary in the output (any of the
+# markers below); otherwise refuse to report PASS. This kills the false-green
+# class on any platform, even if a failed --import above was silently tolerated.
+if ! printf '%s' "$OUT" | sed 's/\x1b\[[0-9;]*m//g' | grep -qE 'Totals|GUT version|Passing Tests|Failing Tests|All tests passed'; then
+	echo "RESULT: ABORT (exit 3) -- GUT produced no test summary; refusing to report PASS (likely no-cache silent exit)." >&2
+	exit 3
+fi
 
 echo
 if [ "$CODE" -eq 0 ]; then
