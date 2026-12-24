@@ -835,6 +835,7 @@
 			]
 		},
 		{
+			"action": "shop",
 			"dialogue": [
 				"I trade odd bits by the pier. Tidepool shells, mostly.",
 				"If you see a Tidepinch foraging in the seawall grass, don't spook it. It's worth a whole crate of shells."

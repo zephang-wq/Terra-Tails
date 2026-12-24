@@ -22,6 +22,10 @@ func test_types_count() -> void:
 	assert_eq((bundle["type_ids"] as Array).size(), 8, "exactly 8 types")
 
 
+func test_item_count() -> void:
+	assert_eq((bundle["items"] as Dictionary).size(), 5, "exactly 5 items")
+
+
 func test_learnset_moves_exist() -> void:
 	var moves: Dictionary = bundle["moves"]
 	var missing: PackedStringArray = []
@@ -49,18 +53,23 @@ func test_species_types_in_chart() -> void:
 func test_starters_have_valid_evolutions() -> void:
 	var starters := ["cinderpup", "tidepinch", "marshwisp"]
 	var species: Dictionary = bundle["species"]
+	var expected := {
+		"cinderpup": "blazeclaw",
+		"tidepinch": "brineshield",
+		"marshwisp": "reedstallion",
+	}
 	for s in starters:
 		var sp: Dictionary = species[s]
 		var evolve: Variant = sp.get("evolve")
-		assert_ne(typeof(evolve), TYPE_NIL, "%s must evolve" % s)
+		assert_eq(typeof(evolve), TYPE_DICTIONARY, "%s must have an evolve dict" % s)
 		if typeof(evolve) == TYPE_DICTIONARY:
-			# evolve shape: { "level": int }; the evolution target is the
-			# roster mapping below, asserted against the loaded roster.
-			var lvl: int = int((evolve as Dictionary).get("level", 0))
+			var ev: Dictionary = evolve
+			var lvl: int = int(ev.get("level", 0))
 			assert_true(lvl >= 2 and lvl <= 50, "%s evolution level sane" % s)
-		# Every starter's evolution must be a real species in the roster.
-		var evo_name: String = { "cinderpup": "blazeclaw", "tidepinch": "brineshield", "marshwisp": "reedstallion" }[s]
-		assert_true(species.has(evo_name), "evolution %s must exist in species.json" % evo_name)
+			# The hard-coded roster mapping, asserted against the data.
+			var evo_name: String = expected[s]
+			assert_eq(str(ev.get("to", "")), evo_name, "%s evolve.to must be '%s'" % [s, evo_name])
+			assert_true(species.has(evo_name), "evolution %s must exist in species.json" % evo_name)
 
 
 func test_base_stats_in_range() -> void:

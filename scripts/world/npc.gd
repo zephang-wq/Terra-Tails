@@ -10,13 +10,21 @@ extends Node2D
 var speaker := ""
 var tile := Vector2i.ZERO
 var lines: Array[String] = []
+var action := ""  # e.g. "shop" — what stepping on this NPC does ("" = dialogue)
 
 
 ## Configure from zone data. Call before adding to the tree.
-func configure(sp: String, sprite_path: String, t: Vector2i, dialog: Array[String]) -> void:
+func configure(
+	sp: String,
+	sprite_path: String,
+	t: Vector2i,
+	dialog: Array[String],
+	act := ""
+) -> void:
 	speaker = sp
 	tile = t
 	lines = dialog
+	action = act
 	set_meta("sprite_path", sprite_path)
 
 

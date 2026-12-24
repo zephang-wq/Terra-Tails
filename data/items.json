@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "id": "drift_ball",
+      "name": "Drift Ball",
+      "kind": "ball",
+      "ball": "basic",
+      "price": 80
+    },
+    {
+      "id": "crest_ball",
+      "name": "Crest Ball",
+      "kind": "ball",
+      "ball": "good",
+      "price": 200
+    },
+    {
+      "id": "storm_ball",
+      "name": "Storm Ball",
+      "kind": "ball",
+      "ball": "great",
+      "price": 400
+    },
+    {
+      "id": "silt_balm",
+      "name": "Silt Balm",
+      "kind": "heal",
+      "heal_mode": "amount",
+      "heal_amount": 50,
+      "price": 60
+    },
+    {
+      "id": "shore_balm",
+      "name": "Shore Balm",
+      "kind": "heal",
+      "heal_mode": "full",
+      "heal_amount": 0,
+      "price": 150
+    }
+  ]
+}

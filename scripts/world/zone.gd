@@ -11,7 +11,8 @@
 ##     "spawn": [x, y],
 ##     "portals": [{ "tile": [x, y], "dest_zone": String, "dest_tile": [x, y] }],
 ##     "npcs": [{ "speaker": String, "sprite": String, "tile": [x, y],
-##               "dialogue": [String, ...] }]
+##               "dialogue": [String, ...],
+##               "action": String (optional, e.g. "shop") }]
 ##   }
 ##
 ## The generator embeds the grid; load via `setup()` before adding to the
@@ -56,7 +57,8 @@ func setup(z_id: String, data: Dictionary) -> void:
 			str(nd.get("speaker", "")),
 			str(nd.get("sprite", "")),
 			_tile_of(nd.get("tile", [0, 0])),
-			_lines_of(nd.get("dialogue", []))
+			_lines_of(nd.get("dialogue", [])),
+			str(nd.get("action", ""))
 		)
 		npcs.append(npc)
 	# Remember the tileset path for _ready (kept on self, not a separate var).

@@ -2,9 +2,10 @@
 ##
 ## Save file shape:
 ##   {
-##     "version": 2,
+##     "version": 3,
 ##     "state": {
-##       "party": [...], "box": [...], "bag": {...}, "flags": {...},
+##       "party": [...], "box": [...], "bag": {...}, "gold": int,
+##       "flags": {...},
 ##       "dex_seen": [...], "dex_caught": [...],
 ##       "player": { "zone": String, "tile": [x, y] }
 ##     }
@@ -12,7 +13,7 @@
 ## Versions older than SAVE_VERSION pass through `migrate()` version-by-version.
 extends Node
 
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const SAVE_PATH := "user://save.json"
 
 
@@ -36,6 +37,7 @@ func save_game() -> bool:
 		"party": GameState.party,
 		"box": GameState.box,
 		"bag": GameState.bag,
+		"gold": GameState.gold,
 		"flags": GameState.flags,
 		"dex_seen": GameState.dex_seen,
 		"dex_caught": GameState.dex_caught,
@@ -73,6 +75,7 @@ func load_game() -> bool:
 	GameState.party = state.get("party", [])
 	GameState.box = state.get("box", [])
 	GameState.bag = state.get("bag", {})
+	GameState.gold = int(state.get("gold", 0))
 	GameState.flags = state.get("flags", {})
 	# JSON.parse_string yields untyped arrays; GameState.dex_* are typed
 	# Array[String], so rebuild them element-by-element (Godot 4.8 rejects
@@ -97,6 +100,8 @@ func migrate(data: Dictionary) -> Dictionary:
 	while v < SAVE_VERSION:
 		if v == 1:
 			data = _migrate_1_to_2(data)
+		elif v == 2:
+			data = _migrate_2_to_3(data)
 		v += 1
 		data["version"] = v
 	if int(data.get("version", 0)) > SAVE_VERSION:
@@ -121,5 +126,14 @@ func _migrate_1_to_2(data: Dictionary) -> Dictionary:
 	var state: Dictionary = data.get("state", {})
 	if not state.has("player"):
 		state["player"] = {"zone": "portmery", "tile": [16, 12]}
+	data["state"] = state
+	return data
+
+
+## v2 -> v3: add the gold economy (v2 predates gold).
+func _migrate_2_to_3(data: Dictionary) -> Dictionary:
+	var state: Dictionary = data.get("state", {})
+	if not state.has("gold"):
+		state["gold"] = 0
 	data["state"] = state
 	return data

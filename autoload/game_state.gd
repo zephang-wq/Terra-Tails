@@ -1,4 +1,4 @@
-## GameState — the mutable, player-owned world state: party, box, bag, flags.
+## GameState — the mutable, player-owned world state: party, box, bag, gold, flags.
 ##
 ## Creature instance shape (documented contract, used by saves and battle):
 ##   {
@@ -18,9 +18,17 @@ extends Node
 const MAX_PARTY := 6
 const BOX_SIZE := 60
 
+## Fresh-game economy grant (applied by main.gd when the party starts empty).
+const STARTING_GOLD := 300
+const STARTING_BAG := {
+	"drift_ball": 5,
+	"silt_balm": 2,
+}
+
 var party: Array = []
 var box: Array = []
 var bag: Dictionary = {}
+var gold := 0
 var flags: Dictionary = {}
 var dex_seen: Array[String] = []
 var dex_caught: Array[String] = []
@@ -35,12 +43,58 @@ func new_game() -> void:
 	party.clear()
 	box.clear()
 	bag.clear()
+	gold = 0
 	flags.clear()
 	dex_seen.clear()
 	dex_caught.clear()
 	player_zone = "portmery"
 	player_tile = Vector2i(16, 12)
 
+
+## --- Bag ----------------------------------------------------------------
+
+## Add `count` of an item to the bag (stacks).
+func add_item(id: String, count: int = 1) -> void:
+	bag[id] = int(bag.get(id, 0)) + count
+
+
+## Whether the bag holds at least `count` of an item.
+func has_item(id: String, count: int = 1) -> bool:
+	return int(bag.get(id, 0)) >= count
+
+
+## Consume `count` of an item. Mutates the bag only on success; drops the
+## stack entry entirely when it reaches zero.
+func consume_item(id: String, count: int = 1) -> bool:
+	if not has_item(id, count):
+		return false
+	var left := int(bag[id]) - count
+	if left <= 0:
+		bag.erase(id)
+	else:
+		bag[id] = left
+	return true
+
+
+## --- Gold ---------------------------------------------------------------
+
+func add_gold(amount: int) -> void:
+	gold = maxi(gold + amount, 0)
+
+
+func has_enough_gold(amount: int) -> bool:
+	return gold >= amount
+
+
+## Spend gold. Mutates only on success.
+func spend(amount: int) -> bool:
+	if not has_enough_gold(amount):
+		return false
+	gold -= amount
+	return true
+
+
+## --- Party / Box --------------------------------------------------------
 
 ## Add a creature instance to the party. Returns true on success.
 ## Party is capped at MAX_PARTY; refuses to overflow (caller should box).

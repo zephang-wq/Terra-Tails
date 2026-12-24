@@ -13,6 +13,7 @@ const HOME_TILE := Vector2i(16, 12)
 var _zone: Zone
 var _player: Player
 var _dialogue: DialogueBox
+var _shop: Shop
 var _battle: BattleLayer
 var _zone_label: Label
 var _rng := RandomNumberGenerator.new()
@@ -27,11 +28,18 @@ func _ready() -> void:
 	add_child(_dialogue)
 	_dialogue.closed.connect(_on_dialogue_closed)
 
-	# Starter: auto-grant a level-5 Cinderpup when the party is empty.
+	_shop = Shop.new()
+	add_child(_shop)
+	_shop.closed.connect(_on_shop_closed)
+
+	# Starter + starting economy: granted once, when the party starts empty.
 	if GameState.party.is_empty():
 		GameState.add_to_party(GameState.make_creature("cinderpup", 5))
 		if not GameState.dex_caught.has("cinderpup"):
 			GameState.dex_caught.append("cinderpup")
+		GameState.add_gold(GameState.STARTING_GOLD)
+		for id in GameState.STARTING_BAG:
+			GameState.add_item(id, int(GameState.STARTING_BAG[id]))
 
 	var needs_welcome := not GameState.flags.has("seen_welcome")
 	_enter_zone(GameState.player_zone, GameState.player_tile)
@@ -116,10 +124,13 @@ func _on_player_stepped(t: Vector2i) -> void:
 			_enter_zone(dest, dest_tile)
 		return
 
-	# 2) NPC (step on their tile to talk).
+	# 2) NPC (step on their tile to talk — or to shop, for action NPCs).
 	for npc in _zone.npcs:
 		if npc.tile == t:
-			_show_dialogue(npc.speaker, npc.lines)
+			if npc.action == "shop":
+				_open_shop(npc.speaker)
+			else:
+				_show_dialogue(npc.speaker, npc.lines)
 			return
 
 	# 3) Wild encounter (tall grass only).
@@ -144,6 +155,24 @@ func _on_dialogue_closed() -> void:
 	_busy = false
 	if _player != null:
 		_player.enabled = true
+
+
+# ---------------------------------------------------------------------------
+# Shop
+# ---------------------------------------------------------------------------
+
+func _open_shop(speaker: String) -> void:
+	_busy = true
+	if _player != null:
+		_player.enabled = false
+	_shop.begin(speaker)
+
+
+func _on_shop_closed() -> void:
+	_busy = false
+	if _player != null:
+		_player.enabled = true
+	SaveManager.save_game()
 
 
 # ---------------------------------------------------------------------------
@@ -173,6 +202,9 @@ func _on_battle_ended(result: String) -> void:
 			_show_dialogue("Mara", ["You made it back in one piece. Take it easy for a bit."])
 		"win":
 			# XP was applied in the battle; save below.
+			pass
+		"caught":
+			# The capture was stored (party or box) during the battle; save below.
 			pass
 		"run":
 			pass

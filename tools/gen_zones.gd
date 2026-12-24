@@ -115,6 +115,7 @@ func _build_portmery() -> Dictionary:
 				"speaker": "Pell",
 				"sprite": "res://assets/chars/npc_pell.png",
 				"tile": [20, 7],
+				"action": "shop",
 				"dialogue": [
 					"I trade odd bits by the pier. Tidepool shells, mostly.",
 					"If you see a Tidepinch foraging in the seawall grass, don't spook it. It's worth a whole crate of shells.",

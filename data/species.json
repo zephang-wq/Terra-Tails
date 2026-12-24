@@ -7,7 +7,7 @@
       "base_stats": { "hp": 55, "atk": 58, "def": 50, "spa": 52, "spd": 48, "spe": 62 },
       "catch_rate": 0.25,
       "base_xp": 62,
-      "evolve": { "level": 16 },
+      "evolve": { "level": 16, "to": "blazeclaw" },
       "learnset": ["pounce", "flare_fang", "guard_up"],
       "description": "A small ember-tailed pup that sniffs out kindling and sets its own playthings ablaze.",
       "color": "#e8663c"
@@ -19,7 +19,7 @@
       "base_stats": { "hp": 56, "atk": 52, "def": 56, "spa": 54, "spd": 50, "spe": 58 },
       "catch_rate": 0.25,
       "base_xp": 62,
-      "evolve": { "level": 16 },
+      "evolve": { "level": 16, "to": "brineshield" },
       "learnset": ["pounce", "bubble_jet", "guard_up"],
       "description": "A briny pinch-crustacean that surfs the seawall breakers and spits brine in the eyes of rivals.",
       "color": "#3f7fb5"
@@ -31,7 +31,7 @@
       "base_stats": { "hp": 54, "atk": 50, "def": 52, "spa": 58, "spd": 54, "spe": 56 },
       "catch_rate": 0.25,
       "base_xp": 62,
-      "evolve": { "level": 16 },
+      "evolve": { "level": 16, "to": "reedstallion" },
       "learnset": ["pounce", "reed_slash", "guard_up"],
       "description": "A glowing wisp of marsh-lichen that drifts over the saltgrass and hums when rain approaches.",
       "color": "#7fae3f"
