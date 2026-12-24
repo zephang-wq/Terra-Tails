@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  gut-tests:
+    name: GUT headless tests (Godot 4.8-stable)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.8-stable (Linux x86_64)
+        run: |
+          curl -fsSL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -o godot.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Run GUT test suite
+        run: |
+          chmod +x tools/run_tests.sh
+          bash tools/run_tests.sh ./Godot_v4.8-stable_linux.x86_64
