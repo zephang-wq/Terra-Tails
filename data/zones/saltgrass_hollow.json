@@ -867,6 +867,20 @@
 				2,
 				12
 			]
+		},
+		{
+			"dest_tile": [
+				4,
+				12
+			],
+			"dest_zone": "verdmere_grove",
+			"requires": [
+				"saltgrass_hollow"
+			],
+			"tile": [
+				30,
+				12
+			]
 		}
 	],
 	"solid": [

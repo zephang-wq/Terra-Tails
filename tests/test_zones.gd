@@ -16,6 +16,12 @@ const ZONE_IDS := [
 	"gridhall",
 	"saltgrass_marsh",
 	"saltgrass_hollow",
+	"verdmere_grove",
+	"brawlgate_den",
+	"lucid_spire",
+	"wyrmkeep_peak",
+	"tidewright_sanctum",
+	"champion_hall",
 ]
 
 # Gym zone -> expected leader speaker name.
@@ -24,18 +30,39 @@ const GYM_ZONES := {
 	"brinemouth_docks": "Nessa",
 	"gridhall": "Maren",
 	"saltgrass_hollow": "Widow Vell",
+	"verdmere_grove": "Bramble",
+	"brawlgate_den": "Doran",
+	"lucid_spire": "Oria",
+	"wyrmkeep_peak": "Veyra",
 }
 
 # Badge ids are the zone id of the gym that awards it (design contract).
-const BADGE_IDS := ["crestgate_quarry", "brinemouth_docks", "gridhall", "saltgrass_hollow"]
+# tidewright_sanctum is the villain boss's sigil (awards a badge, gates the hall).
+const BADGE_IDS := [
+	"crestgate_quarry",
+	"brinemouth_docks",
+	"gridhall",
+	"saltgrass_hollow",
+	"verdmere_grove",
+	"brawlgate_den",
+	"lucid_spire",
+	"wyrmkeep_peak",
+	"tidewright_sanctum",
+]
 
-# Forward portal out of each gated gym, and the zone that receives it:
+# Forward portal out of each gated zone, and the zone that receives it:
 #   crestgate -> brinemouth needs the crestgate badge, and so on.
-# saltgrass_hollow awards a badge but gates nothing yet (no forward exit).
+# champion_hall is the terminus: it has no forward portal (back portal only).
 const GATED_PORTALS := {
 	"crestgate_quarry": "brinemouth_docks",
 	"brinemouth_docks": "gridhall",
 	"gridhall": "saltgrass_marsh",
+	"saltgrass_hollow": "verdmere_grove",
+	"verdmere_grove": "brawlgate_den",
+	"brawlgate_den": "lucid_spire",
+	"lucid_spire": "wyrmkeep_peak",
+	"wyrmkeep_peak": "tidewright_sanctum",
+	"tidewright_sanctum": "champion_hall",
 }
 
 var zones := {}  # id -> parsed zone dict

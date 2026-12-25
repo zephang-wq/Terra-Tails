@@ -16,6 +16,11 @@ const BADGE_NAMES := {
 	"brinemouth_docks": "Brinemouth Badge",
 	"gridhall": "Gridhall Badge",
 	"saltgrass_hollow": "Saltgrass Badge",
+	"verdmere_grove": "Verdmere Badge",
+	"brawlgate_den": "Brawlgate Badge",
+	"lucid_spire": "Lucid Badge",
+	"wyrmkeep_peak": "Wyrmkeep Badge",
+	"tidewright_sanctum": "Tidewright Sigil",
 }
 
 var _zone: Zone

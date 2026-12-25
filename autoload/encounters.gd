@@ -70,6 +70,36 @@ const ZONES := {
 		{ "species_id": "hollowwail", "weight": 10, "level_min": 6, "level_max": 7 },
 		{ "species_id": "nightfang", "weight": 10, "level_min": 6, "level_max": 7 },
 	],
+	"verdmere_grove": [
+		{ "species_id": "budlet", "weight": 30, "level_min": 20, "level_max": 22 },
+		{ "species_id": "marshwisp", "weight": 20, "level_min": 21, "level_max": 23 },
+		{ "species_id": "thornbramble", "weight": 10, "level_min": 22, "level_max": 24 },
+	],
+	"brawlgate_den": [
+		{ "species_id": "fistpup", "weight": 30, "level_min": 23, "level_max": 25 },
+		{ "species_id": "warbrute", "weight": 20, "level_min": 24, "level_max": 26 },
+		{ "species_id": "ironjaw", "weight": 10, "level_min": 25, "level_max": 27 },
+	],
+	"lucid_spire": [
+		{ "species_id": "mindsprite", "weight": 30, "level_min": 26, "level_max": 28 },
+		{ "species_id": "mindstone", "weight": 20, "level_min": 27, "level_max": 29 },
+		{ "species_id": "plasmawisp", "weight": 10, "level_min": 28, "level_max": 30 },
+	],
+	"wyrmkeep_peak": [
+		{ "species_id": "wyrmkit", "weight": 30, "level_min": 29, "level_max": 31 },
+		{ "species_id": "skybellow", "weight": 20, "level_min": 30, "level_max": 32 },
+		{ "species_id": "tempestwyrm", "weight": 10, "level_min": 31, "level_max": 33 },
+	],
+	"tidewright_sanctum": [
+		{ "species_id": "tidepinch", "weight": 30, "level_min": 32, "level_max": 34 },
+		{ "species_id": "brinemite", "weight": 20, "level_min": 33, "level_max": 35 },
+		{ "species_id": "saltvenom", "weight": 10, "level_min": 34, "level_max": 36 },
+	],
+	"champion_hall": [
+		{ "species_id": "cinderpup", "weight": 20, "level_min": 33, "level_max": 35 },
+		{ "species_id": "frostling", "weight": 20, "level_min": 33, "level_max": 35 },
+		{ "species_id": "peckling", "weight": 20, "level_min": 33, "level_max": 35 },
+	],
 }
 
 

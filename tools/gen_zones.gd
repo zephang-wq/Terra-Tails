@@ -8,6 +8,12 @@
 ##   Gridhall (Electric gym — Maren)
 ##   Saltgrass Marsh (marsh route)
 ##   Saltgrass Hollow (Ghost gym — Widow Vell)
+##   Verdmere Grove (Grass gym — Bramble)
+##   Brawlgate Den (Fighting gym — Doran)
+##   Lucid Spire (Psychic gym — Oria)
+##   Wyrmkeep Peak (Dragon gym — Veyra)
+##   Tidewright Sanctum (villain boss — The Tidewright)
+##   Champion Hall (Elite Four and Champion Valerius)
 ## and writes them to res://data/zones/.
 ##
 ## Run headless:
@@ -40,9 +46,17 @@ func _initialize() -> void:
 	_write("res://data/zones/gridhall.json", _build_gridhall())
 	_write("res://data/zones/saltgrass_marsh.json", _build_marsh())
 	_write("res://data/zones/saltgrass_hollow.json", _build_hollow())
+	_write("res://data/zones/verdmere_grove.json", _build_verdmere_grove())
+	_write("res://data/zones/brawlgate_den.json", _build_brawlgate_den())
+	_write("res://data/zones/lucid_spire.json", _build_lucid_spire())
+	_write("res://data/zones/wyrmkeep_peak.json", _build_wyrmkeep_peak())
+	_write("res://data/zones/tidewright_sanctum.json", _build_tidewright_sanctum())
+	_write("res://data/zones/champion_hall.json", _build_champion_hall())
 	print(
 		"gen_zones: wrote portmery, seawall_route, crestgate_quarry, "
-		+ "brinemouth_docks, gridhall, saltgrass_marsh, saltgrass_hollow"
+		+ "brinemouth_docks, gridhall, saltgrass_marsh, saltgrass_hollow, "
+		+ "verdmere_grove, brawlgate_den, lucid_spire, wyrmkeep_peak, "
+		+ "tidewright_sanctum, champion_hall"
 	)
 	quit()
 
@@ -685,6 +699,12 @@ func _build_hollow() -> Dictionary:
 				"dest_zone": "saltgrass_marsh",
 				"dest_tile": [4, 12],
 			},
+			{
+				"tile": [30, 12],
+				"dest_zone": "verdmere_grove",
+				"dest_tile": [4, 12],
+				"requires": ["saltgrass_hollow"],
+			},
 		],
 		"npcs": [
 			{
@@ -703,6 +723,609 @@ func _build_hollow() -> Dictionary:
 						["hollowkit", 17],
 						["hollowphant", 18],
 						["oraclesprite", 19],
+					],
+				},
+			},
+		],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Verdmere Grove — Grass gym, Bramble (32 x 24)
+#   - reed-wood border, mossy banks and dead thicket (solid), marsh weeds
+#   - gym clearing at centre; back portal -> Hollow, forward -> Brawlgate
+# ---------------------------------------------------------------------------
+
+func _build_verdmere_grove() -> Dictionary:
+	const W := 32
+	const H := 24
+	var g := _blank(W, H, 0) # mossy floor
+
+	# Reed-wood border (solid).
+	_rect(g, 0, 0, W - 1, 1, 2)
+	_rect(g, 0, 2, 0, H - 1, 2)
+	_rect(g, W - 1, 2, W - 1, H - 1, 2)
+
+	# Mossy banks (solid).
+	_cell(g, 6, 5, 4)
+	_cell(g, 9, 6, 4)
+	_cell(g, 25, 17, 4)
+	_cell(g, 27, 18, 4)
+	_cell(g, 20, 20, 4)
+
+	# Dead thicket (solid).
+	_cell(g, 4, 16, 7)
+	_cell(g, 5, 17, 7)
+	_cell(g, 12, 19, 7)
+	_cell(g, 24, 5, 7)
+	_cell(g, 29, 21, 7)
+
+	# Marsh weeds — encounter tiles.
+	_rect(g, 6, 8, 9, 10, 1)
+	_rect(g, 22, 4, 25, 6, 1)
+	_rect(g, 23, 19, 26, 21, 1)
+	_rect(g, 4, 17, 7, 19, 1)
+
+	# Gym clearing (override to open mossy floor).
+	_rect(g, 10, 7, 16, 11, 0)
+
+	return {
+		"id": "verdmere_grove",
+		"name": "Verdmere Grove",
+		"tileset": "res://assets/tiles/marsh.png",
+		"width": W,
+		"height": H,
+		"tile_size": 16,
+		"grid": g,
+		"solid": [2, 4, 7],
+		"encounter": [1],
+		"spawn": [4, 12],
+		"portals": [
+			{
+				"tile": [2, 12],
+				"dest_zone": "saltgrass_hollow",
+				"dest_tile": [4, 12],
+			},
+			{
+				"tile": [30, 12],
+				"dest_zone": "brawlgate_den",
+				"dest_tile": [4, 12],
+				"requires": ["verdmere_grove"],
+			},
+		],
+		"npcs": [
+			{
+				"speaker": "Bramble",
+				"sprite": "res://assets/chars/npc_pell.png",
+				"tile": [13, 9],
+				"action": "battle",
+				"dialogue": [
+					"The grove grows where it is fed. I have fed mine for thirty years, and I do not share.",
+					"Bring me a battle worth rooting for, and the Verdmere badge is yours. Bring me less, and the roots take you in.",
+				],
+				"battle": {
+					"name": "Gym Leader Bramble",
+					"badge": "verdmere_grove",
+					"team": [
+						["budlet", 21],
+						["marshwisp", 22],
+						["reedstallion", 23],
+					],
+				},
+			},
+		],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Brawlgate Den — Fighting gym, Doran (32 x 24)
+#   - timber-beam border, training dunes, heavy pits, spar posts
+#   - gym clearing at centre; back portal -> Grove, forward -> Lucid Spire
+# ---------------------------------------------------------------------------
+
+func _build_brawlgate_den() -> Dictionary:
+	const W := 32
+	const H := 24
+	var g := _blank(W, H, 0) # packed earth
+
+	# Timber-beam border (solid).
+	_rect(g, 0, 0, W - 1, 1, 5)
+	_rect(g, 0, 2, 0, H - 1, 5)
+	_rect(g, W - 1, 2, W - 1, H - 1, 5)
+
+	# Training dunes (solid).
+	_rect(g, 3, 4, 6, 5, 2)
+	_rect(g, 24, 16, 28, 17, 2)
+	_rect(g, 18, 18, 21, 19, 2)
+
+	# Heavy pits (solid).
+	_cell(g, 8, 6, 4)
+	_cell(g, 22, 8, 4)
+	_cell(g, 12, 20, 4)
+	_cell(g, 27, 14, 4)
+
+	# Spar posts (solid).
+	_cell(g, 5, 14, 7)
+	_cell(g, 10, 16, 7)
+	_cell(g, 20, 5, 7)
+	_cell(g, 26, 10, 7)
+	_cell(g, 15, 19, 7)
+
+	# Spar-ring weeds — encounter tiles.
+	_rect(g, 6, 8, 9, 10, 6)
+	_rect(g, 22, 4, 25, 6, 6)
+	_rect(g, 24, 19, 27, 21, 6)
+	_rect(g, 4, 18, 7, 20, 6)
+
+	# Gym clearing (override to open packed earth).
+	_rect(g, 10, 7, 16, 11, 0)
+
+	return {
+		"id": "brawlgate_den",
+		"name": "Brawlgate Den",
+		"tileset": "res://assets/tiles/quarry.png",
+		"width": W,
+		"height": H,
+		"tile_size": 16,
+		"grid": g,
+		"solid": [2, 4, 5, 7],
+		"encounter": [6],
+		"spawn": [4, 12],
+		"portals": [
+			{
+				"tile": [2, 12],
+				"dest_zone": "verdmere_grove",
+				"dest_tile": [4, 12],
+			},
+			{
+				"tile": [30, 12],
+				"dest_zone": "lucid_spire",
+				"dest_tile": [4, 12],
+				"requires": ["brawlgate_den"],
+			},
+		],
+		"npcs": [
+			{
+				"speaker": "Doran",
+				"sprite": "res://assets/chars/npc_tess.png",
+				"tile": [13, 9],
+				"action": "battle",
+				"dialogue": [
+					"Talk is free. Knuckles are earned. Show me which one you came with.",
+					"Every fighter in this den learned the same lesson the hard way: the second round is where you find out who you really are.",
+				],
+				"battle": {
+					"name": "Gym Leader Doran",
+					"badge": "brawlgate_den",
+					"team": [
+						["fistpup", 24],
+						["warbrute", 25],
+						["brawlgate", 26],
+					],
+				},
+			},
+		],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Lucid Spire — Psychic gym, Oria (32 x 24)
+#   - gridstone border, drift plates, anchor blocks, thought-lattices
+#   - gym clearing at centre; back portal -> Den, forward -> Wyrmkeep Peak
+# ---------------------------------------------------------------------------
+
+func _build_lucid_spire() -> Dictionary:
+	const W := 32
+	const H := 24
+	var g := _blank(W, H, 0) # polished gridstone
+
+	# Gridstone border (solid).
+	_rect(g, 0, 0, W - 1, 1, 2)
+	_rect(g, 0, 2, 0, H - 1, 2)
+	_rect(g, W - 1, 2, W - 1, H - 1, 2)
+
+	# Drift plates (solid).
+	_rect(g, 3, 4, 6, 5, 4)
+	_rect(g, 24, 16, 28, 17, 4)
+	_rect(g, 18, 18, 21, 19, 4)
+
+	# Anchor blocks (solid).
+	_cell(g, 8, 6, 5)
+	_cell(g, 22, 8, 5)
+	_cell(g, 12, 20, 5)
+	_cell(g, 27, 14, 5)
+
+	# Thought-lattices (solid).
+	_cell(g, 5, 14, 7)
+	_cell(g, 10, 16, 7)
+	_cell(g, 20, 5, 7)
+	_cell(g, 26, 10, 7)
+	_cell(g, 15, 19, 7)
+
+	# Mind-field weeds — encounter tiles.
+	_rect(g, 6, 8, 9, 10, 6)
+	_rect(g, 22, 4, 25, 6, 6)
+	_rect(g, 24, 19, 27, 21, 6)
+	_rect(g, 4, 18, 7, 20, 6)
+
+	# Gym clearing (override to open gridstone).
+	_rect(g, 10, 7, 16, 11, 0)
+
+	return {
+		"id": "lucid_spire",
+		"name": "Lucid Spire",
+		"tileset": "res://assets/tiles/gridhall.png",
+		"width": W,
+		"height": H,
+		"tile_size": 16,
+		"grid": g,
+		"solid": [2, 4, 5, 7],
+		"encounter": [6],
+		"spawn": [4, 12],
+		"portals": [
+			{
+				"tile": [2, 12],
+				"dest_zone": "brawlgate_den",
+				"dest_tile": [4, 12],
+			},
+			{
+				"tile": [30, 12],
+				"dest_zone": "wyrmkeep_peak",
+				"dest_tile": [4, 12],
+				"requires": ["lucid_spire"],
+			},
+		],
+		"npcs": [
+			{
+				"speaker": "Oria",
+				"sprite": "res://assets/chars/npc_mara.png",
+				"tile": [13, 9],
+				"action": "battle",
+				"dialogue": [
+					"I have read a thousand minds in this spire. Yours is the first that surprises me. Continue.",
+					"Do not fight what you see. Fight what you understand — that is where the Lucid badge lives.",
+				],
+				"battle": {
+					"name": "Gym Leader Oria",
+					"badge": "lucid_spire",
+					"team": [
+						["mindsprite", 27],
+						["mindstone", 28],
+						["psychelot", 29],
+					],
+				},
+			},
+		],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Wyrmkeep Peak — Dragon gym, Veyra (32 x 24)
+#   - hush-glass border, ridge shards, wisp anchors, wind combs
+#   - gym clearing at centre; back portal -> Spire, forward -> Sanctum
+# ---------------------------------------------------------------------------
+
+func _build_wyrmkeep_peak() -> Dictionary:
+	const W := 32
+	const H := 24
+	var g := _blank(W, H, 0) # wind-scoured glass
+
+	# Hush-glass border (solid).
+	_rect(g, 0, 0, W - 1, 1, 1)
+	_rect(g, 0, 2, 0, H - 1, 1)
+	_rect(g, W - 1, 2, W - 1, H - 1, 1)
+
+	# Ridge shards (solid).
+	_rect(g, 3, 4, 6, 5, 2)
+	_rect(g, 24, 16, 28, 17, 2)
+	_rect(g, 18, 18, 21, 19, 2)
+
+	# Wisp anchors (solid).
+	_cell(g, 8, 6, 5)
+	_cell(g, 22, 8, 5)
+	_cell(g, 12, 20, 5)
+	_cell(g, 27, 14, 5)
+
+	# Wind combs (solid).
+	_cell(g, 5, 14, 6)
+	_cell(g, 10, 16, 6)
+	_cell(g, 20, 5, 6)
+	_cell(g, 26, 10, 6)
+	_cell(g, 15, 19, 6)
+
+	# Storm-wake weeds — encounter tiles.
+	_rect(g, 6, 8, 9, 10, 4)
+	_rect(g, 22, 4, 25, 6, 4)
+	_rect(g, 24, 19, 27, 21, 4)
+	_rect(g, 4, 18, 7, 20, 4)
+
+	# Gym clearing (override to open glass floor).
+	_rect(g, 10, 7, 16, 11, 0)
+
+	return {
+		"id": "wyrmkeep_peak",
+		"name": "Wyrmkeep Peak",
+		"tileset": "res://assets/tiles/hollow.png",
+		"width": W,
+		"height": H,
+		"tile_size": 16,
+		"grid": g,
+		"solid": [1, 2, 5, 6],
+		"encounter": [4],
+		"spawn": [4, 12],
+		"portals": [
+			{
+				"tile": [2, 12],
+				"dest_zone": "lucid_spire",
+				"dest_tile": [4, 12],
+			},
+			{
+				"tile": [30, 12],
+				"dest_zone": "tidewright_sanctum",
+				"dest_tile": [4, 12],
+				"requires": ["wyrmkeep_peak"],
+			},
+		],
+		"npcs": [
+			{
+				"speaker": "Veyra",
+				"sprite": "res://assets/chars/npc_garrick.png",
+				"tile": [13, 9],
+				"action": "battle",
+				"dialogue": [
+					"The peak keeps its own counsel. I have climbed it once; I do not expect you to understand it twice.",
+					"Fly with me, or do not fly at all. Halfwing creatures have no place on the Wyrmkeep.",
+				],
+				"battle": {
+					"name": "Gym Leader Veyra",
+					"badge": "wyrmkeep_peak",
+					"team": [
+						["wyrmkit", 30],
+						["skybellow", 31],
+						["skywyrm", 32],
+					],
+				},
+			},
+		],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Tidewright Sanctum — villain boss, The Tidewright (32 x 24)
+#   - seawall border, drowned piers, anchor chains, brine pools
+#   - arena at centre; back portal -> Peak, forward -> Champion Hall
+# ---------------------------------------------------------------------------
+
+func _build_tidewright_sanctum() -> Dictionary:
+	const W := 32
+	const H := 24
+	var g := _blank(W, H, 0) # drowned stone
+
+	# Seawall border (solid).
+	_rect(g, 0, 0, W - 1, 1, 3)
+	_rect(g, 0, 2, 0, H - 1, 3)
+	_rect(g, W - 1, 2, W - 1, H - 1, 3)
+
+	# Drowned piers (solid).
+	_rect(g, 3, 4, 6, 5, 2)
+	_rect(g, 24, 16, 28, 17, 2)
+	_rect(g, 18, 18, 21, 19, 2)
+
+	# Anchor chains (solid).
+	_cell(g, 8, 6, 5)
+	_cell(g, 22, 8, 5)
+	_cell(g, 12, 20, 5)
+	_cell(g, 27, 14, 5)
+
+	# Brine pools (solid).
+	_cell(g, 5, 14, 6)
+	_cell(g, 10, 16, 6)
+	_cell(g, 20, 5, 6)
+	_cell(g, 26, 10, 6)
+	_cell(g, 15, 19, 6)
+
+	# Undertow weeds — encounter tiles.
+	_rect(g, 6, 8, 9, 10, 1)
+	_rect(g, 22, 4, 25, 6, 1)
+	_rect(g, 24, 19, 27, 21, 1)
+	_rect(g, 4, 18, 7, 20, 1)
+
+	# Arena (override to open drowned stone).
+	_rect(g, 10, 7, 16, 11, 0)
+
+	return {
+		"id": "tidewright_sanctum",
+		"name": "Tidewright Sanctum",
+		"tileset": "res://assets/tiles/seawall.png",
+		"width": W,
+		"height": H,
+		"tile_size": 16,
+		"grid": g,
+		"solid": [2, 3, 5, 6, 7],
+		"encounter": [1],
+		"spawn": [4, 12],
+		"portals": [
+			{
+				"tile": [2, 12],
+				"dest_zone": "wyrmkeep_peak",
+				"dest_tile": [4, 12],
+			},
+			{
+				"tile": [30, 12],
+				"dest_zone": "champion_hall",
+				"dest_tile": [4, 12],
+				"requires": ["tidewright_sanctum"],
+			},
+		],
+		"npcs": [
+			{
+				"speaker": "The Tidewright",
+				"sprite": "res://assets/chars/npc_vell.png",
+				"tile": [13, 9],
+				"action": "battle",
+				"dialogue": [
+					"So the Undertow's tide carried you all the way to me. The sea always collects what is owed.",
+					"Brine, trench, shield — you will drown in the deep, and Crestport will forget the sky. This ends under my water.",
+				],
+				"battle": {
+					"name": "The Tidewright",
+					"badge": "tidewright_sanctum",
+					"team": [
+						["tidepinch", 34],
+						["brinemite", 35],
+						["trenchmaw", 36],
+						["brineshield", 38],
+					],
+				},
+			},
+		],
+	}
+
+
+# ---------------------------------------------------------------------------
+# Champion Hall — Elite Four and Champion Valerius (32 x 24)
+#   - portmery stone border, pillars, banners, trophy plinths
+#   - five re-fightable battles; terminus, back portal only (ungated)
+# ---------------------------------------------------------------------------
+
+func _build_champion_hall() -> Dictionary:
+	const W := 32
+	const H := 24
+	var g := _blank(W, H, 0) # hall stone
+
+	# Portmery stone border (solid).
+	_rect(g, 0, 0, W - 1, 1, 3)
+	_rect(g, 0, 2, 0, H - 1, 3)
+	_rect(g, W - 1, 2, W - 1, H - 1, 3)
+
+	# Pillars (solid).
+	_cell(g, 6, 5, 4)
+	_cell(g, 25, 5, 4)
+	_cell(g, 6, 18, 4)
+	_cell(g, 25, 18, 4)
+	_cell(g, 4, 10, 4)
+	_cell(g, 27, 10, 4)
+
+	# Banners (solid).
+	_cell(g, 10, 4, 5)
+	_cell(g, 16, 4, 5)
+	_cell(g, 21, 4, 5)
+	_cell(g, 10, 20, 5)
+	_cell(g, 16, 20, 5)
+	_cell(g, 21, 20, 5)
+
+	# Trophy plinths (solid).
+	_cell(g, 8, 13, 6)
+	_cell(g, 23, 13, 6)
+	_cell(g, 13, 16, 6)
+	_cell(g, 18, 16, 6)
+
+	# Battle floor (override to open hall stone).
+	_rect(g, 8, 7, 23, 15, 0)
+
+	return {
+		"id": "champion_hall",
+		"name": "Champion Hall",
+		"tileset": "res://assets/tiles/portmery.png",
+		"width": W,
+		"height": H,
+		"tile_size": 16,
+		"grid": g,
+		"solid": [3, 4, 5, 6],
+		"encounter": [],
+		"spawn": [4, 12],
+		"portals": [
+			{
+				"tile": [2, 12],
+				"dest_zone": "tidewright_sanctum",
+				"dest_tile": [4, 12],
+			},
+		],
+		"npcs": [
+			{
+				"speaker": "Orrin",
+				"sprite": "res://assets/chars/npc_nessa.png",
+				"tile": [10, 8],
+				"action": "battle",
+				"dialogue": [
+					"Rock does not rage, it simply outlasts. Let us see what you outlast.",
+				],
+				"battle": {
+					"name": "Elite Four Orrin",
+					"team": [
+						["quarrylith", 38],
+						["duneclaw", 39],
+						["boulderhorn", 41],
+					],
+				},
+			},
+			{
+				"speaker": "Sable",
+				"sprite": "res://assets/chars/npc_maren.png",
+				"tile": [16, 8],
+				"action": "battle",
+				"dialogue": [
+					"The dark is patient. I suspect you are not. We shall find out who was.",
+				],
+				"battle": {
+					"name": "Elite Four Sable",
+					"team": [
+						["gloomkit", 39],
+						["saltvenom", 40],
+						["umbrahowl", 42],
+					],
+				},
+			},
+			{
+				"speaker": "Piper",
+				"sprite": "res://assets/chars/npc_pell.png",
+				"tile": [10, 13],
+				"action": "battle",
+				"dialogue": [
+					"The wind remembers every bird that ever doubted itself. Fly well.",
+				],
+				"battle": {
+					"name": "Elite Four Piper",
+					"team": [
+						["peckling", 39],
+						["galewings", 40],
+						["galecrest", 42],
+					],
+				},
+			},
+			{
+				"speaker": "Yara",
+				"sprite": "res://assets/chars/npc_nessa.png",
+				"tile": [16, 13],
+				"action": "battle",
+				"dialogue": [
+					"The tide has been waiting for you longer than you have been waiting for it.",
+				],
+				"battle": {
+					"name": "Elite Four Yara",
+					"team": [
+						["kelpfin", 39],
+						["reefmaw", 40],
+						["trenchmaw", 42],
+					],
+				},
+			},
+			{
+				"speaker": "Valerius",
+				"sprite": "res://assets/chars/npc_vell.png",
+				"tile": [13, 15],
+				"action": "battle",
+				"dialogue": [
+					"Four gates, one champion. You have earned every step that brought you to this floor.",
+					"Give me your all — I will give you a memory worth keeping. Go.",
+				],
+				"battle": {
+					"name": "Champion Valerius",
+					"team": [
+						["cinderpup", 44],
+						["galecrest", 45],
+						["psychelot", 45],
+						["drakewing", 46],
 					],
 				},
 			},
