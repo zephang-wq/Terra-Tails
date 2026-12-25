@@ -3,7 +3,7 @@
 > A FireRed-structure creature-collector, **151 original creatures** in the region of **Crestport**,
 > built on Godot 4.8-stable, 2D pixel art, targeting Windows + Android.
 >
-> Status: **PLAN (locked).** Last updated: 2026-12-24.
+> Status: **PLAN (locked).** Last updated: 2026-12-25.
 > Mandate: 100% original creatures. `pocketbeasts` and any prior "carryover" art/data stay untouched.
 
 ---
@@ -34,7 +34,7 @@ Roster total after full build: **151** (8 exist today, carried forward and re-ba
 | Villain team | **The Undertow** | Drains creatures' life-force; symbol = a spiral |
 | Villain boss | **The Tidewright** | Mysterious leader, revealed across the arc |
 
-### Gyms (slice = first 4)
+### Gyms (all 8 + endgame)
 
 | # | Type | Leader | Zone |
 |---|---|---|---|
@@ -42,15 +42,21 @@ Roster total after full build: **151** (8 exist today, carried forward and re-ba
 | 2 | Water | **Nessa**, harbor master | Brinemouth Docks |
 | 3 | Electric | **Maren**, gridwright | Gridhall |
 | 4 | Ghost | **Widow Vell**, ruin-keeper | Saltgrass Hollow |
+| 5 | Grass | **Bramble**, grove-keeper | Verdmere Grove |
+| 6 | Fighting | **Doran**, den-challenger | Brawlgate Den |
+| 7 | Psychic | **Oria**, spire-reader | Lucid Spire |
+| 8 | Dragon | **Veyra**, peak-warden | Wyrmkeep Peak |
+| — | (boss) | **The Tidewright** (brineshield ace) | Tidewright Sanctum |
+| — | (four) | **Orrin / Sable / Piper / Yara** | Champion Hall |
+| — | (champ) | **Valerius** (drakewing ace) | Champion Hall |
 
-(Gyms 5–8 + Elite Four + Champion land in M-3.)
-
-### Slice zones (7)
+### Zones (13)
 
 Portmery (hub) → Seawall Route → Crestgate Quarry → Brinemouth Docks → Gridhall →
-Saltgrass Marsh → Saltgrass Hollow.
+Saltgrass Marsh → Saltgrass Hollow (gated) → Verdmere Grove → Brawlgate Den → Lucid Spire →
+Wyrmkeep Peak → Tidewright Sanctum → Champion Hall (terminus).
 
-Approx. FireRed's Pallet→Vermilion span.
+Approx. FireRed's Pallet→Champion span.
 
 ---
 
@@ -145,10 +151,10 @@ Each milestone: build → **GUT green** → headless import scan → smoke run �
 - Save v4 in the wild; re-verify baseline (extend beyond 52 tests).
 
 ### M-3 · Scale-out
-- Gyms 5–8 + **Elite Four + Champion** (The Tidewright endgame).
-- **Full 151 roster** + full move pool + remaining zones.
-- Remaining AI art / sprite pass; legendaries.
-- Balance pass across the full dex.
+- ✅ ~~Gyms 5–8 + **Elite Four + Champion**~~ — **shipped** (`2a90fbe`, 2026-12-25): gyms 5–8 (Grass/Fighting/Psychic/Dragon), Tidewright boss, Elite Four, Champion Hall.
+- ✅ ~~**Full 151 roster**~~ — shipped (`e1fabd5`); move pool **LOCKED at 40**; 6 endgame zones shipped with gyms 5–8.
+- Legendaries ✅ shipped (`3bcaf35`); **remaining AI art / sprite pass → deferred to Step 4 (paid)**.
+- ✅ ~~Balance pass across the full dex~~ — shipped (`4a3b3b9`).
 
 ### M-final · Ship
 - Polish + full sprite consistency pass.
@@ -204,13 +210,20 @@ Each milestone: build → **GUT green** → headless import scan → smoke run �
 | 2026-12-24 | Slice depth = **4 gyms** |
 | 2026-12-24 | Battle = **PP + physical/special + status conditions** |
 | 2026-12-24 | World names **locked**: Marlowe / Corin / The Undertow / The Tidewright / Garrick / Nessa / Maren / Widow Vell |
+| 2026-12-25 | **Step 1 — Legendaries shipped** (`3bcaf35`): 5 originals (blazeclaw / brineshield / boltanvil / drakewing / umbrahowl); wild-banned except drakewing on seawall_route |
+| 2026-12-25 | **Step 2 — Balance pass shipped** (`4a3b3b9`): full-dex re-balance; CI 103/103, 2763 asserts |
+| 2026-12-25 | **Step 3 lineup locked** (user-approved): Gym 5 Grass L21–23 → Gym 6 Fighting L24–26 → Gym 7 Psychic L27–29 → Gym 8 Dragon L30–32 (non-legendary ace) → Tidewright L34–38 (brineshield ace) → Elite Four L38–42 → Champion Valerius L44–46 (drakewing ace) |
+| 2026-12-25 | **Step 3 zones + gates locked**: 6 new 32×24 zones (Verdmere Grove / Brawlgate Den / Lucid Spire / Wyrmkeep Peak / Tidewright Sanctum / Champion Hall); gated badge chain Hollow→Grove→Den→Spire→Peak→Sanctum→Hall; Hall = terminus, back portal only; leaders Bramble / Doran / Oria / Veyra; Tidewright + Elite Four + Champion award no badge (hall battles use optional-badge path) |
+| 2026-12-25 | **Step 3 art = placeholders**: reuse existing NPC sprites + tilesets; real AI art deferred to Step 4 (paid) |
+| 2026-12-25 | **Step 3 shipped** (`2a90fbe`): 13 zones, 6 new encounter tables (Lv 20+), 9 badge names; CI 103/103, 3646 asserts |
 
 ---
 
 ## 10. Open items (revisit)
 
-- Slice species list (the concrete ~48) — define in M-2 kickoff.
-- Gyms 5–8 types + leaders — define in M-3 kickoff.
-- Legendary set (3–5) — define in M-3 kickoff.
-- Full move pool (M-3) — size + list.
-- Rival/team rosters per gym — define in M-2 kickoff.
+- ~~Slice species list (the concrete ~48)~~ — **closed** (M-2 shipped).
+- ~~Gyms 5–8 types + leaders~~ — **closed 2026-12-25** (Step 3, `2a90fbe`).
+- ~~Legendary set (3–5)~~ — **closed 2026-12-25** (5 originals, `3bcaf35`).
+- ~~Full move pool (M-3) — size + list~~ — **closed**: pool **LOCKED at 40**.
+- ~~Rival/team rosters per gym~~ — **closed 2026-12-25** (all 8 leader teams + boss + Elite Four + Champion defined).
+- **Step 4 — real AI art** (paid): 151 creature sprites, NPC/trainer portraits, tileset pass; replaces the placeholder sprites/tilesets in the 6 endgame zones.
