@@ -58,7 +58,8 @@ func setup(z_id: String, data: Dictionary) -> void:
 			str(nd.get("sprite", "")),
 			_tile_of(nd.get("tile", [0, 0])),
 			_lines_of(nd.get("dialogue", [])),
-			str(nd.get("action", ""))
+			str(nd.get("action", "")),
+			nd.get("battle", {})
 		)
 		npcs.append(npc)
 	# Remember the tileset path for _ready (kept on self, not a separate var).

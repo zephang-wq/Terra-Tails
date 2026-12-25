@@ -18,9 +18,16 @@
 ##
 ## Usage (matches the Zone/Npc pattern — configure before `add_child`):
 ##   var bl := BattleLayer.new()
-##   bl.start(player_creature_dict, enemy_species_id, enemy_level)
+##   bl.start(player_creature_dict, enemy_species_id, enemy_level)   # wild
+##   # or
+##   bl.start_trainer(player_creature_dict, creature_dicts, "Corin") # trainer
 ##   bl.battle_ended.connect(on_ended)   # "win" | "lose" | "run" | "caught"
 ##   parent.add_child(bl)
+##
+## Trainer battles: the enemy is a multi-creature team. Catch and Run are
+## unavailable (you cannot flee or catch a trainer's pals). Each enemy that
+## faints grants XP (and can trigger a level-up and an evolution); gold is
+## paid once, at victory, summed over the whole team.
 ##
 ## `player_creature` is a reference into GameState.party, so HP/XP/level
 ## mutations here persist after the battle.
@@ -56,6 +63,13 @@ const ENEMY_BAR_W := 240.0
 
 var player: Dictionary = {}
 var enemy: Dictionary = {}
+# --- Trainer-battle state (wild battles run a 1-member team) ---
+var enemy_team: Array = []
+var enemy_idx := 0
+var is_trainer := false
+var trainer_name := ""
+## Set when a sent-out enemy faints mid-round; its replacement must not act.
+var _enemy_changed := false
 
 var _rng := RandomNumberGenerator.new()
 var _busy := false
@@ -89,7 +103,7 @@ var _flash_tween: Tween
 var _faint_tween: Tween
 
 
-## Configure the battle. Call before `add_child`.
+## Configure a wild battle. Call before `add_child`.
 func start(player_c: Dictionary, enemy_species_id: String, enemy_level: int) -> void:
 	player = player_c
 	# Stat stages don't carry over between fights; each battle starts flat.
@@ -101,6 +115,34 @@ func start(player_c: Dictionary, enemy_species_id: String, enemy_level: int) -> 
 		push_error("BattleLayer.start: unknown enemy species '%s'" % enemy_species_id)
 		return
 	enemy = GameState.make_creature(enemy_species_id, maxi(enemy_level, 1))
+	enemy_team = [enemy]
+	enemy_idx = 0
+	is_trainer = false
+	trainer_name = ""
+	_enemy_changed = false
+
+
+## Configure a trainer battle against a multi-creature enemy team.
+## `enemy_team_in` must hold fresh creature dicts (GameState.make_creature).
+## Call before `add_child`.
+func start_trainer(player_c: Dictionary, enemy_team_in: Array, trainer_name_in: String) -> void:
+	player = player_c
+	# Stat stages don't carry over between fights; each battle starts flat.
+	player["atk_buff"] = 0
+	player["def_buff"] = 0
+	_rng.randomize()
+	if enemy_team_in.is_empty():
+		push_error("BattleLayer.start_trainer: enemy team is empty")
+		return
+	for c in enemy_team_in:
+		c["atk_buff"] = 0
+		c["def_buff"] = 0
+	enemy_team = enemy_team_in
+	enemy_idx = 0
+	is_trainer = true
+	trainer_name = trainer_name_in
+	enemy = enemy_team[0]
+	_enemy_changed = false
 
 
 func _ready() -> void:
@@ -109,7 +151,10 @@ func _ready() -> void:
 	_refresh_header()
 	_update_hp()
 	_show_menu(true)
-	_message.text = "A wild %s appeared!" % _name_of(enemy)
+	if is_trainer:
+		_message.text = "%s challenges you!\nGo, %s!" % [trainer_name, _name_of(enemy)]
+	else:
+		_message.text = "A wild %s appeared!" % _name_of(enemy)
 
 
 # ---------------------------------------------------------------------------
@@ -184,7 +229,11 @@ func _build_ui() -> void:
 	_top_row.add_theme_constant_override("v_separation", 8)
 	menu.add_child(_top_row)
 
-	var top_labels: Array[String] = ["Fight", "Catch", "Switch", "Bag", "Run"]
+	var top_labels: Array[String]
+	if is_trainer:
+		top_labels = ["Fight", "Switch", "Bag"]
+	else:
+		top_labels = ["Fight", "Catch", "Switch", "Bag", "Run"]
 	for i in top_labels.size():
 		var btn := _make_menu_button(top_labels[i], Vector2(150, 44))
 		btn.pressed.connect(_on_top_pressed.bind(i))
@@ -200,7 +249,10 @@ func _build_ui() -> void:
 
 	var hint := Label.new()
 	hint.position = Vector2(60, 660)
-	hint.text = "Arrows/WASD: move   Z/E/Enter/Space: confirm   X/Esc: back / Run"
+	if is_trainer:
+		hint.text = "Arrows/WASD: move   Z/E/Enter/Space: confirm   X/Esc: back"
+	else:
+		hint.text = "Arrows/WASD: move   Z/E/Enter/Space: confirm   X/Esc: back / Run"
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_color_override("font_color", Color(0.7, 0.75, 0.85))
 	root.add_child(hint)
@@ -252,6 +304,24 @@ func _swap_player_sprite() -> void:
 	_player_sprite.position = Vector2(300, 470)
 	_player_sprite.scale = Vector2.ONE
 	_player_sprite.modulate = Color.WHITE
+
+
+## Re-point the enemy sprite at a new species (next team member sent out).
+func _swap_enemy_sprite() -> void:
+	if _enemy_sprite == null or not is_instance_valid(_enemy_sprite):
+		return
+	# A faint/flash tween may still be animating this sprite; stop it.
+	for tw in [_faint_tween, _flash_tween]:
+		if tw != null and tw.is_valid():
+			tw.kill()
+	var path := CREATURE_SPRITE_DIR + _species_id_of(enemy) + ".png"
+	if not ResourceLoader.exists(path):
+		push_warning("BattleLayer: missing creature sprite for '%s'" % _species_id_of(enemy))
+		return
+	_enemy_sprite.texture = load(path)
+	_enemy_sprite.position = Vector2(920, 230)
+	_enemy_sprite.scale = Vector2.ONE
+	_enemy_sprite.modulate = Color.WHITE
 
 
 # ---------------------------------------------------------------------------
@@ -385,7 +455,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_confirm_sub(_selection)
 		KEY_X, KEY_ESCAPE:
 			if _menu_state == "top":
-				_set_selection(_top_buttons.size() - 1)  # move selection to Run
+				if not is_trainer:
+					_set_selection(_top_buttons.size() - 1)  # move selection to Run
 			else:
 				_back_to_top()
 
@@ -406,10 +477,13 @@ func _confirm_top(index: int) -> void:
 	if _busy or _over or _menu_state != "top" or index >= _top_buttons.size():
 		return
 	_busy = true
-	if index == 4:
-		await _do_run()
-		return
-	await _open_sub(["moves", "balls", "party", "bag"][index])
+	if is_trainer:
+		await _open_sub(["moves", "party", "bag"][index])
+	else:
+		if index == 4:
+			await _do_run()
+			return
+		await _open_sub(["moves", "balls", "party", "bag"][index])
 	if not _over:
 		_busy = false
 
@@ -547,6 +621,7 @@ func _do_bag(item_id: String) -> void:
 # ---------------------------------------------------------------------------
 
 func _fight_round(player_move: Dictionary) -> void:
+	_enemy_changed = false  # this round starts with the current active
 	var enemy_move := _enemy_pick_move()
 	var p_spe := int(player.get("stats", {}).get("spe", 5))
 	var e_spe := int(enemy.get("stats", {}).get("spe", 5))
@@ -554,7 +629,9 @@ func _fight_round(player_move: Dictionary) -> void:
 		await _do_action(true, player_move)
 		if _over:
 			return
-		await _do_action(false, enemy_move)
+		# A replacement sent out this round must not also act.
+		if not _enemy_changed and int(enemy.get("hp", 0)) > 0:
+			await _do_action(false, enemy_move)
 	else:
 		await _do_action(false, enemy_move)
 		if _over:
@@ -564,7 +641,8 @@ func _fight_round(player_move: Dictionary) -> void:
 	# --- End of turn: poison/burn drain, sleep counts down ---
 	if not _over:
 		await _turn_end(player, true)
-	if not _over:
+	# A replacement sent out this round must not drain/count down either.
+	if not _over and not _enemy_changed:
 		await _turn_end(enemy, false)
 
 
@@ -589,12 +667,16 @@ func _turn_end(c: Dictionary, is_player: bool) -> void:
 			c["status_turns"] = turns
 			await _say("%s is fast asleep..." % _name_of(c))
 	if (st == "poison" or st == "burn") and int(c.get("hp", 0)) <= 0:
-		_faint(_enemy_sprite if is_player else _player_sprite)
+		_faint(_player_sprite if is_player else _enemy_sprite)
 		await _say("%s fainted!" % _name_of(c))
 		if is_player:
 			await _defeat()
 		else:
-			await _victory()
+			await _award_xp(c)
+			if enemy_idx + 1 < enemy_team.size():
+				await _send_next_enemy()
+			else:
+				await _victory()
 
 
 func _enemy_pick_move() -> Dictionary:
@@ -645,7 +727,11 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 		atk_c["pp"] = cur_pp
 
 	# --- Status move (power is null/0) ---
-	if int(move.get("power", 0) or 0) <= 0:
+	# `power` may be null (status moves) or a float. Note: GDScript's `or` is a
+	# boolean operator, so `int(x or 0)` collapses any truthy x to int(true)=1 —
+	# guard the null case explicitly instead of using the `or` idiom.
+	var move_power := int(move.get("power", 0)) if move.get("power", 0) != null else 0
+	if move_power <= 0:
 		var effect := str(move.get("effect", ""))
 		match effect:
 			"def_up":
@@ -696,7 +782,7 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 	var crit := _rng.randf() < 0.0625
 	var res := DamageScript.calculate(
 		int(atk_c.get("level", 1)),
-		int(move.get("power", 0) or 0),
+		move_power,
 		atk_stat,
 		def_stat,
 		stab,
@@ -722,16 +808,21 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 		_faint(_enemy_sprite if player_turn else _player_sprite)
 		await _say("%s fainted!" % _name_of(def_c))
 		if player_turn:
-			await _victory()
+			await _award_xp(def_c)
+			if enemy_idx + 1 < enemy_team.size():
+				await _send_next_enemy()
+			else:
+				await _victory()
 		else:
 			await _defeat()
 
 
-## Grant gold and XP (and apply level-ups) to the player's active creature,
-## then check for an evolution.
-func _victory() -> void:
-	var esp := GameData.get_species(_species_id_of(enemy))
-	var gain := XpScript.gain(int(enemy.get("level", 1)), int(esp.get("base_xp", 50)))
+## Grant the active creature XP for one fainted enemy, apply level-ups, and
+## check for an evolution. Called once per enemy that faints (wild and
+## trainer battles alike).
+func _award_xp(foe: Dictionary) -> void:
+	var esp := GameData.get_species(_species_id_of(foe))
+	var gain := XpScript.gain(int(foe.get("level", 1)), int(esp.get("base_xp", 50)))
 	var before := maxi(int(player.get("level", 1)), 1)
 	var xp := maxi(int(player.get("xp", 0)), 0) + gain
 	var level := before
@@ -750,17 +841,37 @@ func _victory() -> void:
 	if level > before:
 		await _say("%s grew to level %d!" % [_name_of(player), level])
 
-	# --- Gold reward ---
-	var reward := WIN_GOLD_BASE + int(enemy.get("level", 1)) * WIN_GOLD_PER_LEVEL
-	GameState.add_gold(reward)
-	_refresh_header()
-	await _say("You earned %d gold!" % reward)
-
 	# --- Evolution check ---
 	var sp := GameData.get_species(_species_id_of(player))
 	if not sp.is_empty() and EvolutionScript.should_evolve(player, sp):
 		await _evolve()
 
+
+## The trainer's active fainted but the team has more: send the next one
+## out. Stat stages are reset (they never survive a switch) and the HP bar
+## snaps to the new creature instead of tweening.
+func _send_next_enemy() -> void:
+	enemy_idx += 1
+	enemy = enemy_team[enemy_idx]
+	enemy["atk_buff"] = 0
+	enemy["def_buff"] = 0
+	_enemy_changed = true  # replacement: skip the rest of this round
+	_swap_enemy_sprite()
+	_refresh_header()
+	_hp_ready = false
+	_update_hp()
+	await _say("Go, %s!" % _name_of(enemy))
+
+
+## Battle won: grant the gold reward (summed over the whole enemy team in
+## trainer battles) and close the battle. XP was already granted per faint.
+func _victory() -> void:
+	var reward := 0
+	for foe in enemy_team:
+		reward += WIN_GOLD_BASE + int(foe.get("level", 1)) * WIN_GOLD_PER_LEVEL
+	GameState.add_gold(reward)
+	_refresh_header()
+	await _say("You earned %d gold!" % reward)
 	_end("win")
 
 
@@ -877,7 +988,10 @@ static func _buffed_stat(base: int, stacks: int) -> int:
 
 func _refresh_header() -> void:
 	_player_name.text = "%s  Lv.%d" % [_name_of(player), int(player.get("level", 1))]
-	_enemy_name.text = "Wild %s  Lv.%d" % [_name_of(enemy), int(enemy.get("level", 1))]
+	if is_trainer:
+		_enemy_name.text = "%s  Lv.%d" % [_name_of(enemy), int(enemy.get("level", 1))]
+	else:
+		_enemy_name.text = "Wild %s  Lv.%d" % [_name_of(enemy), int(enemy.get("level", 1))]
 	if _gold_label != null:
 		_gold_label.text = "Gold  %d" % int(GameState.gold)
 

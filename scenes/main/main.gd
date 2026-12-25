@@ -129,6 +129,11 @@ func _on_player_stepped(t: Vector2i) -> void:
 		if npc.tile == t:
 			if npc.action == "shop":
 				_open_shop(npc.speaker)
+			elif npc.action == "battle" and not npc.battle.get("team", []).is_empty():
+				_start_trainer_battle(
+					str(npc.battle.get("name", npc.speaker)),
+					npc.battle.get("team", [])
+				)
 			else:
 				_show_dialogue(npc.speaker, npc.lines)
 			return
@@ -186,6 +191,28 @@ func _start_battle(species_id: String, level: int) -> void:
 	_player.enabled = false
 	_battle = BattleLayer.new()
 	_battle.start(GameState.party[0], species_id, level)
+	_battle.battle_ended.connect(_on_battle_ended)
+	add_child(_battle)
+
+
+## Trainer battle: the enemy team is [[species_id, level], ...] from the
+## zone's NPC data; creatures are minted at battle start (never persisted).
+func _start_trainer_battle(trainer_name: String, team: Array) -> void:
+	if GameState.party.is_empty():
+		return
+	var creatures: Array = []
+	for entry in team:
+		var pair: Array = entry if entry is Array else []
+		var species_id := str(pair[0]) if pair.size() > 0 else ""
+		var level := int(pair[1]) if pair.size() > 1 else 3
+		if not species_id.is_empty() and not GameData.get_species(species_id).is_empty():
+			creatures.append(GameState.make_creature(species_id, level))
+	if creatures.is_empty():
+		return
+	_busy = true
+	_player.enabled = false
+	_battle = BattleLayer.new()
+	_battle.start_trainer(GameState.party[0], creatures, trainer_name)
 	_battle.battle_ended.connect(_on_battle_ended)
 	add_child(_battle)
 

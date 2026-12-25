@@ -11,6 +11,7 @@ var speaker := ""
 var tile := Vector2i.ZERO
 var lines: Array[String] = []
 var action := ""  # e.g. "shop" — what stepping on this NPC does ("" = dialogue)
+var battle := {}  # {"name": String, "team": [[species_id, level], ...]} for action == "battle"
 
 
 ## Configure from zone data. Call before adding to the tree.
@@ -19,12 +20,14 @@ func configure(
 	sprite_path: String,
 	t: Vector2i,
 	dialog: Array[String],
-	act := ""
+	act := "",
+	bat: Dictionary = {}
 ) -> void:
 	speaker = sp
 	tile = t
 	lines = dialog
 	action = act
+	battle = bat
 	set_meta("sprite_path", sprite_path)
 
 
