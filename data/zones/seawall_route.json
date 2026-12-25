@@ -848,6 +848,17 @@
 				2,
 				23
 			]
+		},
+		{
+			"dest_tile": [
+				4,
+				12
+			],
+			"dest_zone": "crestgate_quarry",
+			"tile": [
+				24,
+				12
+			]
 		}
 	],
 	"solid": [

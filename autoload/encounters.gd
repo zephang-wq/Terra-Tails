@@ -18,9 +18,30 @@ const ZONES := {
 		{ "species_id": "tidepinch", "weight": 60, "level_min": 3, "level_max": 5 },
 		{ "species_id": "anvil_golem", "weight": 10, "level_min": 5, "level_max": 6 },
 	],
+	"crestgate_quarry": [
+		{ "species_id": "anvil_golem", "weight": 40, "level_min": 5, "level_max": 7 },
+		{ "species_id": "quarrylith", "weight": 30, "level_min": 4, "level_max": 6 },
+		{ "species_id": "fistpup", "weight": 30, "level_min": 3, "level_max": 5 },
+	],
+	"brinemouth_docks": [
+		{ "species_id": "brineshield", "weight": 35, "level_min": 4, "level_max": 6 },
+		{ "species_id": "brinemite", "weight": 35, "level_min": 4, "level_max": 6 },
+		{ "species_id": "kelpfin", "weight": 30, "level_min": 4, "level_max": 6 },
+	],
+	"gridhall": [
+		{ "species_id": "staticrat", "weight": 40, "level_min": 4, "level_max": 6 },
+		{ "species_id": "sparkmoth", "weight": 30, "level_min": 5, "level_max": 6 },
+		{ "species_id": "ironkit", "weight": 30, "level_min": 4, "level_max": 6 },
+	],
 	"saltgrass_marsh": [
-		{ "species_id": "marshwisp", "weight": 55, "level_min": 3, "level_max": 5 },
-		{ "species_id": "staticrat", "weight": 35, "level_min": 3, "level_max": 5 },
+		{ "species_id": "marshwisp", "weight": 50, "level_min": 4, "level_max": 6 },
+		{ "species_id": "reedstallion", "weight": 30, "level_min": 4, "level_max": 6 },
+		{ "species_id": "staticrat", "weight": 20, "level_min": 3, "level_max": 5 },
+	],
+	"saltgrass_hollow": [
+		{ "species_id": "gloomkit", "weight": 35, "level_min": 5, "level_max": 7 },
+		{ "species_id": "hollowkit", "weight": 35, "level_min": 5, "level_max": 7 },
+		{ "species_id": "umbrahowl", "weight": 30, "level_min": 6, "level_max": 7 },
 	],
 }
 

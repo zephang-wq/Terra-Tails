@@ -5,10 +5,14 @@
 ## Generates (deterministic, palette-locked per docs/STYLE.md):
 ##   res://assets/tiles/portmery.png   8x2 grid of 16x16 tiles (128x32)
 ##   res://assets/tiles/seawall.png    8x2 grid of 16x16 tiles (128x32)
+##   res://assets/tiles/quarry.png     Crestgate Quarry biome sheet
+##   res://assets/tiles/docks.png      Brinemouth Docks biome sheet
+##   res://assets/tiles/gridhall.png   Gridhall biome sheet
+##   res://assets/tiles/marsh.png      Saltgrass Marsh biome sheet
+##   res://assets/tiles/hollow.png     Saltgrass Hollow biome sheet
 ##   res://assets/chars/player.png     4x2 grid of 16x16 frames, 8 directions
-##   res://assets/chars/npc_mara.png   ditto
-##   res://assets/chars/npc_pell.png   ditto
-##   res://assets/chars/npc_tess.png   ditto
+##   res://assets/chars/npc_*.png      ditto (mara, pell, tess,
+##                                     garrick, nessa, maren, vell)
 ##
 ## Frame order (shared with scripts/world/player_body.gd):
 ##   0 down, 1 down-right, 2 right, 3 up-right, 4 up, 5 up-left, 6 left, 7 down-left
@@ -81,10 +85,19 @@ func _initialize() -> void:
 	for f in [
 		[OUT + "portmery.png", _make_portmery()],
 		[OUT + "seawall.png", _make_seawall()],
+		[OUT + "quarry.png", _make_quarry()],
+		[OUT + "docks.png", _make_docks()],
+		[OUT + "gridhall.png", _make_gridhall()],
+		[OUT + "marsh.png", _make_marsh()],
+		[OUT + "hollow.png", _make_hollow()],
 		[CHAR_OUT + "player.png", _make_char(TIDE, SLATE)],
 		[CHAR_OUT + "npc_mara.png", _make_char(RUST, SLATE)],
 		[CHAR_OUT + "npc_pell.png", _make_char(GHOST, SNOW)],
 		[CHAR_OUT + "npc_tess.png", _make_char(SPARK, SLATE)],
+		[CHAR_OUT + "npc_garrick.png", _make_char(RUST, DUNE)],
+		[CHAR_OUT + "npc_nessa.png", _make_char(ABYSS, TIDE)],
+		[CHAR_OUT + "npc_maren.png", _make_char(IRON, SPARK)],
+		[CHAR_OUT + "npc_vell.png", _make_char(GHOST, CHALK)],
 	]:
 		var path: String = f[0]
 		var img: Image = f[1]
@@ -137,6 +150,81 @@ func _make_seawall() -> Image:
 	_place(img, 5, _tile_rock())
 	_place(img, 6, _tile_house_wall())
 	_place(img, 7, _tile_driftwood())
+	return img
+
+
+## Crestgate Quarry atlas: 0 grit floor, 1 concrete path, 2 rock wall,
+## 3 blast dune, 4 blast pit, 5 timber beam, 6 weeds, 7 supply crates.
+func _make_quarry() -> Image:
+	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
+	_place(img, 0, _tile_grit())
+	_place(img, 1, _tile_path())
+	_place(img, 2, _tile_rock())
+	_place(img, 3, _tile_dune())
+	_place(img, 4, _tile_pit())
+	_place(img, 5, _tile_beam())
+	_place(img, 6, _tile_tall_grass())
+	_place(img, 7, _tile_crates())
+	return img
+
+
+## Brinemouth Docks atlas: 0 sand, 1 sea, 2 pier plank, 3 driftwood crate,
+## 4 seawall block, 5 dune, 6 moored boat, 7 reeds.
+func _make_docks() -> Image:
+	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
+	_place(img, 0, _tile_sand())
+	_place(img, 1, _tile_sea())
+	_place(img, 2, _tile_pier())
+	_place(img, 3, _tile_driftwood())
+	_place(img, 4, _tile_seawall())
+	_place(img, 5, _tile_dune())
+	_place(img, 6, _tile_boat())
+	_place(img, 7, _tile_tall_grass())
+	return img
+
+
+## Gridhall atlas: 0 concrete floor, 1 iron panel, 2 steel wall,
+## 3 live conduit, 4 power pylon, 5 hazard stripe, 6 weeds, 7 crates.
+func _make_gridhall() -> Image:
+	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
+	_place(img, 0, _tile_path())
+	_place(img, 1, _tile_iron())
+	_place(img, 2, _tile_seawall())
+	_place(img, 3, _tile_conduit())
+	_place(img, 4, _tile_pylon())
+	_place(img, 5, _tile_hazard())
+	_place(img, 6, _tile_tall_grass())
+	_place(img, 7, _tile_crates())
+	return img
+
+
+## Saltgrass Marsh atlas: 0 mud, 1 tall grass, 2 pine wall, 3 silt bank,
+## 4 pool, 5 reeds, 6 driftwood, 7 rock.
+func _make_marsh() -> Image:
+	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
+	_place(img, 0, _tile_mud())
+	_place(img, 1, _tile_tall_grass())
+	_place(img, 2, _tile_house_wall())
+	_place(img, 3, _tile_dune())
+	_place(img, 4, _tile_sea())
+	_place(img, 5, _tile_reed())
+	_place(img, 6, _tile_driftwood())
+	_place(img, 7, _tile_rock())
+	return img
+
+
+## Saltgrass Hollow atlas: 0 hush floor, 1 pine wall, 2 chime cluster,
+## 3 settling mist, 4 tall grass, 5 rock, 6 wisp light, 7 silt bank.
+func _make_hollow() -> Image:
+	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
+	_place(img, 0, _tile_hollow_floor())
+	_place(img, 1, _tile_house_wall())
+	_place(img, 2, _tile_chime())
+	_place(img, 3, _tile_mist())
+	_place(img, 4, _tile_tall_grass())
+	_place(img, 5, _tile_rock())
+	_place(img, 6, _tile_wisp())
+	_place(img, 7, _tile_dune())
 	return img
 
 
@@ -341,6 +429,218 @@ func _tile_driftwood() -> Image:
 				img.set_pixel(x, y, RUST)
 			elif y in [4, 8, 12] and _hash(x, y, 15) % 2 == 0:
 				img.set_pixel(x, y, IRON)
+	return img
+
+
+# ---------- biome tiles (M-2 zone buildout) ----------
+
+func _tile_grit() -> Image:
+	var img := _fill(SHELL)
+	for y in T:
+		for x in T:
+			var h := _hash(x, y, 16)
+			if h % 7 == 0:
+				img.set_pixel(x, y, DUNE)
+			elif h % 13 == 0:
+				img.set_pixel(x, y, CONCRETE)
+			elif h % 29 == 0:
+				img.set_pixel(x, y, MIST)
+	return img
+
+
+func _tile_iron() -> Image:
+	var img := _fill(IRON)
+	for y in T:
+		for x in [3, 7, 11, 15]:
+			img.set_pixel(x, y, STEEL)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 17) % 23 == 0:
+				img.set_pixel(x, y, ALLOY)
+	return img
+
+
+func _tile_pit() -> Image:
+	var img := _fill(ABYSS)
+	for y in T:
+		for x in T:
+			var h := _hash(x, y, 18)
+			if y < 2:
+				img.set_pixel(x, y, CONCRETE)
+			elif h % 11 == 0:
+				img.set_pixel(x, y, STEEL)
+			elif h % 23 == 0:
+				img.set_pixel(x, y, INK)
+	return img
+
+
+func _tile_beam() -> Image:
+	var img := _fill(DUNE)
+	for y in [4, 5, 10, 11]:
+		for x in T:
+			img.set_pixel(x, y, RUST)
+	for y in T:
+		for x in T:
+			if x in [2, 13]:
+				img.set_pixel(x, y, IRON)
+			elif _hash(x, y, 19) % 19 == 0:
+				img.set_pixel(x, y, STEEL)
+	return img
+
+
+func _tile_crates() -> Image:
+	var img := _fill(IRON)
+	_rect(img, 2, 2, 13, 13, RUST)
+	_rect(img, 4, 4, 11, 11, DUNE)
+	_px(img, 8, 8, IRON)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 20) % 29 == 0:
+				img.set_pixel(x, y, STEEL)
+	return img
+
+
+func _tile_boat() -> Image:
+	var img := _fill(TIDE)
+	_rect(img, 3, 4, 12, 12, RUST)
+	_rect(img, 4, 5, 11, 11, DUNE)
+	_rect(img, 6, 6, 9, 10, CHALK)
+	for x in T:
+		img.set_pixel(x, 14, LAGOON)
+		img.set_pixel(x, 15, FOAM)
+	for x in range(4, 12):
+		img.set_pixel(x, 2, ALLOY)
+	_px(img, 8, 1, INK)
+	return img
+
+
+func _tile_conduit() -> Image:
+	var img := _fill(STEEL)
+	for y in [6, 7, 8, 9]:
+		for x in T:
+			img.set_pixel(x, y, IRON)
+	for x in range(2, 14, 3):
+		img.set_pixel(x, 6, SPARK)
+		img.set_pixel(x, 9, SPARK)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 21) % 23 == 0:
+				img.set_pixel(x, y, ALLOY)
+	return img
+
+
+func _tile_pylon() -> Image:
+	var img := _fill(CONCRETE)
+	_rect(img, 7, 3, 8, 14, STEEL)
+	_rect(img, 4, 3, 11, 3, ALLOY)
+	_px(img, 4, 2, SPARK)
+	_px(img, 11, 2, SPARK)
+	_px(img, 7, 1, SPARK)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 22) % 19 == 0:
+				img.set_pixel(x, y, MIST)
+	return img
+
+
+func _tile_hazard() -> Image:
+	var img := _fill(IRON)
+	for y in T:
+		for x in T:
+			if (x + y) % 6 in [0, 1]:
+				img.set_pixel(x, y, SPARK)
+			elif (x + y) % 6 in [3, 4]:
+				img.set_pixel(x, y, STEEL)
+	return img
+
+
+func _tile_mud() -> Image:
+	var img := _fill(MOSS)
+	for y in T:
+		for x in T:
+			var h := _hash(x, y, 23)
+			if h % 7 == 0:
+				img.set_pixel(x, y, PINE)
+			elif h % 13 == 0:
+				img.set_pixel(x, y, MEADOW)
+			elif h % 29 == 0:
+				img.set_pixel(x, y, DUNE)
+	return img
+
+
+func _tile_reed() -> Image:
+	var img := _fill(MEADOW)
+	for x in range(1, T, 3):
+		var tip := 2 + (x % 4)
+		img.set_pixel(x, tip, SPROUT)
+		img.set_pixel(x, tip + 1, SPROUT)
+		img.set_pixel(x, tip + 2, MOSS)
+		img.set_pixel(x, tip + 3, MOSS)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 24) % 5 == 0 and y >= 10:
+				img.set_pixel(x, y, PINE)
+			elif _hash(x, y, 25) % 23 == 0:
+				img.set_pixel(x, y, DUNE)
+	return img
+
+
+func _tile_hollow_floor() -> Image:
+	var img := _fill(SLATE)
+	for y in T:
+		for x in T:
+			var h := _hash(x, y, 26)
+			if h % 11 == 0:
+				img.set_pixel(x, y, CONCRETE)
+			elif h % 17 == 0:
+				img.set_pixel(x, y, INK)
+			elif h % 41 == 0:
+				img.set_pixel(x, y, GHOST)
+	return img
+
+
+func _tile_chime() -> Image:
+	var img := _fill(MIST)
+	_rect(img, 5, 2, 6, 9, ALLOY)
+	_rect(img, 9, 2, 10, 11, ALLOY)
+	_px(img, 5, 10, CHALK)
+	_px(img, 6, 10, CHALK)
+	_px(img, 9, 12, CHALK)
+	_px(img, 10, 12, CHALK)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 27) % 23 == 0:
+				img.set_pixel(x, y, SNOW)
+	return img
+
+
+func _tile_mist() -> Image:
+	var img := _fill(MIST)
+	for y in T:
+		for x in T:
+			var h := _hash(x, y, 28)
+			if y in [5, 6, 9, 10] and h % 2 == 0:
+				img.set_pixel(x, y, CHALK)
+			elif h % 19 == 0:
+				img.set_pixel(x, y, SNOW)
+			elif h % 29 == 0:
+				img.set_pixel(x, y, MIST)
+	return img
+
+
+func _tile_wisp() -> Image:
+	var img := _fill(INK)
+	for y in T:
+		for x in T:
+			if _hash(x, y, 29) % 17 == 0:
+				img.set_pixel(x, y, GHOST)
+			elif _hash(x, y, 30) % 29 == 0:
+				img.set_pixel(x, y, CHALK)
+	for y in range(6, 11):
+		for x in range(6, 11):
+			if abs(x - 7) + abs(y - 8) <= 2:
+				img.set_pixel(x, y, GHOST)
+	_px(img, 7, 8, CHALK)
 	return img
 
 
