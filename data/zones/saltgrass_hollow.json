@@ -827,6 +827,7 @@
 		{
 			"action": "battle",
 			"battle": {
+				"badge": "saltgrass_hollow",
 				"name": "Gym Leader Widow Vell",
 				"team": [
 					[

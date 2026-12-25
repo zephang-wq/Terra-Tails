@@ -306,6 +306,7 @@ func _build_quarry() -> Dictionary:
 				"tile": [30, 12],
 				"dest_zone": "brinemouth_docks",
 				"dest_tile": [4, 12],
+				"requires": ["crestgate_quarry"],
 			},
 		],
 		"npcs": [
@@ -320,6 +321,7 @@ func _build_quarry() -> Dictionary:
 				],
 				"battle": {
 					"name": "Gym Leader Garrick",
+					"badge": "crestgate_quarry",
 					"team": [
 						["quarrylith", 8],
 						["boulderhorn", 9],
@@ -403,6 +405,7 @@ func _build_docks() -> Dictionary:
 				"tile": [30, 12],
 				"dest_zone": "gridhall",
 				"dest_tile": [4, 12],
+				"requires": ["brinemouth_docks"],
 			},
 		],
 		"npcs": [
@@ -417,6 +420,7 @@ func _build_docks() -> Dictionary:
 				],
 				"battle": {
 					"name": "Gym Leader Nessa",
+					"badge": "brinemouth_docks",
 					"team": [
 						["kelpfin", 11],
 						["reefmaw", 12],
@@ -504,6 +508,7 @@ func _build_gridhall() -> Dictionary:
 				"tile": [30, 12],
 				"dest_zone": "saltgrass_marsh",
 				"dest_tile": [4, 12],
+				"requires": ["gridhall"],
 			},
 		],
 		"npcs": [
@@ -518,6 +523,7 @@ func _build_gridhall() -> Dictionary:
 				],
 				"battle": {
 					"name": "Gym Leader Maren",
+					"badge": "gridhall",
 					"team": [
 						["sparkmoth", 14],
 						["voltrix", 15],
@@ -692,6 +698,7 @@ func _build_hollow() -> Dictionary:
 				],
 				"battle": {
 					"name": "Gym Leader Widow Vell",
+					"badge": "saltgrass_hollow",
 					"team": [
 						["hollowkit", 17],
 						["hollowphant", 18],

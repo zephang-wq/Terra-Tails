@@ -13,7 +13,7 @@
 ## Versions older than SAVE_VERSION pass through `migrate()` version-by-version.
 extends Node
 
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 const SAVE_PATH := "user://save.json"
 
 
@@ -41,6 +41,7 @@ func save_game() -> bool:
 		"flags": GameState.flags,
 		"dex_seen": GameState.dex_seen,
 		"dex_caught": GameState.dex_caught,
+		"badges": GameState.badges,
 		"player": {
 			"zone": GameState.player_zone,
 			"tile": [GameState.player_tile.x, GameState.player_tile.y],
@@ -82,6 +83,7 @@ func load_game() -> bool:
 	# a plain Array assignment into a typed-array property).
 	GameState.dex_seen = _str_array(state.get("dex_seen", []))
 	GameState.dex_caught = _str_array(state.get("dex_caught", []))
+	GameState.badges = _str_array(state.get("badges", []))
 	var player: Dictionary = state.get("player", {})
 	if player is Dictionary and player.has("zone") and player.has("tile"):
 		GameState.player_zone = str(player["zone"])
@@ -104,6 +106,8 @@ func migrate(data: Dictionary) -> Dictionary:
 			data = _migrate_2_to_3(data)
 		elif v == 3:
 			data = _migrate_3_to_4(data)
+		elif v == 4:
+			data = _migrate_4_to_5(data)
 		v += 1
 		data["version"] = v
 	if int(data.get("version", 0)) > SAVE_VERSION:
@@ -169,5 +173,15 @@ func _migrate_3_to_4(data: Dictionary) -> Dictionary:
 				c["atk_buff"] = 0
 			if not c.has("def_buff"):
 				c["def_buff"] = 0
+	data["state"] = state
+	return data
+
+
+## v4 -> v5: add the badge list (v4 predates gym-badge progression).
+## New saves start with no badges, matching a fresh GameState. Idempotent.
+func _migrate_4_to_5(data: Dictionary) -> Dictionary:
+	var state: Dictionary = data.get("state", {})
+	if not state.has("badges"):
+		state["badges"] = []
 	data["state"] = state
 	return data

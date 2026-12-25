@@ -827,6 +827,7 @@
 		{
 			"action": "battle",
 			"battle": {
+				"badge": "brinemouth_docks",
 				"name": "Gym Leader Nessa",
 				"team": [
 					[
@@ -873,6 +874,9 @@
 				12
 			],
 			"dest_zone": "gridhall",
+			"requires": [
+				"brinemouth_docks"
+			],
 			"tile": [
 				30,
 				12

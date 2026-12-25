@@ -10,6 +10,14 @@ const ZONES_DIR := "res://data/zones/"
 const HOME_ZONE := "portmery"
 const HOME_TILE := Vector2i(16, 12)
 
+# Display names for badge ids (ids are the awarding gym's zone id).
+const BADGE_NAMES := {
+	"crestgate_quarry": "Crestgate Badge",
+	"brinemouth_docks": "Brinemouth Badge",
+	"gridhall": "Gridhall Badge",
+	"saltgrass_hollow": "Saltgrass Badge",
+}
+
 var _zone: Zone
 var _player: Player
 var _dialogue: DialogueBox
@@ -18,6 +26,8 @@ var _battle: BattleLayer
 var _zone_label: Label
 var _rng := RandomNumberGenerator.new()
 var _busy := false  # dialogue or battle in progress
+var _pending_badge := ""  # badge id to award if the current trainer battle is won
+var _pending_trainer := ""  # trainer name for the badge-award dialogue
 
 
 func _ready() -> void:
@@ -115,6 +125,13 @@ func _on_player_stepped(t: Vector2i) -> void:
 	var portal := _zone.portal_at(t.x, t.y)
 	if not portal.is_empty():
 		var dest := str(portal.get("dest_zone", ""))
+		# Badge gate: the forward portal is shut until every required badge
+		# is held. Backtrack portals carry no "requires" and stay open.
+		var requires: Array = portal.get("requires", [])
+		var missing := _missing_badges(requires)
+		if not missing.is_empty():
+			_show_dialogue("???", _gate_lines(missing))
+			return
 		var dest_raw: Array = portal.get("dest_tile", [HOME_TILE.x, HOME_TILE.y])
 		var dest_tile := Vector2i(
 			int(dest_raw[0]) if dest_raw.size() > 0 else HOME_TILE.x,
@@ -132,7 +149,8 @@ func _on_player_stepped(t: Vector2i) -> void:
 			elif npc.action == "battle" and not npc.battle.get("team", []).is_empty():
 				_start_trainer_battle(
 					str(npc.battle.get("name", npc.speaker)),
-					npc.battle.get("team", [])
+					npc.battle.get("team", []),
+					str(npc.battle.get("badge", ""))
 				)
 			else:
 				_show_dialogue(npc.speaker, npc.lines)
@@ -143,6 +161,41 @@ func _on_player_stepped(t: Vector2i) -> void:
 		var entry := Encounters.roll_encounter(GameState.player_zone, _rng)
 		if not entry.is_empty():
 			_start_battle(str(entry.get("species_id", "")), int(entry.get("level", 3)))
+
+
+# ---------------------------------------------------------------------------
+# Badge gating helpers
+# ---------------------------------------------------------------------------
+
+## Return the badge ids in `requires` that the player has not yet earned.
+func _missing_badges(requires: Array) -> Array:
+	var out: Array = []
+	for id in requires:
+		var bid := str(id)
+		if not GameState.has_badge(bid):
+			out.append(bid)
+	return out
+
+
+## Build a short, in-world line describing which badge(s) block a portal.
+func _gate_lines(missing: Array) -> Array[String]:
+	var names: Array[String] = []
+	for id in missing:
+		names.append(str(BADGE_NAMES.get(str(id), str(id))))
+	var joined := names[0]
+	if names.size() > 1:
+		joined = ",".join(names.slice(0, -2)) + " and " + names[-1]
+	return ["The way ahead is held shut. You need the %s to pass." % joined]
+
+
+## Lines a leader speaks when handing over the badge after a win.
+func _badge_award_lines(trainer: String, badge_id: String) -> Array[String]:
+	var name := str(BADGE_NAMES.get(badge_id, badge_id))
+	var speaker := trainer if trainer != "" else "???"
+	return [
+		"%s: Well fought. Take this — the %s is yours." % [speaker, name],
+		"The path ahead lies open now.",
+	]
 
 
 # ---------------------------------------------------------------------------
@@ -197,7 +250,10 @@ func _start_battle(species_id: String, level: int) -> void:
 
 ## Trainer battle: the enemy team is [[species_id, level], ...] from the
 ## zone's NPC data; creatures are minted at battle start (never persisted).
-func _start_trainer_battle(trainer_name: String, team: Array) -> void:
+## `badge_id` (optional) is the gym badge awarded on victory.
+func _start_trainer_battle(trainer_name: String, team: Array, badge_id: String = "") -> void:
+	_pending_badge = badge_id
+	_pending_trainer = trainer_name
 	if GameState.party.is_empty():
 		return
 	var creatures: Array = []
@@ -222,6 +278,12 @@ func _on_battle_ended(result: String) -> void:
 		_battle.queue_free()
 		_battle = null
 	_busy = false
+	# Snapshot the pending badge, then clear it so a stale id can never leak
+	# into a later battle (e.g. a wild win after a trainer loss).
+	var earned_badge := _pending_badge
+	var badge_trainer := _pending_trainer
+	_pending_badge = ""
+	_pending_trainer = ""
 	match result:
 		"lose":
 			GameState.heal_party()
@@ -229,7 +291,9 @@ func _on_battle_ended(result: String) -> void:
 			_show_dialogue("Mara", ["You made it back in one piece. Take it easy for a bit."])
 		"win":
 			# XP was applied in the battle; save below.
-			pass
+			if not earned_badge.is_empty():
+				GameState.add_badge(earned_badge)
+				_show_dialogue(badge_trainer, _badge_award_lines(badge_trainer, earned_badge))
 		"caught":
 			# The capture was stored (party or box) during the battle; save below.
 			pass

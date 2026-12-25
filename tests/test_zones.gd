@@ -26,6 +26,18 @@ const GYM_ZONES := {
 	"saltgrass_hollow": "Widow Vell",
 }
 
+# Badge ids are the zone id of the gym that awards it (design contract).
+const BADGE_IDS := ["crestgate_quarry", "brinemouth_docks", "gridhall", "saltgrass_hollow"]
+
+# Forward portal out of each gated gym, and the zone that receives it:
+#   crestgate -> brinemouth needs the crestgate badge, and so on.
+# saltgrass_hollow awards a badge but gates nothing yet (no forward exit).
+const GATED_PORTALS := {
+	"crestgate_quarry": "brinemouth_docks",
+	"brinemouth_docks": "gridhall",
+	"gridhall": "saltgrass_marsh",
+}
+
 var zones := {}  # id -> parsed zone dict
 var roster := {} # species id -> species dict
 var enc := {}    # encounters.gd ZONES dict
@@ -271,6 +283,83 @@ func test_gym_zones_have_battle_leaders() -> void:
 			assert_true(roster.has(sid), "%s: team species '%s' must be in the roster" % [zid, sid])
 			var lvl := int(entry[1])
 			assert_true(lvl >= 1 and lvl <= 99, "%s: team level %d sane" % [zid, lvl])
+
+
+# ---------------------------------------------------------------------------
+# Badges and progression gating
+# ---------------------------------------------------------------------------
+
+func _leader_badge(zid: String) -> Variant:
+	var z: Dictionary = _z(zid)
+	for n in z.get("npcs", []) as Array:
+		if typeof(n) == TYPE_DICTIONARY and str((n as Dictionary).get("action", "")) == "battle":
+			var b: Variant = (n as Dictionary).get("battle", {})
+			if typeof(b) == TYPE_DICTIONARY:
+				return (b as Dictionary).get("badge", null)
+	return null
+
+
+func _portal_to(zid: String, dest_zid: String) -> Dictionary:
+	var z: Dictionary = _z(zid)
+	for p in z.get("portals", []) as Array:
+		if typeof(p) == TYPE_DICTIONARY and str((p as Dictionary).get("dest_zone", "")) == dest_zid:
+			return p as Dictionary
+	return {}
+
+
+func test_gym_leaders_award_their_zone_badge() -> void:
+	for zid in GYM_ZONES:
+		assert_true(not _z(zid).is_empty(), "%s zone must be loaded" % zid)
+		assert_eq(str(_leader_badge(zid)), zid, "%s: leader badge id must equal the zone id (design contract)" % zid)
+
+
+func test_gated_forward_portals_require_the_source_badge() -> void:
+	for src in GATED_PORTALS:
+		var dest: String = GATED_PORTALS[src]
+		var p: Dictionary = _portal_to(src, dest)
+		assert_true(not p.is_empty(), "%s: forward portal to %s must exist" % [src, dest])
+		if p.is_empty():
+			continue
+		var req: Variant = p.get("requires", [])
+		assert_true(typeof(req) == TYPE_ARRAY, "%s -> %s: must declare 'requires'" % [src, dest])
+		if typeof(req) != TYPE_ARRAY:
+			continue
+		assert_true((req as Array).has(src), "%s -> %s: requires must name the source gym badge '%s'" % [src, dest, src])
+
+
+func test_ungated_portals_carry_no_requires() -> void:
+	for zid in ZONE_IDS:
+		var z: Dictionary = _z(zid)
+		if z.is_empty():
+			continue
+		for p in z.get("portals", []) as Array:
+			if typeof(p) != TYPE_DICTIONARY:
+				continue
+			p = p as Dictionary
+			var dest := str(p.get("dest_zone", ""))
+			if GATED_PORTALS.has(zid) and GATED_PORTALS[zid] == dest:
+				continue
+			var req: Variant = p.get("requires", [])
+			assert_true(
+				not (typeof(req) == TYPE_ARRAY and not (req as Array).is_empty()),
+				"%s -> %s: ungated portal must not require badges" % [zid, dest]
+			)
+
+
+func test_all_requires_reference_known_badge_ids() -> void:
+	for zid in ZONE_IDS:
+		var z: Dictionary = _z(zid)
+		if z.is_empty():
+			continue
+		for p in z.get("portals", []) as Array:
+			if typeof(p) != TYPE_DICTIONARY:
+				continue
+			p = p as Dictionary
+			var req: Variant = p.get("requires", [])
+			if typeof(req) != TYPE_ARRAY:
+				continue
+			for b in (req as Array):
+				assert_true(BADGE_IDS.has(str(b)), "%s: portal requires unknown badge '%s'" % [zid, str(b)])
 
 
 # ---------------------------------------------------------------------------

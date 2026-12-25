@@ -36,6 +36,9 @@ var gold := 0
 var flags: Dictionary = {}
 var dex_seen: Array[String] = []
 var dex_caught: Array[String] = []
+# Gym badge ids the player has earned (e.g. "crestgate_quarry"), in award order.
+# Membership is what gates forward portals (see main.gd).
+var badges: Array[String] = []
 
 ## Player overworld position (zone id + tile coordinate [x, y]).
 var player_zone := "portmery"
@@ -51,6 +54,7 @@ func new_game() -> void:
 	flags.clear()
 	dex_seen.clear()
 	dex_caught.clear()
+	badges.clear()
 	player_zone = "portmery"
 	player_tile = Vector2i(16, 12)
 
@@ -191,3 +195,18 @@ func _rebuild_stats(c: Dictionary) -> void:
 	stats["spd"] = StatCalc.stat_at_level(int(base.get("spd", 40)), level)
 	stats["spe"] = StatCalc.stat_at_level(int(base.get("spe", 40)), level)
 	c["max_hp"] = int(stats["hp"])
+
+
+## --- Badges ---------------------------------------------------------------
+
+## Record a gym badge (idempotent). Returns true if this was a new award.
+func add_badge(badge_id: String) -> bool:
+	if badge_id == "" or has_badge(badge_id):
+		return false
+	badges.append(badge_id)
+	return true
+
+
+## True if the player holds a given badge id.
+func has_badge(badge_id: String) -> bool:
+	return badges.has(badge_id)

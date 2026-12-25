@@ -827,6 +827,7 @@
 		{
 			"action": "battle",
 			"battle": {
+				"badge": "crestgate_quarry",
 				"name": "Gym Leader Garrick",
 				"team": [
 					[
@@ -873,6 +874,9 @@
 				12
 			],
 			"dest_zone": "brinemouth_docks",
+			"requires": [
+				"crestgate_quarry"
+			],
 			"tile": [
 				30,
 				12

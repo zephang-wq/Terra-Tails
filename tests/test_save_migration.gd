@@ -1,9 +1,10 @@
 extends GutTest
 
-## Validates the v3 -> v4 save migration: every creature gains the battle-v4
-## fields (pp / status / atk_buff / def_buff) while existing data is preserved.
+## Validates the save-migration chain, ending at v5: v3 creatures gain the
+## battle-v4 fields (pp / status / atk_buff / def_buff), and v4 saves gain the
+## empty badge list — while existing data is preserved.
 ##
-## Drives the pure `migrate()` on a hand-built v3 fixture on a fresh
+## Drives the pure `migrate()` on hand-built v3/v4 fixtures on a fresh
 ## instance of the save-manager script — no autoload global state, no disk
 ## access. (preload, not the autoload name: in GUT's -s context the
 ## autoload global is not an in-tree instance, so `SaveManager.new()` on it
@@ -65,9 +66,19 @@ func test_fixture_is_genuinely_v3() -> void:
 	assert_false(c.has("def_buff"), "v3 fixture must not yet have def_buff")
 
 
-func test_migrate_bumps_version_to_4() -> void:
+func test_migrate_bumps_version_to_5() -> void:
 	var doc := sm.migrate(_v3_fixture())
-	assert_eq(int(doc.get("version", 0)), 4, "migrate() must bring a v3 save to version 4")
+	assert_eq(int(doc.get("version", 0)), 5, "migrate() must bring a v3 save to version 5")
+
+
+func test_migrate_v4_defaults_badges_empty() -> void:
+	# A v4 save predates badges: the v4->v5 step must default the list to [].
+	var v4 := _v3_fixture()
+	v4["version"] = 4
+	var doc := sm.migrate(v4)
+	var state: Dictionary = doc.get("state", {})
+	assert_true(state.has("badges"), "v4 save must gain a badges key on migration")
+	assert_eq(int((state.get("badges", ["x"]) as Array).size()), 0, "defaulted badge list must be empty")
 
 
 func test_migrate_adds_pp_covering_all_moves() -> void:

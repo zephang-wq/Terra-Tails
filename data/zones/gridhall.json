@@ -827,6 +827,7 @@
 		{
 			"action": "battle",
 			"battle": {
+				"badge": "gridhall",
 				"name": "Gym Leader Maren",
 				"team": [
 					[
@@ -873,6 +874,9 @@
 				12
 			],
 			"dest_zone": "saltgrass_marsh",
+			"requires": [
+				"gridhall"
+			],
 			"tile": [
 				30,
 				12
