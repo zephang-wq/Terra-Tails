@@ -463,7 +463,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_confirm_top(_selection)
 			else:
 				_confirm_sub(_selection)
-		KEY_X, KEY_ESCAPE:
+		KEY_X, KEY_Q, KEY_ESCAPE:
 			if _menu_state == "top":
 				if not is_trainer:
 					_set_selection(_top_buttons.size() - 1)  # move selection to Run
