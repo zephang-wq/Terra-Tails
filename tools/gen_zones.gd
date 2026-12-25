@@ -527,7 +527,7 @@ func _build_gridhall() -> Dictionary:
 					"team": [
 						["sparkmoth", 14],
 						["voltrix", 15],
-						["boltanvil", 16],
+						["flamegolem", 16],
 					],
 				},
 			},

@@ -403,3 +403,53 @@ func test_encounter_roll_constants() -> void:
 		return
 	assert_eq(int(enc_script.ROLL_EVERY_STEPS), 2, "one encounter roll every 2 steps")
 	assert_eq(float(enc_script.ROLL_CHANCE), 0.10, "10% chance per roll")
+
+
+# Balance contract: gym aces are normal species (base totals ~365-386).
+# Legendaries stay out of gym rosters; they are evolution goals, the
+# seawall storm encounter, or endgame material.
+func test_gym_teams_contain_no_legendaries() -> void:
+	for zid in GYM_ZONES:
+		var npcs: Array = _z(zid).get("npcs", []) as Array
+		for n in npcs:
+			var battle: Dictionary = (n as Dictionary).get("battle", {}) as Dictionary
+			if battle.is_empty():
+				continue
+			for entry in (battle.get("team", []) as Array):
+				var sid := str((entry as Array)[0])
+				var sp: Dictionary = roster.get(sid, {}) as Dictionary
+				assert_false(bool(sp.get("legendary", false)),
+					"%s: gym team must not contain legendary '%s'" % [zid, sid])
+
+
+# Balance contract: legendaries are normally obtained by evolving the base
+# form; the single intentional wild legendary is drakewing's storm encounter
+# on seawall_route (matching its species description).
+func test_wild_tables_hold_only_the_storm_legendary() -> void:
+	var wild_legendaries := {}
+	for zid in enc:
+		for e in (enc[zid] as Array):
+			var sid := str((e as Dictionary).get("species_id", ""))
+			var sp: Dictionary = roster.get(sid, {}) as Dictionary
+			if bool(sp.get("legendary", false)):
+				wild_legendaries[sid] = zid
+	assert_eq(wild_legendaries, {"drakewing": "seawall_route"},
+		"wild legendaries must be only the intended seawall storm encounter")
+
+
+func test_drakewing_storm_encounter_is_rare_and_late() -> void:
+	var table: Array = enc.get("seawall_route", []) as Array
+	var entry: Dictionary = {}
+	var total := 0
+	for e in table:
+		total += int((e as Dictionary).get("weight", 0))
+		if str((e as Dictionary).get("species_id", "")) == "drakewing":
+			entry = e as Dictionary
+	assert_true(not entry.is_empty(), "drakewing must have a wild encounter in seawall_route")
+	if entry.is_empty():
+		return
+	var w := int(entry.get("weight", 0))
+	assert_true(total > 0 and w * 20 <= total,
+		"drakewing must be rare: weight %d of %d (<=5%%)" % [w, total])
+	assert_true(int(entry.get("level_min", 0)) >= 14,
+		"drakewing must be a late-game encounter: level_min >= 14")

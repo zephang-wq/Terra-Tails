@@ -15,6 +15,8 @@ var _steps := 0
 
 const ZONES := {
 	"seawall_route": [
+		# Rare storm encounter — the only wild legendary (see its species description).
+		{ "species_id": "drakewing", "weight": 4, "level_min": 14, "level_max": 18 },
 		{ "species_id": "tidepinch", "weight": 60, "level_min": 3, "level_max": 5 },
 		{ "species_id": "reefguard", "weight": 25, "level_min": 3, "level_max": 5 },
 		{ "species_id": "driftpod", "weight": 20, "level_min": 3, "level_max": 5 },
@@ -31,7 +33,6 @@ const ZONES := {
 		{ "species_id": "cliffhorn", "weight": 10, "level_min": 6, "level_max": 7 },
 	],
 	"brinemouth_docks": [
-		{ "species_id": "brineshield", "weight": 35, "level_min": 4, "level_max": 6 },
 		{ "species_id": "brinemite", "weight": 35, "level_min": 4, "level_max": 6 },
 		{ "species_id": "kelpfin", "weight": 30, "level_min": 4, "level_max": 6 },
 		{ "species_id": "brineoracle", "weight": 15, "level_min": 5, "level_max": 7 },
@@ -66,7 +67,6 @@ const ZONES := {
 		{ "species_id": "hollowkit", "weight": 35, "level_min": 5, "level_max": 7 },
 		{ "species_id": "wispkit", "weight": 15, "level_min": 5, "level_max": 7 },
 		{ "species_id": "duskpup", "weight": 15, "level_min": 5, "level_max": 7 },
-		{ "species_id": "umbrahowl", "weight": 30, "level_min": 6, "level_max": 7 },
 		{ "species_id": "hollowwail", "weight": 10, "level_min": 6, "level_max": 7 },
 		{ "species_id": "nightfang", "weight": 10, "level_min": 6, "level_max": 7 },
 	],
