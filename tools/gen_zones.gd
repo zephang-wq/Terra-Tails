@@ -314,6 +314,7 @@ func _build_quarry() -> Dictionary:
 		"solid": [2, 4, 5, 7],
 		"encounter": [6],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/quarry.png",
 		"portals": [
 			{
 				"tile": [2, 12],
@@ -413,6 +414,7 @@ func _build_docks() -> Dictionary:
 		"solid": [1, 3, 4, 6],
 		"encounter": [7],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/docks.png",
 		"portals": [
 			{
 				"tile": [2, 12],

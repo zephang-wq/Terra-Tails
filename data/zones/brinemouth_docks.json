@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/docks.png",
 	"encounter": [
 		7
 	],

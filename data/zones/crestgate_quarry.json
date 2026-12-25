@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/quarry.png",
 	"encounter": [
 		6
 	],
