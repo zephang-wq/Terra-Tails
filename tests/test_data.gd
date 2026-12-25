@@ -15,11 +15,11 @@ func test_species_count() -> void:
 
 
 func test_move_count() -> void:
-	assert_eq((bundle["moves"] as Dictionary).size(), 10, "exactly 10 moves")
+	assert_eq((bundle["moves"] as Dictionary).size(), 40, "exactly 40 moves")
 
 
 func test_types_count() -> void:
-	assert_eq((bundle["type_ids"] as Array).size(), 8, "exactly 8 types")
+	assert_eq((bundle["type_ids"] as Array).size(), 17, "exactly 17 types")
 
 
 func test_item_count() -> void:

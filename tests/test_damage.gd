@@ -3,10 +3,10 @@ extends GutTest
 ## Validates DamageCalc formula behaviour (seeded RNG for determinism).
 
 
-func _calc(power: int, atk: int, defender_def: int, stab: bool, type_mult: float, seed: int) -> int:
+func _calc(power: int, atk: int, defender_def: int, stab: bool, type_mult: float, seed: int, crit: bool = false) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
-	return DamageCalc.calculate(10, power, atk, defender_def, stab, type_mult, rng)["damage"]
+	return DamageCalc.calculate(10, power, atk, defender_def, stab, type_mult, rng, crit)["damage"]
 
 
 func test_super_effective_beats_neutral() -> void:
@@ -50,3 +50,59 @@ func test_never_negative() -> void:
 	rng.seed = 7
 	var result := DamageCalc.calculate(1, 1, 1, 75, false, 0.5, rng)
 	assert_gte(result["damage"], 0, "damage must never be negative")
+
+
+func test_crit_beats_non_crit_same_seed() -> void:
+	var crit := _calc(40, 60, 50, false, 1.0, 1234, true)
+	var normal := _calc(40, 60, 50, false, 1.0, 1234, false)
+	assert_gt(crit, normal, "crit (x1.5) must exceed non-crit with identical RNG stream")
+
+
+func test_crit_ratio_about_1_5() -> void:
+	var crit := _calc(40, 60, 50, false, 1.0, 1234, true)
+	var normal := _calc(40, 60, 50, false, 1.0, 1234, false)
+	assert_true(normal > 0, "baseline non-crit damage must be positive")
+	var ratio := float(crit) / float(normal)
+	# x1.5 is applied to the same random factor, so the pre-floor ratio is exactly 1.5;
+	# after floor() it can drift a little either way (e.g. seed 1234 gives 10/6 == 1.667).
+	# Bounds absorb that floor noise yet still rule out a wrong multiplier:
+	# x1.2 would land below 1.4 and x2.0 above 1.75 for these inputs.
+	assert_gte(ratio, 1.4, "crit/normal ratio should be ~1.5, got %f" % ratio)
+	assert_lte(ratio, 1.75, "crit/normal ratio should be ~1.5, got %f" % ratio)
+
+
+func test_crit_flag_returned() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var result := DamageCalc.calculate(10, 40, 60, 50, false, 1.0, rng, true)
+	assert_true(result["crit"] == true, "result must report crit=true when requested")
+	var rng2 := RandomNumberGenerator.new()
+	rng2.seed = 1
+	var result2 := DamageCalc.calculate(10, 40, 60, 50, false, 1.0, rng2, false)
+	assert_true(result2["crit"] == false, "result must report crit=false by default")
+
+
+func test_roll_hit_always_hits_at_100() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i in range(20):
+		# %% escapes a literal percent sign — a bare % would break the "% i" formatting.
+		assert_true(DamageCalc.roll_hit(100, rng), "100%% accuracy must always hit (draw %d)" % i)
+
+
+func test_roll_hit_never_hits_at_0() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i in range(20):
+		# %% escapes a literal percent sign — a bare % would break the "% i" formatting.
+		assert_false(DamageCalc.roll_hit(0, rng), "0%% accuracy must always miss (draw %d)" % i)
+
+
+func test_roll_hit_mid_value_deterministic_per_seed() -> void:
+	var a := RandomNumberGenerator.new()
+	a.seed = 42
+	var b := RandomNumberGenerator.new()
+	b.seed = 42
+	var ra := DamageCalc.roll_hit(55, a)
+	var rb := DamageCalc.roll_hit(55, b)
+	assert_eq(ra, rb, "same seed + same accuracy must give the same hit result")

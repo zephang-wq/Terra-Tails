@@ -11,7 +11,11 @@
 ##       "spa": int, "spd": int, "spe": int
 ##     },
 ##     "moves": Array[String], # move ids currently known (ordered)
-##     "max_hp": int
+##     "max_hp": int,
+##     "pp": Dictionary,       # move_id -> remaining PP (max always from GameData.moves)
+##     "status": String,       # "none"|"poison"|"burn"|"sleep"|"freeze"|"paralyze"
+##     "atk_buff": int,        # battle-managed atk stage (reset to 0 on battle start/switch)
+##     "def_buff": int,        # battle-managed def stage (reset to 0 on battle start/switch)
 ##   }
 extends Node
 
@@ -119,12 +123,16 @@ func move_party_to_box() -> bool:
 	return true
 
 
-## Fully restore HP and rebuild derived stats for every party member.
+## Fully restore HP and PP, clear status, and zero battle buffs for every party member.
 func heal_party() -> void:
 	for i in party.size():
 		var c: Dictionary = party[i]
 		_rebuild_stats(c)
 		c["hp"] = int(c.get("max_hp", 1))
+		c["pp"] = _full_pp(c.get("moves", []))
+		c["status"] = "none"
+		c["atk_buff"] = 0
+		c["def_buff"] = 0
 
 
 ## Build a fresh creature instance from species data at the given level.
@@ -134,6 +142,7 @@ func make_creature(species_id: String, level: int) -> Dictionary:
 		push_error("GameState.make_creature: unknown species '%s'" % species_id)
 		return {}
 	var base: Dictionary = sp.get("base_stats", {})
+	var learnset: Array = sp.get("learnset", [])
 	var c := {
 		"species_id": species_id,
 		"level": level,
@@ -147,12 +156,25 @@ func make_creature(species_id: String, level: int) -> Dictionary:
 			"spd": StatCalc.stat_at_level(int(base.get("spd", 40)), level),
 			"spe": StatCalc.stat_at_level(int(base.get("spe", 40)), level),
 		},
-		"moves": (sp.get("learnset", [])),
+		"moves": learnset,
 		"max_hp": 0,
+		"pp": _full_pp(learnset),
+		"status": "none",
+		"atk_buff": 0,
+		"def_buff": 0,
 	}
 	c["max_hp"] = int(c["stats"]["hp"])
 	c["hp"] = int(c["max_hp"])
 	return c
+
+
+## Build the full-PP map for a moves list, reading max PP from GameData.
+func _full_pp(moves: Array) -> Dictionary:
+	var pp: Dictionary = {}
+	for mv in moves:
+		var m: Dictionary = GameData.get_move(str(mv))
+		pp[str(mv)] = maxi(int(m.get("pp", 1)), 1)
+	return pp
 
 
 func _rebuild_stats(c: Dictionary) -> void:

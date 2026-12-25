@@ -43,7 +43,8 @@ const EvolutionScript := preload("res://scripts/evolution.gd")
 signal battle_ended(result: String)
 
 const CREATURE_SPRITE_DIR := "res://assets/sprites/creatures/"
-const DEF_BUFF := 1.3
+## Battle stat-change multiplier per stage. stage >= 0 raises, < 0 lowers.
+const BUFF_MULT := 1.3
 const MAX_BUFF_STACKS := 2
 const MAX_LEVEL := 100
 const MESSAGE_DELAY := 0.7
@@ -59,8 +60,6 @@ var enemy: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _busy := false
 var _over := false
-var _player_buff := 0
-var _enemy_buff := 0
 
 # --- Menu state: "top" (5 actions) or "sub" (contextual list) ---
 var _menu_state := "top"
@@ -93,6 +92,9 @@ var _faint_tween: Tween
 ## Configure the battle. Call before `add_child`.
 func start(player_c: Dictionary, enemy_species_id: String, enemy_level: int) -> void:
 	player = player_c
+	# Stat stages don't carry over between fights; each battle starts flat.
+	player["atk_buff"] = 0
+	player["def_buff"] = 0
 	_rng.randomize()
 	var sp := GameData.get_species(enemy_species_id)
 	if sp.is_empty():
@@ -299,10 +301,12 @@ func _open_sub(kind: String) -> void:
 	match kind:
 		"moves":
 			var mids: Array = player.get("moves", [])
+			var pp: Dictionary = player.get("pp", {})
 			for i in mini(mids.size(), 4):
-				var mv: Dictionary = GameData.get_move(str(mids[i]))
-				values.append(str(mids[i]))
-				labels.append(str(mv.get("name", "???")))
+				var mid: String = str(mids[i])
+				var mv: Dictionary = GameData.get_move(mid)
+				values.append(mid)
+				labels.append("%s (%d/%d)" % [str(mv.get("name", "???")), int(pp.get(mid, 0)), int(mv.get("pp", 0))])
 		"balls":
 			for id in GameData.items:
 				var it: Dictionary = GameData.items[id]
@@ -418,7 +422,11 @@ func _confirm_sub(index: int) -> void:
 	_show_menu(false)
 	match _sub_kind:
 		"moves":
-			await _fight_round(GameData.get_move(str(value)))
+			var mv: Dictionary = GameData.get_move(str(value))
+			if int(player.get("pp", {}).get(str(value), 0)) <= 0:
+				await _say("%s has no PP left for %s!" % [_name_of(player), mv.get("name", "???")])
+			else:
+				await _fight_round(mv)
 		"balls":
 			await _do_ball(str(value))
 		"party":
@@ -506,7 +514,8 @@ func _do_switch(party_index: int) -> void:
 	GameState.party[0] = incoming
 	GameState.party[party_index] = old
 	player = GameState.party[0]
-	_player_buff = 0  # the incoming pal starts without guard stacks
+	old["atk_buff"] = 0  # stat stages are lost once the pal leaves
+	old["def_buff"] = 0
 	_swap_player_sprite()
 	_refresh_header()
 	_update_hp()
@@ -552,12 +561,54 @@ func _fight_round(player_move: Dictionary) -> void:
 			return
 		await _do_action(true, player_move)
 
+	# --- End of turn: poison/burn drain, sleep counts down ---
+	if not _over:
+		await _turn_end(player, true)
+	if not _over:
+		await _turn_end(enemy, false)
+
+
+## End-of-turn status for one creature: poison/burn drain 1/8 of max HP,
+## sleep counts down its remaining turns. A fatal drain runs the same
+## faint flow as a damaging move.
+func _turn_end(c: Dictionary, is_player: bool) -> void:
+	var st := str(c.get("status", "none"))
+	if st != "poison" and st != "burn" and st != "sleep":
+		return
+	if st == "poison" or st == "burn":
+		c["hp"] = maxi(int(c.get("hp", 1)) - maxi(1, int(c.get("max_hp", 8)) / 8), 0)
+		_update_hp()
+		_flash(_player_sprite if is_player else _enemy_sprite)
+		await _say("%s is hurt by its %s!" % [_name_of(c), "poison" if st == "poison" else "burn"])
+	elif st == "sleep":
+		var turns := int(c.get("status_turns", 1)) - 1
+		if turns <= 0:
+			c["status"] = "none"
+			await _say("%s woke up!" % _name_of(c))
+		else:
+			c["status_turns"] = turns
+			await _say("%s is fast asleep..." % _name_of(c))
+	if (st == "poison" or st == "burn") and int(c.get("hp", 0)) <= 0:
+		_faint(_enemy_sprite if is_player else _player_sprite)
+		await _say("%s fainted!" % _name_of(c))
+		if is_player:
+			await _defeat()
+		else:
+			await _victory()
+
 
 func _enemy_pick_move() -> Dictionary:
 	var move_ids: Array = enemy.get("moves", [])
 	if move_ids.is_empty():
 		return {}
-	var mid: String = str(move_ids[_rng.randi() % move_ids.size()])
+	var pp: Dictionary = enemy.get("pp", {})
+	var usable: Array = []
+	for mid in move_ids:
+		if int(pp.get(str(mid), 0)) > 0:
+			usable.append(mid)
+	if usable.is_empty():
+		usable = move_ids  # out of PP: still acts, but nothing is consumed
+	var mid: String = str(usable[_rng.randi() % usable.size()])
 	return GameData.get_move(mid)
 
 
@@ -567,20 +618,61 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 		return
 	var atk_c := player if player_turn else enemy
 	var def_c := enemy if player_turn else player
+
+	# --- Status gate: can this creature act at all this turn? ---
+	var st := str(atk_c.get("status", "none"))
+	if st == "sleep":
+		await _say("%s is fast asleep..." % _name_of(atk_c))
+		return
+	if st == "freeze":
+		if _rng.randf() < 0.2:
+			atk_c["status"] = "none"
+			await _say("%s thawed out!" % _name_of(atk_c))
+		else:
+			await _say("%s is frozen solid! It can't move!" % _name_of(atk_c))
+			return
+	if st == "paralyze" and _rng.randf() < 0.25:
+		await _say("%s is fully paralyzed! It can't move!" % _name_of(atk_c))
+		return
+
 	var move_name := str(move.get("name", "???"))
 	await _say("%s used %s!" % [_name_of(atk_c), move_name])
+	# PP is spent the moment a move is used (even if it later misses).
+	var cur_pp: Dictionary = atk_c.get("pp", {})
+	var mid := str(move.get("id", ""))
+	if cur_pp.has(mid) and int(cur_pp[mid]) > 0:
+		cur_pp[mid] = int(cur_pp[mid]) - 1
+		atk_c["pp"] = cur_pp
 
 	# --- Status move (power is null/0) ---
 	if int(move.get("power", 0) or 0) <= 0:
 		var effect := str(move.get("effect", ""))
-		if effect == "def_up":
-			if player_turn:
-				_player_buff = mini(_player_buff + 1, MAX_BUFF_STACKS)
-			else:
-				_enemy_buff = mini(_enemy_buff + 1, MAX_BUFF_STACKS)
-			await _say("%s's guard rose!" % _name_of(atk_c))
-		else:
-			await _say("...")
+		match effect:
+			"def_up":
+				def_c["def_buff"] = clampi(int(def_c.get("def_buff", 0)) + 1, -MAX_BUFF_STACKS, MAX_BUFF_STACKS)
+				await _say("%s's guard rose!" % _name_of(atk_c))
+			"atk_down":
+				def_c["atk_buff"] = clampi(int(def_c.get("atk_buff", 0)) - 1, -MAX_BUFF_STACKS, MAX_BUFF_STACKS)
+				await _say("%s's attack fell!" % _name_of(atk_c))
+			"poison", "burn", "freeze", "paralyze", "sleep":
+				if str(def_c.get("status", "none")) != "none":
+					await _say("But it had no effect!")
+				else:
+					def_c["status"] = effect
+					match effect:
+						"poison":
+							await _say("%s was poisoned!" % _name_of(def_c))
+						"burn":
+							await _say("%s was burned!" % _name_of(def_c))
+						"freeze":
+							await _say("%s was frozen solid!" % _name_of(def_c))
+						"paralyze":
+							await _say("%s was paralyzed!" % _name_of(def_c))
+						"sleep":
+							def_c["status_turns"] = 1 + _rng.randi() % 3
+							await _say("%s fell asleep!" % _name_of(def_c))
+			_:
+				await _say("...")
 		return
 
 	# --- Damage move ---
@@ -592,10 +684,16 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 	var physical := str(move.get("category", "physical")) == "physical"
 	var atk_key := "atk" if physical else "spa"
 	var def_key := "def" if physical else "spd"
-	var atk_stat := int(atk_c.get("stats", {}).get(atk_key, 10))
-	var stacks := _player_buff if player_turn else _enemy_buff
-	var def_stat := maxi(int(round(int(def_c.get("stats", {}).get(def_key, 10)) * pow(DEF_BUFF, stacks))), 1)
+	var atk_stat := _buffed_stat(int(atk_c.get("stats", {}).get(atk_key, 10)), int(atk_c.get("atk_buff", 0)))
+	if physical and str(atk_c.get("status", "none")) == "burn":
+		atk_stat = maxi(atk_stat / 2, 1)  # burn halves physical attack
+	var def_stat := _buffed_stat(int(def_c.get("stats", {}).get(def_key, 10)), int(def_c.get("def_buff", 0)))
 
+	if not DamageScript.roll_hit(int(move.get("accuracy", 100)), _rng):
+		await _say("But it missed!")
+		return
+
+	var crit := _rng.randf() < 0.0625
 	var res := DamageScript.calculate(
 		int(atk_c.get("level", 1)),
 		int(move.get("power", 0) or 0),
@@ -603,8 +701,11 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 		def_stat,
 		stab,
 		mult,
-		_rng
+		_rng,
+		crit
 	)
+	if crit:
+		await _say("A critical hit!")
 	if mult > 1.0:
 		await _say("It's super effective!")
 	elif mult > 0.0 and mult < 1.0:
@@ -681,6 +782,11 @@ func _evolve() -> void:
 	await _sparkle()
 	player["species_id"] = target_id
 	player["moves"] = (tsp.get("learnset", []) as Array).duplicate()
+	# Adopt the target's learnset with fresh PP from the move table.
+	var new_pp: Dictionary = {}
+	for mid in player["moves"]:
+		new_pp[str(mid)] = int(GameData.get_move(str(mid)).get("pp", 0))
+	player["pp"] = new_pp
 	_rebuild_stats(player)
 	player["hp"] = int(player.get("max_hp", 1))
 	_swap_player_sprite()
@@ -758,6 +864,16 @@ func _sparkle() -> void:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+## Apply a stat stage to a base stat: positive stages multiply by
+## BUFF_MULT^|stacks|, negative stages divide. Result floored to at least 1.
+static func _buffed_stat(base: int, stacks: int) -> int:
+	if stacks == 0:
+		return maxi(base, 1)
+	var f: float = pow(BUFF_MULT, absi(stacks))
+	var v: float = float(base) * f if stacks > 0 else float(base) / f
+	return maxi(int(round(v)), 1)
+
 
 func _refresh_header() -> void:
 	_player_name.text = "%s  Lv.%d" % [_name_of(player), int(player.get("level", 1))]

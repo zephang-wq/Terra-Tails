@@ -2,7 +2,7 @@
 ##
 ## Save file shape:
 ##   {
-##     "version": 3,
+##     "version": 4,
 ##     "state": {
 ##       "party": [...], "box": [...], "bag": {...}, "gold": int,
 ##       "flags": {...},
@@ -13,7 +13,7 @@
 ## Versions older than SAVE_VERSION pass through `migrate()` version-by-version.
 extends Node
 
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const SAVE_PATH := "user://save.json"
 
 
@@ -102,6 +102,8 @@ func migrate(data: Dictionary) -> Dictionary:
 			data = _migrate_1_to_2(data)
 		elif v == 2:
 			data = _migrate_2_to_3(data)
+		elif v == 3:
+			data = _migrate_3_to_4(data)
 		v += 1
 		data["version"] = v
 	if int(data.get("version", 0)) > SAVE_VERSION:
@@ -135,5 +137,37 @@ func _migrate_2_to_3(data: Dictionary) -> Dictionary:
 	var state: Dictionary = data.get("state", {})
 	if not state.has("gold"):
 		state["gold"] = 0
+	data["state"] = state
+	return data
+
+
+## v3 -> v4: add the battle-v4 creature fields (pp / status / atk_buff / def_buff).
+## v3 saves carried only stats + hp + moves, so every creature in the party and
+## the box gains a full-PP map (max PP from the static move table), a cleared
+## status, and zeroed battle-stage buffs. Idempotent: existing fields are kept.
+func _migrate_3_to_4(data: Dictionary) -> Dictionary:
+	var state: Dictionary = data.get("state", {})
+	# Static, file-backed read: works headless / in tests without requiring the
+	# GameData autoload instance to be in the scene tree.
+	var moves_map: Dictionary = (GameData.load_all() as Dictionary).get("moves", {})
+	for key in ["party", "box"]:
+		var arr: Array = state.get(key, [])
+		for i in arr.size():
+			if not (arr[i] is Dictionary):
+				continue
+			var c: Dictionary = arr[i]
+			var learnset: Array = c.get("moves", [])
+			var pp: Dictionary = {}
+			for mv in learnset:
+				var mid := str(mv)
+				var m: Dictionary = moves_map.get(mid, {})
+				pp[mid] = maxi(int((m as Dictionary).get("pp", 1)), 1)
+			c["pp"] = pp
+			if not c.has("status"):
+				c["status"] = "none"
+			if not c.has("atk_buff"):
+				c["atk_buff"] = 0
+			if not c.has("def_buff"):
+				c["def_buff"] = 0
 	data["state"] = state
 	return data

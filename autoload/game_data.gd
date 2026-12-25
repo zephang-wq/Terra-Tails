@@ -64,9 +64,9 @@ static func load_all() -> Dictionary:
 		for t in ids:
 			type_ids_local.append(str(t))
 		chart = types_data.get("chart", {})
-		# 8x8 completeness + legal values.
-		if type_ids_local.size() != 8:
-			errors.append("types.json: expected 8 types, got %d" % type_ids_local.size())
+		# 17x17 completeness + legal values.
+		if type_ids_local.size() != 17:
+			errors.append("types.json: expected 17 types, got %d" % type_ids_local.size())
 		for atk in type_ids_local:
 			if not chart.has(atk):
 				errors.append("types.json: chart missing attacker row '%s'" % atk)
