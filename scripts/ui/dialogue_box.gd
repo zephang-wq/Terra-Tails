@@ -15,6 +15,7 @@ var _text: Label
 var _arrow: Label
 var _tween: Tween
 
+var _root: Control
 var _open := false
 var _lines: Array[String] = []
 var _index := 0
@@ -23,9 +24,9 @@ var _index := 0
 func _ready() -> void:
 	layer = 10
 
-	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(root)
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_root)
 
 	var panel := Panel.new()
 	panel.position = Vector2(80, 470)
@@ -36,7 +37,7 @@ func _ready() -> void:
 	style.set_border_width_all(3)
 	style.set_corner_radius_all(10)
 	panel.add_theme_stylebox_override("panel", style)
-	root.add_child(panel)
+	_root.add_child(panel)
 
 	var vbox := VBoxContainer.new()
 	vbox.position = Vector2(18, 14)
@@ -63,6 +64,9 @@ func _ready() -> void:
 	_arrow.visible = false
 	vbox.add_child(_arrow)
 
+	# The panel stays hidden until begin() opens a dialogue; closing hides it again.
+	_root.visible = false
+
 
 ## Whether a dialogue is currently showing.
 func is_open() -> bool:
@@ -84,6 +88,7 @@ func begin(speaker: String, lines: Array[String]) -> void:
 	_name.visible = not speaker.is_empty()
 	_name.text = speaker
 	_open = _lines.size() > 0
+	_root.visible = _open
 	if _open:
 		_text.text = str(_lines[0])
 		_start_blink()
@@ -108,6 +113,7 @@ func _advance() -> void:
 	if _index >= _lines.size():
 		_open = false
 		_arrow.visible = false
+		_root.visible = false
 		_stop_blink()
 		closed.emit()
 	else:

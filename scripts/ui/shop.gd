@@ -30,6 +30,7 @@ var _msg: Label
 var _rows: Array = []   # [{ "marker": Label, "name": Label, "price": Label, "owned": Label }]
 var _ids: Array = []    # item ids in display order
 
+var _root: Control
 var _open := false
 var _index := 0
 
@@ -37,9 +38,9 @@ var _index := 0
 func _ready() -> void:
 	layer = 10
 
-	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(root)
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_root)
 
 	_panel = Panel.new()
 	_panel.position = PANEL_POS
@@ -50,7 +51,7 @@ func _ready() -> void:
 	style.set_border_width_all(3)
 	style.set_corner_radius_all(10)
 	_panel.add_theme_stylebox_override("panel", style)
-	root.add_child(_panel)
+	_root.add_child(_panel)
 
 	_speaker_label = Label.new()
 	_speaker_label.position = Vector2(18, 14)
@@ -80,6 +81,9 @@ func _ready() -> void:
 	hint.add_theme_color_override("font_color", Color(0.75, 0.8, 0.9, 0.9))
 	_panel.add_child(hint)
 
+	# The panel stays hidden until begin() opens the shop; close() hides it again.
+	_root.visible = false
+
 
 ## Whether the shop panel is currently open.
 func is_open() -> bool:
@@ -103,6 +107,7 @@ func begin(speaker: String) -> void:
 
 	_index = 0
 	_open = _ids.size() > 0
+	_root.visible = _open
 	if _open:
 		_refresh()
 	else:
@@ -114,6 +119,7 @@ func close() -> void:
 	if not _open:
 		return
 	_open = false
+	_root.visible = false
 	closed.emit()
 
 
