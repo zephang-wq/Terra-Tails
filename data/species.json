@@ -86,12 +86,12 @@
     },
     {
       "base_stats": {
-        "atk": 72.0,
-        "def": 60.0,
-        "hp": 68.0,
-        "spa": 66.0,
-        "spd": 58.0,
-        "spe": 74.0
+        "atk": 120.0,
+        "def": 82.0,
+        "hp": 84.0,
+        "spa": 108.0,
+        "spd": 80.0,
+        "spe": 106.0
       },
       "base_xp": 130.0,
       "catch_rate": 0.15,
@@ -105,6 +105,7 @@
         "anvil_strike",
         "guard_up"
       ],
+      "legendary": true,
       "name": "Blazeclaw",
       "types": [
         "fire"
@@ -112,12 +113,12 @@
     },
     {
       "base_stats": {
-        "atk": 62.0,
-        "def": 74.0,
-        "hp": 70.0,
-        "spa": 64.0,
-        "spd": 66.0,
-        "spe": 66.0
+        "atk": 88.0,
+        "def": 128.0,
+        "hp": 96.0,
+        "spa": 100.0,
+        "spd": 108.0,
+        "spe": 80.0
       },
       "base_xp": 130.0,
       "catch_rate": 0.15,
@@ -130,6 +131,7 @@
         "tidal_slam",
         "guard_up"
       ],
+      "legendary": true,
       "name": "Brineshield",
       "types": [
         "water"
@@ -783,12 +785,12 @@
     },
     {
       "base_stats": {
-        "atk": 70.0,
-        "def": 58.0,
-        "hp": 64.0,
-        "spa": 64.0,
-        "spd": 58.0,
-        "spe": 66.0
+        "atk": 124.0,
+        "def": 86.0,
+        "hp": 86.0,
+        "spa": 96.0,
+        "spd": 88.0,
+        "spe": 100.0
       },
       "base_xp": 124.0,
       "catch_rate": 0.15,
@@ -802,6 +804,7 @@
         "wraith_grasp",
         "guard_up"
       ],
+      "legendary": true,
       "name": "Umbrahowl",
       "types": [
         "dark"
@@ -1002,12 +1005,12 @@
     },
     {
       "base_stats": {
-        "atk": 68.0,
-        "def": 75.0,
-        "hp": 64.0,
-        "spa": 55.0,
-        "spd": 66.0,
-        "spe": 52.0
+        "atk": 100.0,
+        "def": 124.0,
+        "hp": 90.0,
+        "spa": 92.0,
+        "spd": 104.0,
+        "spe": 90.0
       },
       "base_xp": 128.0,
       "catch_rate": 0.18,
@@ -1021,6 +1024,7 @@
         "scrap_shamble",
         "guard_up"
       ],
+      "legendary": true,
       "name": "Boltanvil",
       "types": [
         "steel",
@@ -1217,12 +1221,12 @@
     },
     {
       "base_stats": {
-        "atk": 70.0,
-        "def": 60.0,
-        "hp": 66.0,
-        "spa": 75.0,
-        "spd": 60.0,
-        "spe": 72.0
+        "atk": 84.0,
+        "def": 96.0,
+        "hp": 116.0,
+        "spa": 140.0,
+        "spd": 104.0,
+        "spe": 140.0
       },
       "base_xp": 140.0,
       "catch_rate": 0.08,
@@ -1236,6 +1240,7 @@
         "gale_claw",
         "wing_gust"
       ],
+      "legendary": true,
       "name": "Drakewing",
       "types": [
         "dragon",

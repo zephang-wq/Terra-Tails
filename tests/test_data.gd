@@ -76,9 +76,27 @@ func test_base_stats_in_range() -> void:
 	for sid in bundle["species"]:
 		var sp: Dictionary = bundle["species"][sid]
 		var base: Dictionary = sp.get("base_stats", {})
+		var legendary := bool(sp.get("legendary", false))
+		var lo := 80 if legendary else 40
+		var hi := 140 if legendary else 75
 		for key in ["hp", "atk", "def", "spa", "spd", "spe"]:
 			var v := int(base.get(key, 0))
-			assert_true(v >= 40 and v <= 75, "%s stat %s=%d within 40-75" % [sid, key, v])
+			assert_true(v >= lo and v <= hi, "%s stat %s=%d within %d-%d" % [sid, key, v, lo, hi])
+
+
+func test_legendary_set() -> void:
+	var leg: Array = []
+	for sid in bundle["species"]:
+		if bool(bundle["species"][sid].get("legendary", false)):
+			leg.append(sid)
+	assert_true(leg.size() >= 3 and leg.size() <= 5, "3-5 legendaries, found %d" % leg.size())
+	for sid in leg:
+		var base: Dictionary = bundle["species"][sid].get("base_stats", {})
+		var total := (
+			int(base.get("hp", 0)) + int(base.get("atk", 0)) + int(base.get("def", 0))
+			+ int(base.get("spa", 0)) + int(base.get("spd", 0)) + int(base.get("spe", 0))
+		)
+		assert_true(total >= 580 and total <= 680, "%s total=%d within 580-680" % [sid, total])
 
 
 func test_catch_rates_in_range() -> void:
