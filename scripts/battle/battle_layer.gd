@@ -74,6 +74,10 @@ var _enemy_changed := false
 ## the replacement must not act or drain the rest of that round (the enemy
 ## already moved this turn). Mirrors _enemy_changed on the player side.
 var _player_changed := false
+## W0 battle backdrop: a res:// (or other loadable) image path set by Main
+## BEFORE add_child. Empty, or failing to load, keeps the classic flat
+## background — the battle never depends on the art existing.
+var backdrop_path := ""
 
 var _rng := RandomNumberGenerator.new()
 var _busy := false
@@ -167,16 +171,46 @@ func _ready() -> void:
 # UI construction
 # ---------------------------------------------------------------------------
 
+## Load a backdrop texture. `res://` paths go through the import pipeline
+## (export-safe); everything else falls back to a raw file read so
+## runtime-generated images (and headless user:// files) also work.
+## Returns null on any failure so the caller can keep the flat background.
+func _load_backdrop_texture(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
+	if ResourceLoader.exists(path):
+		var t := load(path) as Texture2D
+		if t != null:
+			return t
+	# Raw file read only for paths that actually exist on disk, so a bad
+	# path stays quiet instead of logging engine errors.
+	if FileAccess.file_exists(path):
+		var img := Image.load_from_file(path)
+		if img != null:
+			return ImageTexture.create_from_image(img)
+	return null
+
+
 func _build_ui() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(root)
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.05, 0.09, 0.18, 0.98)
-	root.add_child(bg)
+	# Background: a zone backdrop image when one loads, otherwise the
+	# classic flat color. (W0 art: backdrop_path, set before add_child.)
+	var backdrop := _load_backdrop_texture(backdrop_path)
+	if backdrop != null:
+		var bg := TextureRect.new()
+		bg.texture = backdrop
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.stretch_mode = TextureRect.STRETCH_KEEP
+		root.add_child(bg)
+	else:
+		var bg := ColorRect.new()
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.color = Color(0.05, 0.09, 0.18, 0.98)
+		root.add_child(bg)
 
 	# --- Enemy block (top-right) ---
 	_enemy_name = Label.new()

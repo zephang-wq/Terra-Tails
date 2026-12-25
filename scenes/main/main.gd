@@ -28,6 +28,7 @@ var _player: Player
 var _dialogue: DialogueBox
 var _shop: Shop
 var _battle: BattleLayer
+var _transition = null  # W0 zone-swap fade (Transition), created lazily
 var _zone_label: Label
 var _rng := RandomNumberGenerator.new()
 var _busy := false  # dialogue or battle in progress
@@ -123,6 +124,58 @@ func _load_zone(zone_id: String) -> Dictionary:
 	return parsed
 
 
+## W0 zone swap with a fade (see transition.gd). Every failure mode — missing
+## helper, script error, fade that never completes — still ends in a direct
+## swap, so the player can never be stuck on a black screen or the old zone.
+func _swap_zone(dest: String, dest_tile: Vector2i) -> void:
+	_busy = true
+	if _player != null:
+		_player.enabled = false
+	var done := [false]
+	var do_swap := func():
+		if done[0]:
+			return
+		done[0] = true
+		_enter_zone(dest, dest_tile)
+	var t := _transition_node()
+	if t == null or not t.has_method("start"):
+		push_warning("Main: transition unavailable; swapping directly")
+		do_swap.call()
+		_restore_swap()
+		return
+	t.start(do_swap)
+	# Safety net: if the fade never finishes (tween killed, headless,
+	# error), force the swap so the screen is never held black.
+	await get_tree().create_timer(2.0).timeout
+	if not done[0]:
+		push_warning("Main: transition did not finish; forcing zone swap")
+		do_swap.call()
+	_restore_swap()
+
+
+func _restore_swap() -> void:
+	_busy = false
+	if _player != null:
+		_player.enabled = true
+
+
+## Lazily create the transition layer (kept on Main so it survives swaps).
+func _transition_node() -> Node:
+	if _transition != null and is_instance_valid(_transition):
+		return _transition
+	var t := Transition.new()
+	add_child(t)
+	_transition = t
+	return t
+
+
+## The current zone's optional battle backdrop path ("" when it has none).
+func _zone_backdrop() -> String:
+	if _zone != null:
+		return str(_zone.backdrop_path)
+	return ""
+
+
 # ---------------------------------------------------------------------------
 # Player stepping: portal -> NPC -> encounter
 # ---------------------------------------------------------------------------
@@ -148,7 +201,7 @@ func _on_player_stepped(t: Vector2i) -> void:
 			int(dest_raw[1]) if dest_raw.size() > 1 else HOME_TILE.y
 		)
 		if not dest.is_empty():
-			_enter_zone(dest, dest_tile)
+			_swap_zone(dest, dest_tile)
 		return
 
 	# 2) NPC (step on their tile to talk — or to shop, for action NPCs).
@@ -264,6 +317,7 @@ func _start_battle(species_id: String, level: int) -> void:
 	_busy = true
 	_player.enabled = false
 	_battle = BattleLayer.new()
+	_battle.backdrop_path = _zone_backdrop()
 	_battle.start(GameState.party[0], species_id, level)
 	_battle.battle_ended.connect(_on_battle_ended)
 	add_child(_battle)
@@ -289,6 +343,7 @@ func _start_trainer_battle(trainer_name: String, team: Array, badge_id: String =
 	_busy = true
 	_player.enabled = false
 	_battle = BattleLayer.new()
+	_battle.backdrop_path = _zone_backdrop()
 	_battle.start_trainer(GameState.party[0], creatures, trainer_name)
 	_battle.battle_ended.connect(_on_battle_ended)
 	add_child(_battle)

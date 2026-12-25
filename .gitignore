@@ -10,3 +10,7 @@ desktop.ini
 # Raw generated images are intermediates; only post-processed PNGs ship.
 assets/**/*.jpg
 assets/**/*.webp
+
+# Python bytecode from tools/*.py
+__pycache__/
+*.pyc
