@@ -10,7 +10,7 @@ config_version=5
 [application]
 
 config/name="Terra Tails"
-run/main_scene="res://scenes/main/Main.tscn"
+run/main_scene="res://scenes/title/Title.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 

@@ -20,8 +20,8 @@
 ##   godot --headless --path . --script tools/gen_zones.gd
 ##
 ## Tile ids match the 8x2 sheets produced by tools/gen_tiles.gd:
-##   portmery:  0 ground, 1 path, 2 sand, 3 sea, 4 roof, 5 house wall,
-##              6 tree, 7 pier plank
+##   portmery:  0 plaza, 1 grass (anim), 2 sand (anim), 3 sea (anim), 4 pier,
+##              5 path, 6 building floor, 7 hedge; row 1 (8-15) = anim frames / filler
 ##   seawall:   0 sand, 1 tall grass (encounter), 2 sea, 3 seawall block,
 ##              4 dune, 5 rock, 6 house wall, 7 driftwood
 ##   quarry:    0 grit, 1 path, 2 rock wall, 3 blast dune, 4 blast pit,
@@ -87,40 +87,41 @@ func _cell(g: Array, tx: int, ty: int, id: int) -> void:
 
 # ---------------------------------------------------------------------------
 # Portmery — coastal town hub (32 x 24)
-#   - tree border, three houses up top, main path, beach at the bottom
-#   - sea + pier on the lower right
+#   - hedge border, three building floors up top, central plaza, path corridors
+#   - beach + sea on the lower right, pier planks reaching out to sea
 #   - portal bottom-left -> Seawall Route
 # ---------------------------------------------------------------------------
 
 func _build_portmery() -> Dictionary:
 	const W := 32
 	const H := 24
-	var g := _blank(W, H, 0) # ground
+	var g := _blank(W, H, 1) # meadow base
 
-	# Tree border.
-	_rect(g, 0, 0, W - 1, 0, 6)
-	_rect(g, 0, 1, W - 1, 1, 6)
-	_rect(g, 0, 2, 0, H - 1, 6)
-	_rect(g, W - 1, 2, W - 1, H - 1, 6)
+	# Hedge border (top strip, left and right edges).
+	_rect(g, 0, 0, W - 1, 1, 7)
+	_rect(g, 0, 2, 0, H - 1, 7)
+	_rect(g, W - 1, 2, W - 1, H - 1, 7)
 
-	# Houses: two roof rows + one wall row, each 6 tiles wide.
-	for hx in [3, 14, 25]:
-		_rect(g, hx, 3, hx + 5, 4, 4) # roof
-		_rect(g, hx, 5, hx + 5, 5, 5) # house wall
+	# Buildings: solid floor rectangles.
+	_rect(g, 3, 4, 8, 6, 6)
+	_rect(g, 14, 4, 19, 6, 6)
+	_rect(g, 24, 4, 29, 6, 6)
 
-	# Main path: horizontal across, vertical corridor to the beach.
-	_rect(g, 2, 9, W - 3, 9, 1)
-	_rect(g, 15, 6, 16, 14, 1)
+	# Central plaza.
+	_rect(g, 9, 9, 22, 15, 0)
 
-	# Beach (sand) below the path, down to the waterline.
-	_rect(g, 1, 15, W - 3, 17, 2)
-	_rect(g, 1, 18, 19, H - 1, 2)
+	# Path corridors: from the plaza up past the buildings, and down to the beach.
+	_rect(g, 15, 7, 16, 9, 5)
+	_rect(g, 15, 15, 16, 18, 5)
+
+	# Beach (sand) down to the waterline.
+	_rect(g, 1, 15, 19, 23, 2)
 
 	# Sea on the lower right.
 	_rect(g, 20, 18, W - 2, H - 1, 3)
 
 	# Pier planks reaching into the sea.
-	_rect(g, 10, 16, 11, 21, 7)
+	_rect(g, 10, 16, 11, 21, 4)
 
 	return {
 		"id": "portmery",
@@ -130,9 +131,11 @@ func _build_portmery() -> Dictionary:
 		"height": H,
 		"tile_size": 16,
 		"grid": g,
-		"solid": [3, 4, 5, 6],
+		"solid": [3, 6, 7],
 		"encounter": [],
 		"spawn": [16, 12],
+		"backdrop": "res://assets/battle/portmery.png",
+		"animated": [1, 2, 3],
 		"portals": [
 			{
 				"tile": [2, 22],

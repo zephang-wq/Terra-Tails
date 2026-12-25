@@ -113,6 +113,29 @@ func _is_int_list(v: Variant) -> bool:
 	return true
 
 
+# Largest tile id a sheet supports, derived from the sheet's own pixel geometry
+# (each cell is 16x16): (width/16) * (height/16) - 1. Returns -1 if the sheet
+# cannot be located/decoded, so callers can fail loudly instead of guessing.
+# Loads the imported Texture2D resource (Android-safe; never a raw file read —
+# see zone.gd _load_texture) and reads dimensions off the Texture2D base.
+# load() may return an ImageTexture or a CompressedTexture2D depending on build;
+# Texture2D.get_width()/get_height() works for both (same pattern as
+# test_art_runtime.gd). We never branch on the concrete texture/image class.
+func _sheet_max_id(sheet: Variant) -> int:
+	if typeof(sheet) != TYPE_STRING:
+		return -1
+	if not ResourceLoader.exists(str(sheet)):
+		return -1
+	var tex := load(str(sheet)) as Texture2D
+	if tex == null:
+		return -1
+	var cols := int(tex.get_width()) / 16
+	var rows := int(tex.get_height()) / 16
+	if cols < 1 or rows < 1:
+		return -1
+	return cols * rows - 1
+
+
 func test_zone_required_keys_and_ids() -> void:
 	for zid in ZONE_IDS:
 		var z: Dictionary = _z(zid)
@@ -144,6 +167,8 @@ func test_zone_grid_dimensions_and_tile_range() -> void:
 			continue
 		grid = grid as Array
 		assert_eq(grid.size(), int(z.get("height", 0)), "%s: grid rows must equal height" % zid)
+		var max_id := _sheet_max_id(z.get("tileset", ""))
+		assert_true(max_id >= 0, "%s: tileset sheet must load to derive its id range" % zid)
 		var bad_ids: Array = []
 		for ty in grid.size():
 			var row: Variant = grid[ty]
@@ -157,8 +182,8 @@ func test_zone_grid_dimensions_and_tile_range() -> void:
 					bad_ids.append("grid[%d][%d]=%s" % [ty, tx, str(row[tx])])
 				else:
 					var tid := int(row[tx])
-					if tid < 0 or tid > 7:
-						bad_ids.append("grid[%d][%d]=%d out of sheet range 0-7" % [ty, tx, tid])
+					if tid < 0 or tid > max_id:
+						bad_ids.append("grid[%d][%d]=%d out of sheet range 0-%d" % [ty, tx, tid, max_id])
 		assert_true(bad_ids.is_empty(), "%s: bad tile ids: %s" % [zid, ", ".join(bad_ids)])
 
 
@@ -167,13 +192,17 @@ func test_zone_solid_and_encounter_ids_in_range() -> void:
 		var z: Dictionary = _z(zid)
 		if z.is_empty():
 			continue
+		var max_id := _sheet_max_id(z.get("tileset", ""))
+		assert_true(max_id >= 0, "%s: tileset sheet must load to derive its id range" % zid)
+		if max_id < 0:
+			continue
 		for key in ["solid", "encounter"]:
 			var list: Variant = z.get(key, [])
 			assert_true(_is_int_list(list), "%s: %s must be an array of ints" % [zid, key])
 			if _is_int_list(list):
 				for tid in (list as Array):
 					var t := int(tid)
-					assert_true(t >= 0 and t <= 7, "%s: %s id %d in sheet range 0-7" % [zid, key, t])
+					assert_true(t >= 0 and t <= max_id, "%s: %s id %d in sheet range 0-%d" % [zid, key, t, max_id])
 
 
 func test_zone_spawn_is_walkable() -> void:
@@ -193,6 +222,77 @@ func test_zone_spawn_is_walkable() -> void:
 			var solid: Array = z.get("solid", []) as Array
 			var spawn_tile := int(grid[sy][sx])
 			assert_true(not solid.has(spawn_tile), "%s: spawn tile %d must not be solid" % [zid, spawn_tile])
+
+
+func test_zone_portal_reachable_from_spawn() -> void:
+	# 4-neighbour BFS over walkable tiles: every portal tile must be reachable
+	# from the zone spawn. Holds for all zones; portmery is the one we just
+	# re-laid-out, so this is the regression guard for its new layout.
+	for zid in ZONE_IDS:
+		var z: Dictionary = _z(zid)
+		if z.is_empty():
+			continue
+		var spawn: Variant = z.get("spawn", [])
+		if not _is_int_list(spawn) or (spawn as Array).size() != 2:
+			continue
+		var sx := int((spawn as Array)[0])
+		var sy := int((spawn as Array)[1])
+		var grid: Variant = z.get("grid", [])
+		if typeof(grid) != TYPE_ARRAY:
+			continue
+		var grid_arr: Array = grid as Array
+		var solid: Array = z.get("solid", []) as Array
+		var w := int(z.get("width", 0))
+		var h := int(z.get("height", 0))
+		if sx < 0 or sy < 0 or sx >= w or sy >= h:
+			assert_true(false, "%s: spawn [%d,%d] out of bounds" % [zid, sx, sy])
+			continue
+		# seen[y][x] = visited.
+		var seen: Array = []
+		for y in h:
+			var r: Array = []
+			for x in w:
+				r.append(false)
+			seen.append(r)
+		seen[sy][sx] = true
+		var queue: Array = [[sx, sy]]
+		while not queue.is_empty():
+			var cur: Array = queue.pop_front()
+			var cx := int(cur[0])
+			var cy := int(cur[1])
+			for d in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+				var nx := cx + int(d[0])
+				var ny := cy + int(d[1])
+				if nx < 0 or ny < 0 or nx >= w or ny >= h:
+					continue
+				if seen[ny][nx]:
+					continue
+				if ny >= grid_arr.size():
+					continue
+				var row: Array = grid_arr[ny] as Array
+				if nx >= row.size():
+					continue
+				if solid.has(int(row[nx])):
+					continue
+				seen[ny][nx] = true
+				queue.append([nx, ny])
+		assert_true(seen[sy][sx], "%s: spawn tile [%d,%d] must be walkable" % [zid, sx, sy])
+		var portals: Variant = z.get("portals", [])
+		if typeof(portals) != TYPE_ARRAY:
+			continue
+		for p in (portals as Array):
+			if typeof(p) != TYPE_DICTIONARY:
+				continue
+			p = p as Dictionary
+			var tile: Variant = p.get("tile", [])
+			if not _is_int_list(tile) or (tile as Array).size() != 2:
+				continue
+			var px := int((tile as Array)[0])
+			var py := int((tile as Array)[1])
+			if px < 0 or py < 0 or px >= w or py >= h:
+				assert_true(false, "%s: portal tile [%d,%d] out of bounds" % [zid, px, py])
+				continue
+			assert_true(seen[py][px], "%s: portal tile [%d,%d] must be reachable from spawn [%d,%d]" % [zid, px, py, sx, sy])
 
 
 func test_zone_portals() -> void:
