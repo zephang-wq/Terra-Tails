@@ -70,6 +70,10 @@ var is_trainer := false
 var trainer_name := ""
 ## Set when a sent-out enemy faints mid-round; its replacement must not act.
 var _enemy_changed := false
+## Set when the active player faints mid-round and a replacement is sent in;
+## the replacement must not act or drain the rest of that round (the enemy
+## already moved this turn). Mirrors _enemy_changed on the player side.
+var _player_changed := false
 
 var _rng := RandomNumberGenerator.new()
 var _busy := false
@@ -120,6 +124,7 @@ func start(player_c: Dictionary, enemy_species_id: String, enemy_level: int) -> 
 	is_trainer = false
 	trainer_name = ""
 	_enemy_changed = false
+	_player_changed = false
 
 
 ## Configure a trainer battle against a multi-creature enemy team.
@@ -143,6 +148,7 @@ func start_trainer(player_c: Dictionary, enemy_team_in: Array, trainer_name_in: 
 	trainer_name = trainer_name_in
 	enemy = enemy_team[0]
 	_enemy_changed = false
+	_player_changed = false
 
 
 func _ready() -> void:
@@ -296,6 +302,10 @@ func _sprite_at(root: Control, species_id: String, pos: Vector2) -> Sprite2D:
 func _swap_player_sprite() -> void:
 	if _player_sprite == null or not is_instance_valid(_player_sprite):
 		return
+	# A faint/flash tween may still be animating this sprite; stop it.
+	for tw in [_faint_tween, _flash_tween]:
+		if tw != null and tw.is_valid():
+			tw.kill()
 	var path := CREATURE_SPRITE_DIR + _species_id_of(player) + ".png"
 	if not ResourceLoader.exists(path):
 		push_warning("BattleLayer: missing creature sprite for '%s'" % _species_id_of(player))
@@ -622,6 +632,7 @@ func _do_bag(item_id: String) -> void:
 
 func _fight_round(player_move: Dictionary) -> void:
 	_enemy_changed = false  # this round starts with the current active
+	_player_changed = false
 	var enemy_move := _enemy_pick_move()
 	var p_spe := int(player.get("stats", {}).get("spe", 5))
 	var e_spe := int(enemy.get("stats", {}).get("spe", 5))
@@ -636,10 +647,12 @@ func _fight_round(player_move: Dictionary) -> void:
 		await _do_action(false, enemy_move)
 		if _over:
 			return
-		await _do_action(true, player_move)
+		# A replacement sent in this round must not also act.
+		if not _player_changed:
+			await _do_action(true, player_move)
 
 	# --- End of turn: poison/burn drain, sleep counts down ---
-	if not _over:
+	if not _over and not _player_changed:
 		await _turn_end(player, true)
 	# A replacement sent out this round must not drain/count down either.
 	if not _over and not _enemy_changed:
@@ -670,7 +683,8 @@ func _turn_end(c: Dictionary, is_player: bool) -> void:
 		_faint(_player_sprite if is_player else _enemy_sprite)
 		await _say("%s fainted!" % _name_of(c))
 		if is_player:
-			await _defeat()
+			if not await _try_send_next_player():
+				await _defeat()
 		else:
 			await _award_xp(c)
 			if enemy_idx + 1 < enemy_team.size():
@@ -814,7 +828,8 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 			else:
 				await _victory()
 		else:
-			await _defeat()
+			if not await _try_send_next_player():
+				await _defeat()
 
 
 ## Grant the active creature XP for one fainted enemy, apply level-ups, and
@@ -861,6 +876,32 @@ func _send_next_enemy() -> void:
 	_hp_ready = false
 	_update_hp()
 	await _say("Go, %s!" % _name_of(enemy))
+
+
+## The player's active fainted but the party has more: send the next
+## survivor in. Unlike the manual switch, the incoming pal neither acts nor
+## drains the rest of this round (the enemy already moved this turn), and its
+## stat stages are reset because they never survive a switch.
+func _try_send_next_player() -> bool:
+	var party: Array = GameState.party
+	var old: Dictionary = player
+	for i in range(1, party.size()):
+		var incoming: Dictionary = party[i]
+		if int(incoming.get("hp", 0)) <= 0:
+			continue
+		party[0] = incoming
+		party[i] = old
+		player = party[0]
+		old["atk_buff"] = 0  # stat stages are lost once the pal leaves
+		old["def_buff"] = 0
+		_player_changed = true  # replacement: skip the rest of this round
+		_swap_player_sprite()
+		_refresh_header()
+		_hp_ready = false  # snap the bar to the fresh pal instead of tweening
+		_update_hp()
+		await _say("Go, %s!" % _name_of(player))
+		return true
+	return false
 
 
 ## Battle won: grant the gold reward (summed over the whole enemy team in
