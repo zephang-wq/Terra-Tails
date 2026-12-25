@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/seawall.png",
 	"encounter": [
 		1
 	],

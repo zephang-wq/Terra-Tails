@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/marsh.png",
 	"encounter": [
 		1
 	],

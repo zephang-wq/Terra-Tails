@@ -225,6 +225,7 @@ func _build_seawall() -> Dictionary:
 		"solid": [2, 3, 5, 6, 7],
 		"encounter": [1],
 		"spawn": [4, 23],
+		"backdrop": "res://assets/battle/seawall.png",
 		"portals": [
 			{
 				"tile": [2, 23],
@@ -609,6 +610,7 @@ func _build_marsh() -> Dictionary:
 		"solid": [2, 4, 7],
 		"encounter": [1],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/marsh.png",
 		"portals": [
 			{
 				"tile": [2, 12],
