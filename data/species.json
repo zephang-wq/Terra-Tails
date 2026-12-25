@@ -1,580 +1,4110 @@
 {
   "species": [
     {
-      "id": "cinderpup",
-      "name": "Cinderpup",
-      "types": ["fire"],
-      "base_stats": { "hp": 55, "atk": 58, "def": 50, "spa": 52, "spd": 48, "spe": 62 },
+      "base_stats": {
+        "atk": 58.0,
+        "def": 50.0,
+        "hp": 55.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 62.0
+      },
+      "base_xp": 62.0,
       "catch_rate": 0.25,
-      "base_xp": 62,
-      "evolve": { "level": 16, "to": "blazeclaw" },
-      "learnset": ["pounce", "flare_fang", "guard_up"],
+      "color": "#e8663c",
       "description": "A small ember-tailed pup that sniffs out kindling and sets its own playthings ablaze.",
-      "color": "#e8663c"
+      "evolve": {
+        "level": 16.0,
+        "to": "blazeclaw"
+      },
+      "id": "cinderpup",
+      "learnset": [
+        "pounce",
+        "flare_fang",
+        "guard_up"
+      ],
+      "name": "Cinderpup",
+      "types": [
+        "fire"
+      ]
     },
     {
-      "id": "tidepinch",
-      "name": "Tidepinch",
-      "types": ["water"],
-      "base_stats": { "hp": 56, "atk": 52, "def": 56, "spa": 54, "spd": 50, "spe": 58 },
+      "base_stats": {
+        "atk": 52.0,
+        "def": 56.0,
+        "hp": 56.0,
+        "spa": 54.0,
+        "spd": 50.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
       "catch_rate": 0.25,
-      "base_xp": 62,
-      "evolve": { "level": 16, "to": "brineshield" },
-      "learnset": ["pounce", "bubble_jet", "guard_up"],
+      "color": "#3f7fb5",
       "description": "A briny pinch-crustacean that surfs the seawall breakers and spits brine in the eyes of rivals.",
-      "color": "#3f7fb5"
+      "evolve": {
+        "level": 16.0,
+        "to": "brineshield"
+      },
+      "id": "tidepinch",
+      "learnset": [
+        "pounce",
+        "bubble_jet",
+        "guard_up"
+      ],
+      "name": "Tidepinch",
+      "types": [
+        "water"
+      ]
     },
     {
-      "id": "marshwisp",
-      "name": "Marshwisp",
-      "types": ["grass"],
-      "base_stats": { "hp": 54, "atk": 50, "def": 52, "spa": 58, "spd": 54, "spe": 56 },
+      "base_stats": {
+        "atk": 50.0,
+        "def": 52.0,
+        "hp": 54.0,
+        "spa": 58.0,
+        "spd": 54.0,
+        "spe": 56.0
+      },
+      "base_xp": 62.0,
       "catch_rate": 0.25,
-      "base_xp": 62,
-      "evolve": { "level": 16, "to": "reedstallion" },
-      "learnset": ["pounce", "reed_slash", "guard_up"],
+      "color": "#7fae3f",
       "description": "A glowing wisp of marsh-lichen that drifts over the saltgrass and hums when rain approaches.",
-      "color": "#7fae3f"
+      "evolve": {
+        "level": 16.0,
+        "to": "reedstallion"
+      },
+      "id": "marshwisp",
+      "learnset": [
+        "pounce",
+        "reed_slash",
+        "guard_up"
+      ],
+      "name": "Marshwisp",
+      "types": [
+        "grass"
+      ]
     },
     {
-      "id": "blazeclaw",
-      "name": "Blazeclaw",
-      "types": ["fire"],
-      "base_stats": { "hp": 68, "atk": 72, "def": 60, "spa": 66, "spd": 58, "spe": 74 },
+      "base_stats": {
+        "atk": 72.0,
+        "def": 60.0,
+        "hp": 68.0,
+        "spa": 66.0,
+        "spd": 58.0,
+        "spe": 74.0
+      },
+      "base_xp": 130.0,
       "catch_rate": 0.15,
-      "base_xp": 130,
-      "evolve": null,
-      "learnset": ["flare_fang", "ember_rush", "anvil_strike", "guard_up"],
+      "color": "#c93a2a",
       "description": "A clawed hound of living flame whose charge melts the dunes it runs across.",
-      "color": "#c93a2a"
+      "evolve": null,
+      "id": "blazeclaw",
+      "learnset": [
+        "flare_fang",
+        "ember_rush",
+        "anvil_strike",
+        "guard_up"
+      ],
+      "name": "Blazeclaw",
+      "types": [
+        "fire"
+      ]
     },
     {
-      "id": "brineshield",
-      "name": "Brineshield",
-      "types": ["water"],
-      "base_stats": { "hp": 70, "atk": 62, "def": 74, "spa": 64, "spd": 66, "spe": 66 },
+      "base_stats": {
+        "atk": 62.0,
+        "def": 74.0,
+        "hp": 70.0,
+        "spa": 64.0,
+        "spd": 66.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
       "catch_rate": 0.15,
-      "base_xp": 130,
-      "evolve": null,
-      "learnset": ["bubble_jet", "tidal_slam", "guard_up"],
+      "color": "#2d6a9e",
       "description": "A banded crustacean armored in dried brine-plate, slamming foes under a wall of its own current.",
-      "color": "#2d6a9e"
+      "evolve": null,
+      "id": "brineshield",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "guard_up"
+      ],
+      "name": "Brineshield",
+      "types": [
+        "water"
+      ]
     },
     {
-      "id": "reedstallion",
-      "name": "Reedstallion",
-      "types": ["grass"],
-      "base_stats": { "hp": 66, "atk": 64, "def": 62, "spa": 68, "spd": 64, "spe": 70 },
+      "base_stats": {
+        "atk": 64.0,
+        "def": 62.0,
+        "hp": 66.0,
+        "spa": 68.0,
+        "spd": 64.0,
+        "spe": 70.0
+      },
+      "base_xp": 130.0,
       "catch_rate": 0.15,
-      "base_xp": 130,
-      "evolve": null,
-      "learnset": ["reed_slash", "gale_peck", "guard_up"],
+      "color": "#5f8f2f",
       "description": "A marsh-born stallion of woven reeds whose hooves part the water and its mane whips saltgrass.",
-      "color": "#5f8f2f"
+      "evolve": null,
+      "id": "reedstallion",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "guard_up"
+      ],
+      "name": "Reedstallion",
+      "types": [
+        "grass"
+      ]
     },
     {
-      "id": "staticrat",
-      "name": "Staticrat",
-      "types": ["electric"],
-      "base_stats": { "hp": 45, "atk": 50, "def": 42, "spa": 60, "spd": 45, "spe": 68 },
+      "base_stats": {
+        "atk": 50.0,
+        "def": 42.0,
+        "hp": 45.0,
+        "spa": 60.0,
+        "spd": 45.0,
+        "spe": 68.0
+      },
+      "base_xp": 55.0,
       "catch_rate": 0.5,
-      "base_xp": 55,
-      "evolve": null,
-      "learnset": ["pounce", "static_nip", "guard_up"],
+      "color": "#d8c34a",
       "description": "A crackling rodent that charges itself by rubbing its whiskers against dried kelp fronds.",
-      "color": "#d8c34a"
+      "evolve": null,
+      "id": "staticrat",
+      "learnset": [
+        "pounce",
+        "static_nip",
+        "guard_up"
+      ],
+      "name": "Staticrat",
+      "types": [
+        "electric"
+      ]
     },
     {
-      "id": "anvil_golem",
-      "name": "Anvil Golem",
-      "types": ["steel", "rock"],
-      "base_stats": { "hp": 65, "atk": 68, "def": 75, "spa": 40, "spd": 40, "spe": 42 },
+      "base_stats": {
+        "atk": 68.0,
+        "def": 75.0,
+        "hp": 65.0,
+        "spa": 40.0,
+        "spd": 40.0,
+        "spe": 42.0
+      },
+      "base_xp": 80.0,
       "catch_rate": 0.2,
-      "base_xp": 80,
-      "evolve": null,
-      "learnset": ["anvil_strike", "guard_up"],
+      "color": "#6b7280",
       "description": "A slow colossus of scrap and boulders that walks the seawall, dropping anvil-shoulders at its prey.",
-      "color": "#6b7280"
+      "evolve": null,
+      "id": "anvil_golem",
+      "learnset": [
+        "anvil_strike",
+        "guard_up"
+      ],
+      "name": "Anvil Golem",
+      "types": [
+        "steel",
+        "rock"
+      ]
     },
     {
-      "id": "puffpelt",
-      "name": "Puffpelt",
-      "types": ["normal"],
-      "base_stats": { "hp": 52, "atk": 50, "def": 45, "spa": 48, "spd": 45, "spe": 58 },
+      "base_stats": {
+        "atk": 50.0,
+        "def": 45.0,
+        "hp": 52.0,
+        "spa": 48.0,
+        "spd": 45.0,
+        "spe": 58.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.5,
-      "base_xp": 58,
-      "evolve": { "level": 15, "to": "galecrest" },
-      "learnset": ["pounce", "reef_slam", "guard_up"],
+      "color": "#9aa3b2",
       "description": "A round shorebird that puffs its feathers into a dandelion-puff when the wind shifts off the pier.",
-      "color": "#9aa3b2"
+      "evolve": {
+        "level": 15.0,
+        "to": "galecrest"
+      },
+      "id": "puffpelt",
+      "learnset": [
+        "pounce",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Puffpelt",
+      "types": [
+        "normal"
+      ]
     },
     {
-      "id": "galecrest",
-      "name": "Galecrest",
-      "types": ["normal", "flying"],
-      "base_stats": { "hp": 60, "atk": 64, "def": 55, "spa": 60, "spd": 55, "spe": 70 },
+      "base_stats": {
+        "atk": 64.0,
+        "def": 55.0,
+        "hp": 60.0,
+        "spa": 60.0,
+        "spd": 55.0,
+        "spe": 70.0
+      },
+      "base_xp": 120.0,
       "catch_rate": 0.2,
-      "base_xp": 120,
-      "evolve": null,
-      "learnset": ["reef_slam", "wing_gust", "gale_claw", "guard_up"],
+      "color": "#d7dde6",
       "description": "A crested shore gull that rides the seawall updrafts and dives on fishermen's lines.",
-      "color": "#d7dde6"
+      "evolve": null,
+      "id": "galecrest",
+      "learnset": [
+        "reef_slam",
+        "wing_gust",
+        "gale_claw",
+        "guard_up"
+      ],
+      "name": "Galecrest",
+      "types": [
+        "normal",
+        "flying"
+      ]
     },
     {
-      "id": "frostling",
-      "name": "Frostling",
-      "types": ["ice"],
-      "base_stats": { "hp": 48, "atk": 45, "def": 55, "spa": 55, "spd": 52, "spe": 44 },
+      "base_stats": {
+        "atk": 45.0,
+        "def": 55.0,
+        "hp": 48.0,
+        "spa": 55.0,
+        "spd": 52.0,
+        "spe": 44.0
+      },
+      "base_xp": 60.0,
       "catch_rate": 0.4,
-      "base_xp": 60,
-      "evolve": { "level": 16, "to": "glacierhorn" },
-      "learnset": ["salt_frost", "brine_shard", "guard_up"],
+      "color": "#bfe3e0",
       "description": "A tiny brine shrimp that freezes in place when startled, wearing its frost like a crown.",
-      "color": "#bfe3e0"
+      "evolve": {
+        "level": 16.0,
+        "to": "glacierhorn"
+      },
+      "id": "frostling",
+      "learnset": [
+        "salt_frost",
+        "brine_shard",
+        "guard_up"
+      ],
+      "name": "Frostling",
+      "types": [
+        "ice"
+      ]
     },
     {
-      "id": "glacierhorn",
-      "name": "Glacierhorn",
-      "types": ["ice"],
-      "base_stats": { "hp": 62, "atk": 58, "def": 70, "spa": 62, "spd": 66, "spe": 50 },
+      "base_stats": {
+        "atk": 58.0,
+        "def": 70.0,
+        "hp": 62.0,
+        "spa": 62.0,
+        "spd": 66.0,
+        "spe": 50.0
+      },
+      "base_xp": 115.0,
       "catch_rate": 0.2,
-      "base_xp": 115,
-      "evolve": null,
-      "learnset": ["brine_shard", "salt_frost", "salt_snap", "guard_up"],
+      "color": "#53a3b8",
       "description": "A horned colossus of slow-frozen brine that plods through the marsh, trailing icicles from its antlers.",
-      "color": "#53a3b8"
+      "evolve": null,
+      "id": "glacierhorn",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "salt_snap",
+        "guard_up"
+      ],
+      "name": "Glacierhorn",
+      "types": [
+        "ice"
+      ]
     },
     {
-      "id": "brinemite",
-      "name": "Brinemite",
-      "types": ["poison"],
-      "base_stats": { "hp": 50, "atk": 55, "def": 48, "spa": 50, "spd": 48, "spe": 52 },
+      "base_stats": {
+        "atk": 55.0,
+        "def": 48.0,
+        "hp": 50.0,
+        "spa": 50.0,
+        "spd": 48.0,
+        "spe": 52.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.45,
-      "base_xp": 58,
-      "evolve": { "level": 16, "to": "saltvenom" },
-      "learnset": ["brine_veil", "salt_smack", "guard_up"],
+      "color": "#4a7c48",
       "description": "A mite that filters brine from the saltgrass and drips its own stinging broth onto careless boots.",
-      "color": "#4a7c48"
+      "evolve": {
+        "level": 16.0,
+        "to": "saltvenom"
+      },
+      "id": "brinemite",
+      "learnset": [
+        "brine_veil",
+        "salt_smack",
+        "guard_up"
+      ],
+      "name": "Brinemite",
+      "types": [
+        "poison"
+      ]
     },
     {
-      "id": "saltvenom",
-      "name": "Saltvenom",
-      "types": ["poison"],
-      "base_stats": { "hp": 64, "atk": 70, "def": 58, "spa": 62, "spd": 58, "spe": 64 },
+      "base_stats": {
+        "atk": 70.0,
+        "def": 58.0,
+        "hp": 64.0,
+        "spa": 62.0,
+        "spd": 58.0,
+        "spe": 64.0
+      },
+      "base_xp": 120.0,
       "catch_rate": 0.2,
-      "base_xp": 120,
-      "evolve": null,
-      "learnset": ["salt_smack", "brine_needle", "brine_veil", "guard_up"],
+      "color": "#7fae60",
       "description": "A fanged marsh skink with gills of crystallized salt, spitting a mist that stings long after it lands.",
-      "color": "#7fae60"
+      "evolve": null,
+      "id": "saltvenom",
+      "learnset": [
+        "salt_smack",
+        "brine_needle",
+        "brine_veil",
+        "guard_up"
+      ],
+      "name": "Saltvenom",
+      "types": [
+        "poison"
+      ]
     },
     {
-      "id": "fistpup",
-      "name": "Fistpup",
-      "types": ["fighting"],
-      "base_stats": { "hp": 54, "atk": 62, "def": 52, "spa": 45, "spd": 48, "spe": 55 },
+      "base_stats": {
+        "atk": 62.0,
+        "def": 52.0,
+        "hp": 54.0,
+        "spa": 45.0,
+        "spd": 48.0,
+        "spe": 55.0
+      },
+      "base_xp": 60.0,
       "catch_rate": 0.4,
-      "base_xp": 60,
-      "evolve": { "level": 16, "to": "brawlgate" },
-      "learnset": ["pounce", "marrow_strike", "guard_up"],
+      "color": "#a4552f",
       "description": "A dock pup that fights with knuckle-scabs and a chin full of rope burns, never losing to a bigger dog.",
-      "color": "#a4552f"
+      "evolve": {
+        "level": 16.0,
+        "to": "brawlgate"
+      },
+      "id": "fistpup",
+      "learnset": [
+        "pounce",
+        "marrow_strike",
+        "guard_up"
+      ],
+      "name": "Fistpup",
+      "types": [
+        "fighting"
+      ]
     },
     {
-      "id": "brawlgate",
-      "name": "Brawlgate",
-      "types": ["fighting"],
-      "base_stats": { "hp": 68, "atk": 75, "def": 68, "spa": 52, "spd": 60, "spe": 62 },
+      "base_stats": {
+        "atk": 75.0,
+        "def": 68.0,
+        "hp": 68.0,
+        "spa": 52.0,
+        "spd": 60.0,
+        "spe": 62.0
+      },
+      "base_xp": 125.0,
       "catch_rate": 0.18,
-      "base_xp": 125,
-      "evolve": null,
-      "learnset": ["marrow_strike", "crest_surge", "reef_slam", "guard_up"],
+      "color": "#8b95a5",
       "description": "A broad-shouldered dock brawler whose forearms are wrapped in tarred rope that never comes off.",
-      "color": "#8b95a5"
+      "evolve": null,
+      "id": "brawlgate",
+      "learnset": [
+        "marrow_strike",
+        "crest_surge",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Brawlgate",
+      "types": [
+        "fighting"
+      ]
     },
     {
-      "id": "duneworm",
-      "name": "Duneworm",
-      "types": ["ground"],
-      "base_stats": { "hp": 52, "atk": 58, "def": 55, "spa": 45, "spd": 50, "spe": 48 },
+      "base_stats": {
+        "atk": 58.0,
+        "def": 55.0,
+        "hp": 52.0,
+        "spa": 45.0,
+        "spd": 50.0,
+        "spe": 48.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.4,
-      "base_xp": 58,
-      "evolve": { "level": 16, "to": "duneclaw" },
-      "learnset": ["dune_slam", "mud_surge", "guard_up"],
+      "color": "#c9a86a",
       "description": "A sandy burrow-worm that tunnels beneath the seawall and pops up exactly where a beachgoer plants a flag.",
-      "color": "#c9a86a"
+      "evolve": {
+        "level": 16.0,
+        "to": "duneclaw"
+      },
+      "id": "duneworm",
+      "learnset": [
+        "dune_slam",
+        "mud_surge",
+        "guard_up"
+      ],
+      "name": "Duneworm",
+      "types": [
+        "ground"
+      ]
     },
     {
-      "id": "duneclaw",
-      "name": "Duneclaw",
-      "types": ["ground"],
-      "base_stats": { "hp": 66, "atk": 72, "def": 68, "spa": 52, "spd": 62, "spe": 54 },
+      "base_stats": {
+        "atk": 72.0,
+        "def": 68.0,
+        "hp": 66.0,
+        "spa": 52.0,
+        "spd": 62.0,
+        "spe": 54.0
+      },
+      "base_xp": 118.0,
       "catch_rate": 0.2,
-      "base_xp": 118,
-      "evolve": null,
-      "learnset": ["dune_slam", "mud_surge", "crag_slam", "guard_up"],
+      "color": "#e3c98f",
       "description": "A deep-burrower with stone-hard foreclaws, rolling whole dunes aside like a ship's hull in a gale.",
-      "color": "#e3c98f"
+      "evolve": null,
+      "id": "duneclaw",
+      "learnset": [
+        "dune_slam",
+        "mud_surge",
+        "crag_slam",
+        "guard_up"
+      ],
+      "name": "Duneclaw",
+      "types": [
+        "ground"
+      ]
     },
     {
-      "id": "peckling",
-      "name": "Peckling",
-      "types": ["flying"],
-      "base_stats": { "hp": 46, "atk": 52, "def": 44, "spa": 50, "spd": 46, "spe": 64 },
+      "base_stats": {
+        "atk": 52.0,
+        "def": 44.0,
+        "hp": 46.0,
+        "spa": 50.0,
+        "spd": 46.0,
+        "spe": 64.0
+      },
+      "base_xp": 56.0,
       "catch_rate": 0.5,
-      "base_xp": 56,
-      "evolve": { "level": 14, "to": "galewings" },
-      "learnset": ["pounce", "wing_gust", "guard_up"],
+      "color": "#f0ddb0",
       "description": "A loud, clumsy seabird chick that pecks everything on the pier until it learns what food is.",
-      "color": "#f0ddb0"
+      "evolve": {
+        "level": 14.0,
+        "to": "galewings"
+      },
+      "id": "peckling",
+      "learnset": [
+        "pounce",
+        "wing_gust",
+        "guard_up"
+      ],
+      "name": "Peckling",
+      "types": [
+        "flying"
+      ]
     },
     {
-      "id": "galewings",
-      "name": "Galewings",
-      "types": ["flying"],
-      "base_stats": { "hp": 58, "atk": 66, "def": 54, "spa": 62, "spd": 56, "spe": 75 },
+      "base_stats": {
+        "atk": 66.0,
+        "def": 54.0,
+        "hp": 58.0,
+        "spa": 62.0,
+        "spd": 56.0,
+        "spe": 75.0
+      },
+      "base_xp": 112.0,
       "catch_rate": 0.25,
-      "base_xp": 112,
-      "evolve": null,
-      "learnset": ["wing_gust", "gale_claw", "guard_up"],
+      "color": "#d7dde6",
       "description": "A sharp-keeled seabird that banks into the onshore gale and stabs at the backs of slower birds.",
-      "color": "#d7dde6"
+      "evolve": null,
+      "id": "galewings",
+      "learnset": [
+        "wing_gust",
+        "gale_claw",
+        "guard_up"
+      ],
+      "name": "Galewings",
+      "types": [
+        "flying"
+      ]
     },
     {
-      "id": "chitinbug",
-      "name": "Chitinbug",
-      "types": ["bug"],
-      "base_stats": { "hp": 50, "atk": 54, "def": 60, "spa": 45, "spd": 55, "spe": 46 },
+      "base_stats": {
+        "atk": 54.0,
+        "def": 60.0,
+        "hp": 50.0,
+        "spa": 45.0,
+        "spd": 55.0,
+        "spe": 46.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.5,
-      "base_xp": 58,
-      "evolve": { "level": 17, "to": "chitindrake" },
-      "learnset": ["chitin_snip", "buzz_hiss", "guard_up"],
+      "color": "#4a7c48",
       "description": "A broad-backed marsh beetle that snaps its mandibles at everything, from herons to its own mother.",
-      "color": "#4a7c48"
+      "evolve": {
+        "level": 17.0,
+        "to": "chitindrake"
+      },
+      "id": "chitinbug",
+      "learnset": [
+        "chitin_snip",
+        "buzz_hiss",
+        "guard_up"
+      ],
+      "name": "Chitinbug",
+      "types": [
+        "bug"
+      ]
     },
     {
-      "id": "chitindrake",
-      "name": "Chitindrake",
-      "types": ["bug", "rock"],
-      "base_stats": { "hp": 62, "atk": 68, "def": 70, "spa": 52, "spd": 66, "spe": 52 },
+      "base_stats": {
+        "atk": 68.0,
+        "def": 70.0,
+        "hp": 62.0,
+        "spa": 52.0,
+        "spd": 66.0,
+        "spe": 52.0
+      },
+      "base_xp": 122.0,
       "catch_rate": 0.22,
-      "base_xp": 122,
-      "evolve": null,
-      "learnset": ["chitin_snip", "buzz_hiss", "crag_slam", "guard_up"],
+      "color": "#6b7280",
       "description": "A dragon-beetle whose shell is so thick it wears its own shed like a stone cuirass.",
-      "color": "#6b7280"
+      "evolve": null,
+      "id": "chitindrake",
+      "learnset": [
+        "chitin_snip",
+        "buzz_hiss",
+        "crag_slam",
+        "guard_up"
+      ],
+      "name": "Chitindrake",
+      "types": [
+        "bug",
+        "rock"
+      ]
     },
     {
-      "id": "mindsprite",
-      "name": "Mindsprite",
-      "types": ["psychic"],
-      "base_stats": { "hp": 48, "atk": 45, "def": 48, "spa": 62, "spd": 55, "spe": 50 },
+      "base_stats": {
+        "atk": 45.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 62.0,
+        "spd": 55.0,
+        "spe": 50.0
+      },
+      "base_xp": 62.0,
       "catch_rate": 0.35,
-      "base_xp": 62,
-      "evolve": { "level": 17, "to": "psychelot" },
-      "learnset": ["mind_lance", "marrow_mind", "guard_up"],
+      "color": "#d7dde6",
       "description": "A pale, slow-blinking creature that hums a single note whenever two strangers meet at the same corner.",
-      "color": "#d7dde6"
+      "evolve": {
+        "level": 17.0,
+        "to": "psychelot"
+      },
+      "id": "mindsprite",
+      "learnset": [
+        "mind_lance",
+        "marrow_mind",
+        "guard_up"
+      ],
+      "name": "Mindsprite",
+      "types": [
+        "psychic"
+      ]
     },
     {
-      "id": "psychelot",
-      "name": "Psychelot",
-      "types": ["psychic"],
-      "base_stats": { "hp": 60, "atk": 52, "def": 60, "spa": 75, "spd": 70, "spe": 62 },
+      "base_stats": {
+        "atk": 52.0,
+        "def": 60.0,
+        "hp": 60.0,
+        "spa": 75.0,
+        "spd": 70.0,
+        "spe": 62.0
+      },
+      "base_xp": 128.0,
       "catch_rate": 0.18,
-      "base_xp": 128,
-      "evolve": null,
-      "learnset": ["marrow_mind", "mind_lance", "wisp_haunt", "guard_up"],
+      "color": "#f2f4f8",
       "description": "A tall, folded figure of soft light that appears at power substations and reads the hum like a score.",
-      "color": "#f2f4f8"
+      "evolve": null,
+      "id": "psychelot",
+      "learnset": [
+        "marrow_mind",
+        "mind_lance",
+        "wisp_haunt",
+        "guard_up"
+      ],
+      "name": "Psychelot",
+      "types": [
+        "psychic"
+      ]
     },
     {
-      "id": "quarrylith",
-      "name": "Quarrylith",
-      "types": ["rock"],
-      "base_stats": { "hp": 56, "atk": 60, "def": 72, "spa": 42, "spd": 58, "spe": 44 },
+      "base_stats": {
+        "atk": 60.0,
+        "def": 72.0,
+        "hp": 56.0,
+        "spa": 42.0,
+        "spd": 58.0,
+        "spe": 44.0
+      },
+      "base_xp": 60.0,
       "catch_rate": 0.35,
-      "base_xp": 60,
-      "evolve": { "level": 17, "to": "boulderhorn" },
-      "learnset": ["crag_slam", "dust_blast", "scrap_shamble", "guard_up"],
+      "color": "#c9a86a",
       "description": "A slab-backed golem born in the quarry's blast seams, still wearing the soot of the last charge.",
-      "color": "#c9a86a"
+      "evolve": {
+        "level": 17.0,
+        "to": "boulderhorn"
+      },
+      "id": "quarrylith",
+      "learnset": [
+        "crag_slam",
+        "dust_blast",
+        "scrap_shamble",
+        "guard_up"
+      ],
+      "name": "Quarrylith",
+      "types": [
+        "rock"
+      ]
     },
     {
-      "id": "boulderhorn",
-      "name": "Boulderhorn",
-      "types": ["rock"],
-      "base_stats": { "hp": 68, "atk": 74, "def": 75, "spa": 48, "spd": 68, "spe": 48 },
+      "base_stats": {
+        "atk": 74.0,
+        "def": 75.0,
+        "hp": 68.0,
+        "spa": 48.0,
+        "spd": 68.0,
+        "spe": 48.0
+      },
+      "base_xp": 126.0,
       "catch_rate": 0.18,
-      "base_xp": 126,
-      "evolve": null,
-      "learnset": ["crag_slam", "dust_blast", "scrap_shamble", "anvil_strike"],
+      "color": "#a4552f",
       "description": "A horned quarry colossus that swings boulders the size of market stalls, clearing paths for the whole town.",
-      "color": "#a4552f"
+      "evolve": null,
+      "id": "boulderhorn",
+      "learnset": [
+        "crag_slam",
+        "dust_blast",
+        "scrap_shamble",
+        "anvil_strike"
+      ],
+      "name": "Boulderhorn",
+      "types": [
+        "rock"
+      ]
     },
     {
-      "id": "wyrmkit",
-      "name": "Wyrmkit",
-      "types": ["dragon"],
-      "base_stats": { "hp": 50, "atk": 58, "def": 50, "spa": 55, "spd": 50, "spe": 56 },
+      "base_stats": {
+        "atk": 58.0,
+        "def": 50.0,
+        "hp": 50.0,
+        "spa": 55.0,
+        "spd": 50.0,
+        "spe": 56.0
+      },
+      "base_xp": 75.0,
       "catch_rate": 0.12,
-      "base_xp": 75,
-      "evolve": { "level": 18, "to": "skywyrm" },
-      "learnset": ["scale_rend", "sky_serpent", "guard_up"],
+      "color": "#7a6c9e",
       "description": "A shy, smoke-colored hatchling that nests in the quarry's deep vents and hisses steam at intruders.",
-      "color": "#7a6c9e"
+      "evolve": {
+        "level": 18.0,
+        "to": "skywyrm"
+      },
+      "id": "wyrmkit",
+      "learnset": [
+        "scale_rend",
+        "sky_serpent",
+        "guard_up"
+      ],
+      "name": "Wyrmkit",
+      "types": [
+        "dragon"
+      ]
     },
     {
-      "id": "skywyrm",
-      "name": "Skywyrm",
-      "types": ["dragon", "flying"],
-      "base_stats": { "hp": 62, "atk": 72, "def": 58, "spa": 70, "spd": 60, "spe": 68 },
+      "base_stats": {
+        "atk": 72.0,
+        "def": 58.0,
+        "hp": 62.0,
+        "spa": 70.0,
+        "spd": 60.0,
+        "spe": 68.0
+      },
+      "base_xp": 135.0,
       "catch_rate": 0.08,
-      "base_xp": 135,
-      "evolve": null,
-      "learnset": ["scale_rend", "sky_serpent", "gale_claw", "guard_up"],
+      "color": "#5c6675",
       "description": "A sinuous sky wyrm that coils through storm clouds above Crestgate, dropping thunder like loose gravel.",
-      "color": "#5c6675"
+      "evolve": null,
+      "id": "skywyrm",
+      "learnset": [
+        "scale_rend",
+        "sky_serpent",
+        "gale_claw",
+        "guard_up"
+      ],
+      "name": "Skywyrm",
+      "types": [
+        "dragon",
+        "flying"
+      ]
     },
     {
-      "id": "gloomkit",
-      "name": "Gloomkit",
-      "types": ["dark"],
-      "base_stats": { "hp": 50, "atk": 56, "def": 48, "spa": 52, "spd": 48, "spe": 58 },
+      "base_stats": {
+        "atk": 56.0,
+        "def": 48.0,
+        "hp": 50.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 58.0
+      },
+      "base_xp": 60.0,
       "catch_rate": 0.3,
-      "base_xp": 60,
-      "evolve": { "level": 17, "to": "umbrahowl" },
-      "learnset": ["dusk_claw", "umbra_coil", "guard_up"],
+      "color": "#2a2d3e",
       "description": "A small dusk-furred kit that only ever appears in shadow, and only ever faces the way you were just looking.",
-      "color": "#2a2d3e"
+      "evolve": {
+        "level": 17.0,
+        "to": "umbrahowl"
+      },
+      "id": "gloomkit",
+      "learnset": [
+        "dusk_claw",
+        "umbra_coil",
+        "guard_up"
+      ],
+      "name": "Gloomkit",
+      "types": [
+        "dark"
+      ]
     },
     {
-      "id": "umbrahowl",
-      "name": "Umbrahowl",
-      "types": ["dark"],
-      "base_stats": { "hp": 64, "atk": 70, "def": 58, "spa": 64, "spd": 58, "spe": 66 },
+      "base_stats": {
+        "atk": 70.0,
+        "def": 58.0,
+        "hp": 64.0,
+        "spa": 64.0,
+        "spd": 58.0,
+        "spe": 66.0
+      },
+      "base_xp": 124.0,
       "catch_rate": 0.15,
-      "base_xp": 124,
-      "evolve": null,
-      "learnset": ["dusk_claw", "umbra_coil", "wraith_grasp", "guard_up"],
+      "color": "#14161f",
       "description": "A lean howl-beast of pure dusk that steals lantern light and hoards it in its fur like a cat with coins.",
-      "color": "#14161f"
+      "evolve": null,
+      "id": "umbrahowl",
+      "learnset": [
+        "dusk_claw",
+        "umbra_coil",
+        "wraith_grasp",
+        "guard_up"
+      ],
+      "name": "Umbrahowl",
+      "types": [
+        "dark"
+      ]
     },
     {
-      "id": "hollowkit",
-      "name": "Hollowkit",
-      "types": ["ghost"],
-      "base_stats": { "hp": 48, "atk": 50, "def": 46, "spa": 58, "spd": 50, "spe": 52 },
+      "base_stats": {
+        "atk": 50.0,
+        "def": 46.0,
+        "hp": 48.0,
+        "spa": 58.0,
+        "spd": 50.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
       "catch_rate": 0.25,
-      "base_xp": 62,
-      "evolve": { "level": 18, "to": "hollowphant" },
-      "learnset": ["wraith_grasp", "wisp_haunt", "guard_up"],
+      "color": "#7a6c9e",
       "description": "A dim, cap-like presence that drifts between the saltgrass and chimes whenever the tide turns.",
-      "color": "#7a6c9e"
+      "evolve": {
+        "level": 18.0,
+        "to": "hollowphant"
+      },
+      "id": "hollowkit",
+      "learnset": [
+        "wraith_grasp",
+        "wisp_haunt",
+        "guard_up"
+      ],
+      "name": "Hollowkit",
+      "types": [
+        "ghost"
+      ]
     },
     {
-      "id": "hollowphant",
-      "name": "Hollowphant",
-      "types": ["ghost"],
-      "base_stats": { "hp": 62, "atk": 64, "def": 56, "spa": 72, "spd": 64, "spe": 60 },
+      "base_stats": {
+        "atk": 64.0,
+        "def": 56.0,
+        "hp": 62.0,
+        "spa": 72.0,
+        "spd": 64.0,
+        "spe": 60.0
+      },
+      "base_xp": 132.0,
       "catch_rate": 0.12,
-      "base_xp": 132,
-      "evolve": null,
-      "learnset": ["wisp_haunt", "wraith_grasp", "mind_lance", "guard_up"],
+      "color": "#9aa3b2",
       "description": "A tall, translucent phantom with a lantern jaw that hums the names of everyone who ever drowned at Saltgrass.",
-      "color": "#9aa3b2"
+      "evolve": null,
+      "id": "hollowphant",
+      "learnset": [
+        "wisp_haunt",
+        "wraith_grasp",
+        "mind_lance",
+        "guard_up"
+      ],
+      "name": "Hollowphant",
+      "types": [
+        "ghost"
+      ]
     },
     {
-      "id": "kelpfin",
-      "name": "Kelpfin",
-      "types": ["water"],
-      "base_stats": { "hp": 52, "atk": 50, "def": 54, "spa": 56, "spd": 52, "spe": 50 },
+      "base_stats": {
+        "atk": 50.0,
+        "def": 54.0,
+        "hp": 52.0,
+        "spa": 56.0,
+        "spd": 52.0,
+        "spe": 50.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.4,
-      "base_xp": 58,
-      "evolve": { "level": 16, "to": "reefmaw" },
-      "learnset": ["bubble_jet", "brine_veil", "tidal_slam", "guard_up"],
+      "color": "#2a6f97",
       "description": "A kelp-fringed dock fish that drapes itself over mooring posts and pretends to be a weed.",
-      "color": "#2a6f97"
+      "evolve": {
+        "level": 16.0,
+        "to": "reefmaw"
+      },
+      "id": "kelpfin",
+      "learnset": [
+        "bubble_jet",
+        "brine_veil",
+        "tidal_slam",
+        "guard_up"
+      ],
+      "name": "Kelpfin",
+      "types": [
+        "water"
+      ]
     },
     {
-      "id": "reefmaw",
-      "name": "Reefmaw",
-      "types": ["water"],
-      "base_stats": { "hp": 66, "atk": 64, "def": 66, "spa": 68, "spd": 64, "spe": 58 },
+      "base_stats": {
+        "atk": 64.0,
+        "def": 66.0,
+        "hp": 66.0,
+        "spa": 68.0,
+        "spd": 64.0,
+        "spe": 58.0
+      },
+      "base_xp": 120.0,
       "catch_rate": 0.18,
-      "base_xp": 120,
-      "evolve": null,
-      "learnset": ["tidal_slam", "bubble_jet", "seawall_stance", "brine_needle"],
+      "color": "#123a5c",
       "description": "A jawy reef hunter that anchors to the docks and crushes whatever the tide pushes past its teeth.",
-      "color": "#123a5c"
+      "evolve": null,
+      "id": "reefmaw",
+      "learnset": [
+        "tidal_slam",
+        "bubble_jet",
+        "seawall_stance",
+        "brine_needle"
+      ],
+      "name": "Reefmaw",
+      "types": [
+        "water"
+      ]
     },
     {
-      "id": "sparkmoth",
-      "name": "Sparkmoth",
-      "types": ["electric"],
-      "base_stats": { "hp": 46, "atk": 45, "def": 44, "spa": 58, "spd": 48, "spe": 66 },
+      "base_stats": {
+        "atk": 45.0,
+        "def": 44.0,
+        "hp": 46.0,
+        "spa": 58.0,
+        "spd": 48.0,
+        "spe": 66.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.4,
-      "base_xp": 58,
-      "evolve": { "level": 17, "to": "voltrix" },
-      "learnset": ["static_nip", "static_kelp", "buzz_hiss", "guard_up"],
+      "color": "#f2c14e",
       "description": "A small moth that flits between Gridhall's streetlamps, stealing a spark from each one it passes.",
-      "color": "#f2c14e"
+      "evolve": {
+        "level": 17.0,
+        "to": "voltrix"
+      },
+      "id": "sparkmoth",
+      "learnset": [
+        "static_nip",
+        "static_kelp",
+        "buzz_hiss",
+        "guard_up"
+      ],
+      "name": "Sparkmoth",
+      "types": [
+        "electric"
+      ]
     },
     {
-      "id": "voltrix",
-      "name": "Voltrix",
-      "types": ["electric", "flying"],
-      "base_stats": { "hp": 58, "atk": 56, "def": 54, "spa": 72, "spd": 58, "spe": 75 },
+      "base_stats": {
+        "atk": 56.0,
+        "def": 54.0,
+        "hp": 58.0,
+        "spa": 72.0,
+        "spd": 58.0,
+        "spe": 75.0
+      },
+      "base_xp": 126.0,
       "catch_rate": 0.2,
-      "base_xp": 126,
-      "evolve": null,
-      "learnset": ["static_nip", "static_kelp", "wing_gust", "buzz_hiss"],
+      "color": "#f2c14e",
       "description": "A winged storm-moth whose fur is live wire, arcing along power lines like a comet with a heartbeat.",
-      "color": "#f2c14e"
+      "evolve": null,
+      "id": "voltrix",
+      "learnset": [
+        "static_nip",
+        "static_kelp",
+        "wing_gust",
+        "buzz_hiss"
+      ],
+      "name": "Voltrix",
+      "types": [
+        "electric",
+        "flying"
+      ]
     },
     {
-      "id": "ironkit",
-      "name": "Ironkit",
-      "types": ["steel"],
-      "base_stats": { "hp": 54, "atk": 56, "def": 66, "spa": 45, "spd": 55, "spe": 46 },
+      "base_stats": {
+        "atk": 56.0,
+        "def": 66.0,
+        "hp": 54.0,
+        "spa": 45.0,
+        "spd": 55.0,
+        "spe": 46.0
+      },
+      "base_xp": 60.0,
       "catch_rate": 0.35,
-      "base_xp": 60,
-      "evolve": { "level": 18, "to": "boltanvil" },
-      "learnset": ["anvil_strike", "scrap_shamble", "guard_up"],
+      "color": "#5c6675",
       "description": "A scrapyard pup with a boiler-plating coat that clinks with every step along the Gridhall rail line.",
-      "color": "#5c6675"
+      "evolve": {
+        "level": 18.0,
+        "to": "boltanvil"
+      },
+      "id": "ironkit",
+      "learnset": [
+        "anvil_strike",
+        "scrap_shamble",
+        "guard_up"
+      ],
+      "name": "Ironkit",
+      "types": [
+        "steel"
+      ]
     },
     {
-      "id": "boltanvil",
-      "name": "Boltanvil",
-      "types": ["steel", "electric"],
-      "base_stats": { "hp": 64, "atk": 68, "def": 75, "spa": 55, "spd": 66, "spe": 52 },
+      "base_stats": {
+        "atk": 68.0,
+        "def": 75.0,
+        "hp": 64.0,
+        "spa": 55.0,
+        "spd": 66.0,
+        "spe": 52.0
+      },
+      "base_xp": 128.0,
       "catch_rate": 0.18,
-      "base_xp": 128,
-      "evolve": null,
-      "learnset": ["anvil_strike", "static_nip", "scrap_shamble", "guard_up"],
+      "color": "#3d4451",
       "description": "A heavy forge-anvil beast that walks the rail line at night, hammering the ties into perfect rhythm.",
-      "color": "#3d4451"
+      "evolve": null,
+      "id": "boltanvil",
+      "learnset": [
+        "anvil_strike",
+        "static_nip",
+        "scrap_shamble",
+        "guard_up"
+      ],
+      "name": "Boltanvil",
+      "types": [
+        "steel",
+        "electric"
+      ]
     },
     {
-      "id": "torchkit",
-      "name": "Torchkit",
-      "types": ["fire"],
-      "base_stats": { "hp": 50, "atk": 56, "def": 48, "spa": 54, "spd": 48, "spe": 54 },
+      "base_stats": {
+        "atk": 56.0,
+        "def": 48.0,
+        "hp": 50.0,
+        "spa": 54.0,
+        "spd": 48.0,
+        "spe": 54.0
+      },
+      "base_xp": 58.0,
       "catch_rate": 0.4,
-      "base_xp": 58,
-      "evolve": { "level": 16, "to": "pyrelion" },
-      "learnset": ["flare_fang", "ember_snarl", "guard_up"],
+      "color": "#e2574c",
       "description": "A soot-black kit born in a quarry blast that carries a single ember in its mouth like a match.",
-      "color": "#e2574c"
+      "evolve": {
+        "level": 16.0,
+        "to": "pyrelion"
+      },
+      "id": "torchkit",
+      "learnset": [
+        "flare_fang",
+        "ember_snarl",
+        "guard_up"
+      ],
+      "name": "Torchkit",
+      "types": [
+        "fire"
+      ]
     },
     {
-      "id": "pyrelion",
-      "name": "Pyrelion",
-      "types": ["fire"],
-      "base_stats": { "hp": 64, "atk": 72, "def": 60, "spa": 66, "spd": 58, "spe": 66 },
+      "base_stats": {
+        "atk": 72.0,
+        "def": 60.0,
+        "hp": 64.0,
+        "spa": 66.0,
+        "spd": 58.0,
+        "spe": 66.0
+      },
+      "base_xp": 124.0,
       "catch_rate": 0.18,
-      "base_xp": 124,
-      "evolve": null,
-      "learnset": ["flare_fang", "ember_rush", "ember_snarl", "guard_up"],
+      "color": "#e2574c",
       "description": "A mane of quarry fire that walks the blast scars and banks new embers wherever the rock is thinnest.",
-      "color": "#e2574c"
+      "evolve": null,
+      "id": "pyrelion",
+      "learnset": [
+        "flare_fang",
+        "ember_rush",
+        "ember_snarl",
+        "guard_up"
+      ],
+      "name": "Pyrelion",
+      "types": [
+        "fire"
+      ]
     },
     {
-      "id": "budlet",
-      "name": "Budlet",
-      "types": ["grass"],
-      "base_stats": { "hp": 50, "atk": 52, "def": 54, "spa": 50, "spd": 52, "spe": 48 },
+      "base_stats": {
+        "atk": 52.0,
+        "def": 54.0,
+        "hp": 50.0,
+        "spa": 50.0,
+        "spd": 52.0,
+        "spe": 48.0
+      },
+      "base_xp": 56.0,
       "catch_rate": 0.45,
-      "base_xp": 56,
-      "evolve": { "level": 15, "to": "thornback" },
-      "learnset": ["reed_slash", "saltgrass_lull", "guard_up"],
+      "color": "#a8c97e",
       "description": "A soft green bud that pops up between the Portmery cobbles and hums when the rain is promised.",
-      "color": "#a8c97e"
+      "evolve": {
+        "level": 15.0,
+        "to": "thornback"
+      },
+      "id": "budlet",
+      "learnset": [
+        "reed_slash",
+        "saltgrass_lull",
+        "guard_up"
+      ],
+      "name": "Budlet",
+      "types": [
+        "grass"
+      ]
     },
     {
-      "id": "thornback",
-      "name": "Thornback",
-      "types": ["grass"],
-      "base_stats": { "hp": 64, "atk": 66, "def": 66, "spa": 60, "spd": 62, "spe": 54 },
+      "base_stats": {
+        "atk": 66.0,
+        "def": 66.0,
+        "hp": 64.0,
+        "spa": 60.0,
+        "spd": 62.0,
+        "spe": 54.0
+      },
+      "base_xp": 116.0,
       "catch_rate": 0.2,
-      "base_xp": 116,
-      "evolve": null,
-      "learnset": ["reed_slash", "gale_peck", "saltgrass_lull", "guard_up"],
+      "color": "#4a7c48",
       "description": "A thorn-mantled beast whose back is a whole garden, and whose garden has opinions about being stepped on.",
-      "color": "#4a7c48"
+      "evolve": null,
+      "id": "thornback",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "saltgrass_lull",
+        "guard_up"
+      ],
+      "name": "Thornback",
+      "types": [
+        "grass"
+      ]
     },
     {
-      "id": "trenchmaw",
-      "name": "Trenchmaw",
-      "types": ["water"],
-      "base_stats": { "hp": 68, "atk": 62, "def": 66, "spa": 68, "spd": 66, "spe": 56 },
+      "base_stats": {
+        "atk": 62.0,
+        "def": 66.0,
+        "hp": 68.0,
+        "spa": 68.0,
+        "spd": 66.0,
+        "spe": 56.0
+      },
+      "base_xp": 90.0,
       "catch_rate": 0.15,
-      "base_xp": 90,
-      "evolve": null,
-      "learnset": ["tidal_slam", "bubble_jet", "seawall_stance", "brine_shard"],
+      "color": "#123a5c",
       "description": "A deep-trench predator that haunts the Brinemouth anchor lines, and is always just under the keel.",
-      "color": "#123a5c"
+      "evolve": null,
+      "id": "trenchmaw",
+      "learnset": [
+        "tidal_slam",
+        "bubble_jet",
+        "seawall_stance",
+        "brine_shard"
+      ],
+      "name": "Trenchmaw",
+      "types": [
+        "water"
+      ]
     },
     {
-      "id": "reaver",
-      "name": "Reaver",
-      "types": ["fighting", "dark"],
-      "base_stats": { "hp": 62, "atk": 74, "def": 58, "spa": 54, "spd": 56, "spe": 64 },
+      "base_stats": {
+        "atk": 74.0,
+        "def": 58.0,
+        "hp": 62.0,
+        "spa": 54.0,
+        "spd": 56.0,
+        "spe": 64.0
+      },
+      "base_xp": 92.0,
       "catch_rate": 0.12,
-      "base_xp": 92,
-      "evolve": null,
-      "learnset": ["dusk_claw", "marrow_strike", "crest_surge", "umbra_coil"],
+      "color": "#2a2d3e",
       "description": "A scarred dock reaver that fights for the Undertow, and never talks, and never leaves a mark it can't explain away.",
-      "color": "#2a2d3e"
+      "evolve": null,
+      "id": "reaver",
+      "learnset": [
+        "dusk_claw",
+        "marrow_strike",
+        "crest_surge",
+        "umbra_coil"
+      ],
+      "name": "Reaver",
+      "types": [
+        "fighting",
+        "dark"
+      ]
     },
     {
-      "id": "ironjaw",
-      "name": "Ironjaw",
-      "types": ["fighting", "steel"],
-      "base_stats": { "hp": 64, "atk": 70, "def": 72, "spa": 48, "spd": 62, "spe": 50 },
+      "base_stats": {
+        "atk": 70.0,
+        "def": 72.0,
+        "hp": 64.0,
+        "spa": 48.0,
+        "spd": 62.0,
+        "spe": 50.0
+      },
+      "base_xp": 90.0,
       "catch_rate": 0.15,
-      "base_xp": 90,
-      "evolve": null,
-      "learnset": ["anvil_strike", "marrow_strike", "dusk_claw", "guard_up"],
+      "color": "#5c6675",
       "description": "A dock enforcer with a jaw of riveted plate that bites through a ship's rope and swallows the whole coil.",
-      "color": "#5c6675"
+      "evolve": null,
+      "id": "ironjaw",
+      "learnset": [
+        "anvil_strike",
+        "marrow_strike",
+        "dusk_claw",
+        "guard_up"
+      ],
+      "name": "Ironjaw",
+      "types": [
+        "fighting",
+        "steel"
+      ]
     },
     {
-      "id": "drakewing",
-      "name": "Drakewing",
-      "types": ["dragon", "flying"],
-      "base_stats": { "hp": 66, "atk": 70, "def": 60, "spa": 75, "spd": 60, "spe": 72 },
+      "base_stats": {
+        "atk": 70.0,
+        "def": 60.0,
+        "hp": 66.0,
+        "spa": 75.0,
+        "spd": 60.0,
+        "spe": 72.0
+      },
+      "base_xp": 140.0,
       "catch_rate": 0.08,
-      "base_xp": 140,
-      "evolve": null,
-      "learnset": ["sky_serpent", "scale_rend", "gale_claw", "wing_gust"],
+      "color": "#7a6c9e",
       "description": "A rare, winged wyrm that only surfaces above the seawall during a storm, and only ever for one lap of the whole coast.",
-      "color": "#7a6c9e"
+      "evolve": null,
+      "id": "drakewing",
+      "learnset": [
+        "sky_serpent",
+        "scale_rend",
+        "gale_claw",
+        "wing_gust"
+      ],
+      "name": "Drakewing",
+      "types": [
+        "dragon",
+        "flying"
+      ]
     },
     {
-      "id": "boulderback",
-      "name": "Boulderback",
-      "types": ["rock", "ground"],
-      "base_stats": { "hp": 70, "atk": 66, "def": 75, "spa": 44, "spd": 64, "spe": 46 },
+      "base_stats": {
+        "atk": 66.0,
+        "def": 75.0,
+        "hp": 70.0,
+        "spa": 44.0,
+        "spd": 64.0,
+        "spe": 46.0
+      },
+      "base_xp": 88.0,
       "catch_rate": 0.2,
-      "base_xp": 88,
-      "evolve": null,
-      "learnset": ["crag_slam", "dune_slam", "dust_blast", "scrap_shamble"],
+      "color": "#c9a86a",
       "description": "A broad, slow boulder-beast that carries an entire quarry seam on its back and walks the old road lines.",
-      "color": "#c9a86a"
+      "evolve": null,
+      "id": "boulderback",
+      "learnset": [
+        "crag_slam",
+        "dune_slam",
+        "dust_blast",
+        "scrap_shamble"
+      ],
+      "name": "Boulderback",
+      "types": [
+        "rock",
+        "ground"
+      ]
     },
     {
-      "id": "oraclesprite",
-      "name": "Oraclesprite",
-      "types": ["psychic", "ghost"],
-      "base_stats": { "hp": 60, "atk": 52, "def": 56, "spa": 75, "spd": 68, "spe": 62 },
+      "base_stats": {
+        "atk": 52.0,
+        "def": 56.0,
+        "hp": 60.0,
+        "spa": 75.0,
+        "spd": 68.0,
+        "spe": 62.0
+      },
+      "base_xp": 100.0,
       "catch_rate": 0.1,
-      "base_xp": 100,
-      "evolve": null,
-      "learnset": ["marrow_mind", "wisp_haunt", "umbra_coil", "guard_up"],
+      "color": "#7a6c9e",
       "description": "A pale, folded presence that appears only at Saltgrass Hollow at low tide and speaks in the voice of the drowned.",
-      "color": "#7a6c9e"
+      "evolve": null,
+      "id": "oraclesprite",
+      "learnset": [
+        "marrow_mind",
+        "wisp_haunt",
+        "umbra_coil",
+        "guard_up"
+      ],
+      "name": "Oraclesprite",
+      "types": [
+        "psychic",
+        "ghost"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 46.0,
+        "hp": 48.0,
+        "spa": 48.0,
+        "spd": 46.0,
+        "spe": 54.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#d1522f",
+      "description": "A coal-black kit with a smoldering tail-tuft that curls up in warm sand to nap in the sun.",
+      "evolve": {
+        "level": 15.0,
+        "to": "cinderstag"
+      },
+      "id": "emberling",
+      "learnset": [
+        "pounce",
+        "flare_fang",
+        "guard_up"
+      ],
+      "name": "Emberling",
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 58.0,
+        "hp": 64.0,
+        "spa": 64.0,
+        "spd": 58.0,
+        "spe": 70.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#b83a1f",
+      "description": "A flame-backed stag whose antlers crackle with sparks, leaving a trail of smoldering hoofprints.",
+      "evolve": null,
+      "id": "cinderstag",
+      "learnset": [
+        "flare_fang",
+        "ember_rush",
+        "ember_snarl",
+        "guard_up"
+      ],
+      "name": "Cinderstag",
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 50.0,
+        "hp": 46.0,
+        "spa": 48.0,
+        "spd": 48.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#6b4a3a",
+      "description": "A soot-furred hound that barks out hot cinders and naps inside cooled quarry stone.",
+      "evolve": {
+        "level": 16.0,
+        "to": "ashmane"
+      },
+      "id": "sootpup",
+      "learnset": [
+        "pounce",
+        "flare_fang",
+        "scrap_shamble"
+      ],
+      "name": "Sootpup",
+      "types": [
+        "fire",
+        "rock"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 68.0,
+        "def": 60.0,
+        "hp": 62.0,
+        "spa": 60.0,
+        "spd": 58.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#5a3a2a",
+      "description": "A quarry beast with a mane of drifting ash and a jaw of knapped stone that bites like a forge.",
+      "evolve": null,
+      "id": "ashmane",
+      "learnset": [
+        "flare_fang",
+        "ember_rush",
+        "crag_slam",
+        "ember_snarl"
+      ],
+      "name": "Ashmane",
+      "types": [
+        "fire",
+        "rock"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 46.0,
+        "hp": 44.0,
+        "spa": 46.0,
+        "spd": 46.0,
+        "spe": 56.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.6,
+      "color": "#c25a3a",
+      "description": "A lithe kit that strikes flint against rock to spark a blaze before pouncing on prey.",
+      "evolve": {
+        "level": 15.0,
+        "to": "bonetorch"
+      },
+      "id": "flintkit",
+      "learnset": [
+        "pounce",
+        "flare_fang",
+        "reef_slam"
+      ],
+      "name": "Flintkit",
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 68.0,
+        "def": 56.0,
+        "hp": 60.0,
+        "spa": 58.0,
+        "spd": 54.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#9a3a2a",
+      "description": "A lanky flame-beast that carries a self-lit bone as a torch, lighting the dark dunes as it runs.",
+      "evolve": null,
+      "id": "bonetorch",
+      "learnset": [
+        "flare_fang",
+        "ember_rush",
+        "ember_snarl"
+      ],
+      "name": "Bonetorch",
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 48.0,
+        "hp": 50.0,
+        "spa": 50.0,
+        "spd": 50.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#4a8ac2",
+      "description": "A dewy sea-squirt that clings to the seawall and squirts a fine, precise mist at intruders.",
+      "evolve": {
+        "level": 15.0,
+        "to": "tidecrest"
+      },
+      "id": "droplet",
+      "learnset": [
+        "pounce",
+        "bubble_jet",
+        "guard_up"
+      ],
+      "name": "Droplet",
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 58.0,
+        "def": 66.0,
+        "hp": 66.0,
+        "spa": 60.0,
+        "spd": 62.0,
+        "spe": 62.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#2a6aa8",
+      "description": "A wave-crested leviathan that rolls a wall of seawater over the shore in a single surging breath.",
+      "evolve": null,
+      "id": "tidecrest",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "seawall_stance",
+        "guard_up"
+      ],
+      "name": "Tidecrest",
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#3a7ab0",
+      "description": "A salt-tinged serpent that coils in the shallows and darts at anything too close to its burrow.",
+      "evolve": {
+        "level": 16.0,
+        "to": "brinemaw"
+      },
+      "id": "brinewyrm",
+      "learnset": [
+        "pounce",
+        "bubble_jet",
+        "reef_slam"
+      ],
+      "name": "Brinewyrm",
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 64.0,
+        "hp": 64.0,
+        "spa": 58.0,
+        "spd": 60.0,
+        "spe": 60.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#2a5a90",
+      "description": "A fanged reef-titan armored in dried brine-plate that chomps shut on a foe mid-current.",
+      "evolve": null,
+      "id": "brinemaw",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "seawall_stance"
+      ],
+      "name": "Brinemaw",
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 50.0,
+        "spd": 52.0,
+        "spe": 54.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#7aa8c8",
+      "description": "A fog-winged lark that sings over the brine and freezes the mist into drifting frost-shards.",
+      "evolve": {
+        "level": 16.0,
+        "to": "tideheron"
+      },
+      "id": "mistlark",
+      "learnset": [
+        "pounce",
+        "bubble_jet",
+        "salt_frost"
+      ],
+      "name": "Mistlark",
+      "types": [
+        "water",
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 56.0,
+        "def": 60.0,
+        "hp": 62.0,
+        "spa": 60.0,
+        "spd": 64.0,
+        "spe": 62.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#4a88b0",
+      "description": "A long-legged wading heron that plants frozen brine-blades in the sand to trap its prey.",
+      "evolve": null,
+      "id": "tideheron",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "brine_shard",
+        "salt_snap"
+      ],
+      "name": "Tideheron",
+      "types": [
+        "water",
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 46.0,
+        "hp": 44.0,
+        "spa": 54.0,
+        "spd": 46.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#e8c53a",
+      "description": "A static-charged kit that crackles with tiny arcs and zaps its own tail when it gets excited.",
+      "evolve": {
+        "level": 15.0,
+        "to": "voltstinger"
+      },
+      "id": "sparkkit",
+      "learnset": [
+        "pounce",
+        "static_nip",
+        "guard_up"
+      ],
+      "name": "Sparkkit",
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 60.0,
+        "def": 54.0,
+        "hp": 58.0,
+        "spa": 64.0,
+        "spd": 52.0,
+        "spe": 68.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.2,
+      "color": "#d4a82a",
+      "description": "A needle-backed stingray that stores a whole storm's charge and releases it in one paralyzing jab.",
+      "evolve": null,
+      "id": "voltstinger",
+      "learnset": [
+        "static_nip",
+        "static_kelp",
+        "reef_slam"
+      ],
+      "name": "Voltstinger",
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 52.0,
+        "hp": 46.0,
+        "spa": 50.0,
+        "spd": 50.0,
+        "spe": 56.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#c8b83a",
+      "description": "A riveted scrap-kit that shorts out a fence it naps against and sparks off its steel plates.",
+      "evolve": {
+        "level": 16.0,
+        "to": "teslafang"
+      },
+      "id": "joltkit",
+      "learnset": [
+        "pounce",
+        "static_nip",
+        "anvil_strike"
+      ],
+      "name": "Joltkit",
+      "types": [
+        "electric",
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 64.0,
+        "hp": 60.0,
+        "spa": 60.0,
+        "spd": 58.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#a8982a",
+      "description": "A bolt-plated hound of living current that bites down and grounds its prey in one searing arc.",
+      "evolve": null,
+      "id": "teslafang",
+      "learnset": [
+        "static_nip",
+        "anvil_strike",
+        "static_kelp",
+        "ember_snarl"
+      ],
+      "name": "Teslafang",
+      "types": [
+        "electric",
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 50.0,
+        "hp": 48.0,
+        "spa": 52.0,
+        "spd": 50.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#d8c848",
+      "description": "A bulb-backed jelly that pulses a soft hum, building a charge that tingles the air around it.",
+      "evolve": {
+        "level": 16.0,
+        "to": "voltrune"
+      },
+      "id": "ampule",
+      "learnset": [
+        "pounce",
+        "static_nip",
+        "buzz_hiss"
+      ],
+      "name": "Ampule",
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 56.0,
+        "def": 58.0,
+        "hp": 60.0,
+        "spa": 66.0,
+        "spd": 56.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#c0a828",
+      "description": "A rune-marked volt-beast that etches glowing sigils in the sand, each one a stored, waiting spark.",
+      "evolve": null,
+      "id": "voltrune",
+      "learnset": [
+        "static_nip",
+        "static_kelp",
+        "gale_peck",
+        "reef_slam"
+      ],
+      "name": "Voltrune",
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 48.0,
+        "def": 50.0,
+        "hp": 50.0,
+        "spa": 48.0,
+        "spd": 50.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#8ab84a",
+      "description": "A leaf-topped sprout that rolls a dewy seed across the marsh and follows it like a tiny wagon.",
+      "evolve": {
+        "level": 15.0,
+        "to": "thornbramble"
+      },
+      "id": "sproutlet",
+      "learnset": [
+        "pounce",
+        "reed_slash",
+        "guard_up"
+      ],
+      "name": "Sproutlet",
+      "types": [
+        "grass"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 60.0,
+        "def": 62.0,
+        "hp": 64.0,
+        "spa": 58.0,
+        "spd": 60.0,
+        "spe": 60.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#6a9838",
+      "description": "A tangled thorn-bramble that curls around a foe and hums a low, lulling saltgrass song to hold it still.",
+      "evolve": null,
+      "id": "thornbramble",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "saltgrass_lull",
+        "guard_up"
+      ],
+      "name": "Thornbramble",
+      "types": [
+        "grass"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 48.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 46.0,
+        "spd": 50.0,
+        "spe": 54.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#9ac05a",
+      "description": "A six-legged clover-sprout that nibbles the marsh grass and clips stray blades with a chitin mandible.",
+      "evolve": {
+        "level": 16.0,
+        "to": "meadowstrider"
+      },
+      "id": "cloverkit",
+      "learnset": [
+        "pounce",
+        "reed_slash",
+        "chitin_snip"
+      ],
+      "name": "Cloverkit",
+      "types": [
+        "grass",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 58.0,
+        "def": 58.0,
+        "hp": 60.0,
+        "spa": 56.0,
+        "spd": 58.0,
+        "spe": 62.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#7aa844",
+      "description": "A long-striding meadow-beetle with a grass crown that shears reeds and stings with a buzzing hiss.",
+      "evolve": null,
+      "id": "meadowstrider",
+      "learnset": [
+        "reed_slash",
+        "chitin_snip",
+        "buzz_hiss",
+        "saltgrass_lull"
+      ],
+      "name": "Meadowstrider",
+      "types": [
+        "grass",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 50.0,
+        "hp": 48.0,
+        "spa": 48.0,
+        "spd": 50.0,
+        "spe": 50.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#4a9a8a",
+      "description": "A buoyant kelp-bud that bobs in the shallows and licks the brine off its leaves after every splash.",
+      "evolve": {
+        "level": 16.0,
+        "to": "tidevine"
+      },
+      "id": "kelpbud",
+      "learnset": [
+        "pounce",
+        "reed_slash",
+        "bubble_jet"
+      ],
+      "name": "Kelpbud",
+      "types": [
+        "grass",
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 56.0,
+        "def": 60.0,
+        "hp": 62.0,
+        "spa": 58.0,
+        "spd": 60.0,
+        "spe": 58.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#2a8a78",
+      "description": "A swaying kelp-vine that wraps a foe in wet fronds and lulls it under a tide-slow, salt-sweet hush.",
+      "evolve": null,
+      "id": "tidevine",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "bubble_jet",
+        "saltgrass_lull"
+      ],
+      "name": "Tidevine",
+      "types": [
+        "grass",
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 50.0,
+        "hp": 46.0,
+        "spa": 48.0,
+        "spd": 48.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#b8d8e8",
+      "description": "A frost-dusted kit that paws at the air and packs loose snow into a little snowball to throw.",
+      "evolve": {
+        "level": 15.0,
+        "to": "frostfang"
+      },
+      "id": "snowkit",
+      "learnset": [
+        "pounce",
+        "brine_shard",
+        "guard_up"
+      ],
+      "name": "Snowkit",
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 60.0,
+        "hp": 62.0,
+        "spa": 58.0,
+        "spd": 58.0,
+        "spe": 62.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#8ac0d8",
+      "description": "A fanged frost-wolf that barks a sheet of coastal ice and bites with teeth of frozen brine.",
+      "evolve": null,
+      "id": "frostfang",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "salt_snap",
+        "guard_up"
+      ],
+      "name": "Frostfang",
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 52.0,
+        "spd": 50.0,
+        "spe": 50.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#a8d0e0",
+      "description": "A glittering frost-kin that shivers with cold light and hums a high, ringing tinkle when it chirps.",
+      "evolve": {
+        "level": 16.0,
+        "to": "icebloom"
+      },
+      "id": "glimmerkin",
+      "learnset": [
+        "pounce",
+        "salt_frost",
+        "buzz_hiss"
+      ],
+      "name": "Glimmerkin",
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 58.0,
+        "hp": 60.0,
+        "spa": 62.0,
+        "spd": 60.0,
+        "spe": 58.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#88b8d4",
+      "description": "A crystalline bloom-beast that unfurls petals of salt-ice and exhales a slow, glittering sting.",
+      "evolve": null,
+      "id": "icebloom",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "salt_snap"
+      ],
+      "name": "Icebloom",
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 48.0,
+        "def": 46.0,
+        "hp": 46.0,
+        "spa": 50.0,
+        "spd": 52.0,
+        "spe": 56.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#c0e0f0",
+      "description": "A wispy frost-sprite that drifts on the wind and trails a faint shimmer of falling ice.",
+      "evolve": {
+        "level": 16.0,
+        "to": "glacierwing"
+      },
+      "id": "frostwisp",
+      "learnset": [
+        "pounce",
+        "brine_shard",
+        "wing_gust"
+      ],
+      "name": "Frostwisp",
+      "types": [
+        "ice",
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 60.0,
+        "def": 58.0,
+        "hp": 60.0,
+        "spa": 58.0,
+        "spd": 62.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#90c0e0",
+      "description": "A glacial raptor with wings of carved ice that cuts a biting gale and snaps the air into frost.",
+      "evolve": null,
+      "id": "glacierwing",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "gale_claw",
+        "salt_snap"
+      ],
+      "name": "Glacierwing",
+      "types": [
+        "ice",
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 50.0,
+        "hp": 50.0,
+        "spa": 46.0,
+        "spd": 48.0,
+        "spe": 54.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#c87a5a",
+      "description": "A knuckled sparring-kit that bounces off the seawall and practices one heavy, bone-deep blow.",
+      "evolve": {
+        "level": 15.0,
+        "to": "brawlhorn"
+      },
+      "id": "fistling",
+      "learnset": [
+        "pounce",
+        "marrow_strike",
+        "guard_up"
+      ],
+      "name": "Fistling",
+      "types": [
+        "fighting"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 62.0,
+        "hp": 64.0,
+        "spa": 54.0,
+        "spd": 56.0,
+        "spe": 62.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#a85a3a",
+      "description": "A horned brawler that charges with the full weight of a collapsing sandbar and cracks the ground.",
+      "evolve": null,
+      "id": "brawlhorn",
+      "learnset": [
+        "marrow_strike",
+        "crest_surge",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Brawlhorn",
+      "types": [
+        "fighting"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 52.0,
+        "hp": 48.0,
+        "spa": 46.0,
+        "spd": 50.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#b06a4a",
+      "description": "A chain-link grappler that latches a foe with a rusted hook and drags it into a solid anvil blow.",
+      "evolve": {
+        "level": 16.0,
+        "to": "warbrute"
+      },
+      "id": "grappleling",
+      "learnset": [
+        "pounce",
+        "marrow_strike",
+        "anvil_strike"
+      ],
+      "name": "Grappleling",
+      "types": [
+        "fighting",
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 68.0,
+        "def": 66.0,
+        "hp": 62.0,
+        "spa": 52.0,
+        "spd": 56.0,
+        "spe": 60.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#8a4a3a",
+      "description": "A plate-and-iron brute that grapples, grounds, and drives a single marrow-deep strike through any guard.",
+      "evolve": null,
+      "id": "warbrute",
+      "learnset": [
+        "marrow_strike",
+        "anvil_strike",
+        "dusk_claw",
+        "crest_surge"
+      ],
+      "name": "Warbrute",
+      "types": [
+        "fighting",
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 56.0,
+        "hp": 48.0,
+        "spa": 46.0,
+        "spd": 52.0,
+        "spe": 50.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#8a8578",
+      "description": "A stubborn stone-kit that headbutts the quarry wall and grows a thin crust of mineral grit on its brow.",
+      "evolve": {
+        "level": 16.0,
+        "to": "cliffhorn"
+      },
+      "id": "granitepup",
+      "learnset": [
+        "pounce",
+        "crag_slam",
+        "guard_up"
+      ],
+      "name": "Granitepup",
+      "types": [
+        "rock"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 74.0,
+        "hp": 64.0,
+        "spa": 56.0,
+        "spd": 62.0,
+        "spe": 60.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#6a6558",
+      "description": "A ram of living granite whose horns ring like a bell when the cliff-face exhales after rain.",
+      "evolve": null,
+      "id": "cliffhorn",
+      "learnset": [
+        "crag_slam",
+        "dust_blast",
+        "scrap_shamble",
+        "reef_slam"
+      ],
+      "name": "Cliffhorn",
+      "types": [
+        "rock"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 58.0,
+        "hp": 50.0,
+        "spa": 46.0,
+        "spd": 50.0,
+        "spe": 46.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#9a8a6a",
+      "description": "A slow snail that carries a pebble-shell and secretes a fine grit that settles on its foe's paws.",
+      "evolve": {
+        "level": 15.0,
+        "to": "bouldershell"
+      },
+      "id": "pebblesnail",
+      "learnset": [
+        "pounce",
+        "crag_slam",
+        "dune_slam"
+      ],
+      "name": "Pebblesnail",
+      "types": [
+        "rock",
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 74.0,
+        "hp": 66.0,
+        "spa": 54.0,
+        "spd": 62.0,
+        "spe": 52.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#7a6f58",
+      "description": "A tortoise whose shell is a stack of river boulders, each one laid there by a previous season's floods.",
+      "evolve": null,
+      "id": "bouldershell",
+      "learnset": [
+        "crag_slam",
+        "dune_slam",
+        "mud_surge",
+        "scrap_shamble"
+      ],
+      "name": "Bouldershell",
+      "types": [
+        "rock",
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 58.0,
+        "hp": 46.0,
+        "spa": 50.0,
+        "spd": 48.0,
+        "spe": 46.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#8a5a4a",
+      "description": "A slab of cooling scab that still smolders at the seams and crackles when you tap it with a stick.",
+      "evolve": {
+        "level": 17.0,
+        "to": "magmaledge"
+      },
+      "id": "cinderrock",
+      "learnset": [
+        "crag_slam",
+        "ember_rush",
+        "guard_up"
+      ],
+      "name": "Cinderrock",
+      "types": [
+        "rock",
+        "fire"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 72.0,
+        "hp": 62.0,
+        "spa": 62.0,
+        "spd": 56.0,
+        "spe": 54.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.12,
+      "color": "#a05a3a",
+      "description": "A ledge of red-glowing stone that grinds itself against the quarry roof and sheds embers like a saw.",
+      "evolve": null,
+      "id": "magmaledge",
+      "learnset": [
+        "crag_slam",
+        "dust_blast",
+        "ember_rush",
+        "ember_snarl"
+      ],
+      "name": "Magmaledge",
+      "types": [
+        "rock",
+        "fire"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 52.0,
+        "hp": 50.0,
+        "spa": 46.0,
+        "spd": 50.0,
+        "spe": 54.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#b09a6a",
+      "description": "A mole-rat that packs the wind-blown sand behind its burrow entrance into a hard dome every night.",
+      "evolve": {
+        "level": 16.0,
+        "to": "sandfang"
+      },
+      "id": "duneburrow",
+      "learnset": [
+        "pounce",
+        "dune_slam",
+        "mud_surge"
+      ],
+      "name": "Duneburrow",
+      "types": [
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 58.0,
+        "hp": 62.0,
+        "spa": 52.0,
+        "spd": 54.0,
+        "spe": 62.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#9a8458",
+      "description": "A jackal of packed sand that slides up behind its prey and bites with a jaw that crumbles into grit.",
+      "evolve": null,
+      "id": "sandfang",
+      "learnset": [
+        "dune_slam",
+        "mud_surge",
+        "reef_slam",
+        "scrap_shamble"
+      ],
+      "name": "Sandfang",
+      "types": [
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 56.0,
+        "hp": 46.0,
+        "spa": 44.0,
+        "spd": 50.0,
+        "spe": 48.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#8a7a5a",
+      "description": "A flat beetle with a carapace of polished sand-grain, each facet a tiny lens that focuses the noon sun.",
+      "evolve": {
+        "level": 15.0,
+        "to": "sandhornet"
+      },
+      "id": "gritbeetle",
+      "learnset": [
+        "pounce",
+        "chitin_snip",
+        "dune_slam"
+      ],
+      "name": "Gritbeetle",
+      "types": [
+        "ground",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 62.0,
+        "hp": 58.0,
+        "spa": 52.0,
+        "spd": 56.0,
+        "spe": 58.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#a08a58",
+      "description": "A wasp the size of a fist whose sting leaves a grain-scar that itches for a week and never fully fades.",
+      "evolve": null,
+      "id": "sandhornet",
+      "learnset": [
+        "chitin_snip",
+        "buzz_hiss",
+        "dune_slam",
+        "scrap_shamble"
+      ],
+      "name": "Sandhornet",
+      "types": [
+        "ground",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 48.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#6a7a4a",
+      "description": "A smelly pup that rolls in the dock-rot and pretends to be a lost kitten to draw travelers close.",
+      "evolve": {
+        "level": 16.0,
+        "to": "sludgefang"
+      },
+      "id": "muckpup",
+      "learnset": [
+        "pounce",
+        "brine_veil",
+        "salt_smack"
+      ],
+      "name": "Muckpup",
+      "types": [
+        "poison"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 56.0,
+        "hp": 62.0,
+        "spa": 60.0,
+        "spd": 54.0,
+        "spe": 56.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#5a6a3a",
+      "description": "A slouching beast of thick brine-sludge whose fangs drip a venom that makes even boulders feel unwell.",
+      "evolve": null,
+      "id": "sludgefang",
+      "learnset": [
+        "brine_veil",
+        "salt_smack",
+        "brine_needle",
+        "dusk_claw"
+      ],
+      "name": "Sludgefang",
+      "types": [
+        "poison"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 48.0,
+        "hp": 46.0,
+        "spa": 52.0,
+        "spd": 46.0,
+        "spe": 56.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#7a5a7a",
+      "description": "A small moth-kit with translucent wings that taste of the rot it was born beside, if you dare to lick one.",
+      "evolve": {
+        "level": 16.0,
+        "to": "toxinwing"
+      },
+      "id": "venomkit",
+      "learnset": [
+        "pounce",
+        "chitin_snip",
+        "brine_veil"
+      ],
+      "name": "Venomkit",
+      "types": [
+        "poison",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 56.0,
+        "hp": 58.0,
+        "spa": 64.0,
+        "spd": 54.0,
+        "spe": 64.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#8a4a8a",
+      "description": "A wasp-moth hybrid whose wing-dust coats the air and turns a quiet evening walk into a slow, green one.",
+      "evolve": null,
+      "id": "toxinwing",
+      "learnset": [
+        "chitin_snip",
+        "buzz_hiss",
+        "brine_needle",
+        "brine_veil"
+      ],
+      "name": "Toxinwing",
+      "types": [
+        "poison",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 46.0,
+        "hp": 46.0,
+        "spa": 48.0,
+        "spd": 50.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#c8d0e0",
+      "description": "A tiny gull-kit that skitters along the pier and puffs a fine wing-gust to test the wind before it flies.",
+      "evolve": {
+        "level": 15.0,
+        "to": "skitterwing"
+      },
+      "id": "skitterpup",
+      "learnset": [
+        "pounce",
+        "wing_gust",
+        "gale_claw"
+      ],
+      "name": "Skitterpup",
+      "types": [
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 56.0,
+        "hp": 60.0,
+        "spa": 58.0,
+        "spd": 60.0,
+        "spe": 70.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#a8b8d0",
+      "description": "A sharp-tailed raptor that rides the seawall updrafts and dives on its prey with a cutting claw-strike.",
+      "evolve": null,
+      "id": "skitterwing",
+      "learnset": [
+        "gale_claw",
+        "wing_gust",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Skitterwing",
+      "types": [
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 50.0,
+        "spd": 50.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#d0d8e8",
+      "description": "A round shore-pup that puffs its feathers into a dandelion and rides the saltgrass wind across the flats.",
+      "evolve": {
+        "level": 16.0,
+        "to": "gustclaw"
+      },
+      "id": "galepup",
+      "learnset": [
+        "pounce",
+        "wing_gust",
+        "reef_slam"
+      ],
+      "name": "Galepup",
+      "types": [
+        "flying",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 56.0,
+        "hp": 62.0,
+        "spa": 60.0,
+        "spd": 58.0,
+        "spe": 68.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#b8c4d8",
+      "description": "A bulky hawk-dog that lands on its prey with all four talons and one very loud gust from its beak.",
+      "evolve": null,
+      "id": "gustclaw",
+      "learnset": [
+        "gale_claw",
+        "wing_gust",
+        "reef_slam",
+        "marrow_strike"
+      ],
+      "name": "Gustclaw",
+      "types": [
+        "flying",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 44.0,
+        "def": 48.0,
+        "hp": 46.0,
+        "spa": 58.0,
+        "spd": 56.0,
+        "spe": 50.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#c8b8e0",
+      "description": "A pale mote that drifts into the dreams of sleepers at the marsh and leaves behind a faint silver thread.",
+      "evolve": {
+        "level": 18.0,
+        "to": "lucidveil"
+      },
+      "id": "dreammote",
+      "learnset": [
+        "pounce",
+        "marrow_mind",
+        "mind_lance"
+      ],
+      "name": "Dreammote",
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 58.0,
+        "hp": 58.0,
+        "spa": 72.0,
+        "spd": 64.0,
+        "spe": 58.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.15,
+      "color": "#a890c8",
+      "description": "A robed wraith of half-remembered dreams that hums a lullaby no one can quite sing back correctly.",
+      "evolve": null,
+      "id": "lucidveil",
+      "learnset": [
+        "marrow_mind",
+        "mind_lance",
+        "wisp_haunt",
+        "guard_up"
+      ],
+      "name": "Lucidveil",
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 50.0,
+        "hp": 44.0,
+        "spa": 44.0,
+        "spd": 48.0,
+        "spe": 56.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#7a8a4a",
+      "description": "A snip-nosed beetle that tests the strength of its jaws on the dock pilings and keeps the best scrap.",
+      "evolve": {
+        "level": 15.0,
+        "to": "chitindart"
+      },
+      "id": "snipkit",
+      "learnset": [
+        "pounce",
+        "chitin_snip",
+        "dusk_claw"
+      ],
+      "name": "Snipkit",
+      "types": [
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 60.0,
+        "hp": 58.0,
+        "spa": 50.0,
+        "spd": 54.0,
+        "spe": 64.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#4a5a3a",
+      "description": "A dart-shaped beetle armored in black chitin whose snip is so fast it sounds like a crackling whip.",
+      "evolve": null,
+      "id": "chitindart",
+      "learnset": [
+        "chitin_snip",
+        "buzz_hiss",
+        "dusk_claw",
+        "marrow_strike"
+      ],
+      "name": "Chitindart",
+      "types": [
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 48.0,
+        "def": 46.0,
+        "hp": 46.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#c8a848",
+      "description": "A round bee-kit that hovers over the saltgrass and practices its hiss on the wind, getting braver each time.",
+      "evolve": {
+        "level": 16.0,
+        "to": "hornetveil"
+      },
+      "id": "buzzkit",
+      "learnset": [
+        "pounce",
+        "buzz_hiss",
+        "chitin_snip"
+      ],
+      "name": "Buzzkit",
+      "types": [
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 56.0,
+        "hp": 56.0,
+        "spa": 60.0,
+        "spd": 54.0,
+        "spe": 68.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#a88838",
+      "description": "A hornet wrapped in a veil of pollen that stings in a spiral, so the venom lands three times where it aimed once.",
+      "evolve": null,
+      "id": "hornetveil",
+      "learnset": [
+        "buzz_hiss",
+        "chitin_snip",
+        "wing_gust",
+        "brine_needle"
+      ],
+      "name": "Hornetveil",
+      "types": [
+        "bug",
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 46.0,
+        "hp": 46.0,
+        "spa": 56.0,
+        "spd": 54.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#9ab0c8",
+      "description": "A dim little ghost-kit that follows travelers through the hollow and lights up when they are lost.",
+      "evolve": {
+        "level": 18.0,
+        "to": "hollowwail"
+      },
+      "id": "wispkit",
+      "learnset": [
+        "pounce",
+        "wisp_haunt",
+        "wraith_grasp"
+      ],
+      "name": "Wispkit",
+      "types": [
+        "ghost"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 58.0,
+        "def": 54.0,
+        "hp": 58.0,
+        "spa": 70.0,
+        "spd": 58.0,
+        "spe": 60.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.15,
+      "color": "#7a94b4",
+      "description": "A tall wailing ghost whose voice is said to be the last word of the marsh, still looking for a listener.",
+      "evolve": null,
+      "id": "hollowwail",
+      "learnset": [
+        "wisp_haunt",
+        "wraith_grasp",
+        "marrow_mind",
+        "guard_up"
+      ],
+      "name": "Hollowwail",
+      "types": [
+        "ghost"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 46.0,
+        "hp": 46.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 54.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#4a4a6a",
+      "description": "A shadow-kit that peels itself off the wall at dusk and follows you for exactly three steps, no more.",
+      "evolve": {
+        "level": 18.0,
+        "to": "umbraveil"
+      },
+      "id": "shadekit",
+      "learnset": [
+        "pounce",
+        "wraith_grasp",
+        "dusk_claw"
+      ],
+      "name": "Shadekit",
+      "types": [
+        "ghost",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 54.0,
+        "hp": 56.0,
+        "spa": 64.0,
+        "spd": 56.0,
+        "spe": 62.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.15,
+      "color": "#3a3a5a",
+      "description": "A hooded shade that coils around a doorway and keeps the light out until you pay it in a memory.",
+      "evolve": null,
+      "id": "umbraveil",
+      "learnset": [
+        "wraith_grasp",
+        "dusk_claw",
+        "umbra_coil",
+        "wisp_haunt"
+      ],
+      "name": "Umbraveil",
+      "types": [
+        "ghost",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 56.0
+      },
+      "base_xp": 66.0,
+      "catch_rate": 0.45,
+      "color": "#6a8a9a",
+      "description": "A scaly kit with one stub wing and a tail it can barely wag, already practicing its first small roar.",
+      "evolve": {
+        "level": 18.0,
+        "to": "stormdrake"
+      },
+      "id": "drakekit",
+      "learnset": [
+        "pounce",
+        "scale_rend",
+        "wing_gust"
+      ],
+      "name": "Drakekit",
+      "types": [
+        "dragon",
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 58.0,
+        "hp": 62.0,
+        "spa": 64.0,
+        "spd": 56.0,
+        "spe": 68.0
+      },
+      "base_xp": 145.0,
+      "catch_rate": 0.12,
+      "color": "#4a6a8a",
+      "description": "A storm-born drake that banks around the gridhall spires and drops lightning in lazy, satisfied arcs.",
+      "evolve": null,
+      "id": "stormdrake",
+      "learnset": [
+        "scale_rend",
+        "sky_serpent",
+        "wing_gust",
+        "marrow_strike"
+      ],
+      "name": "Stormdrake",
+      "types": [
+        "dragon",
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 48.0,
+        "spd": 48.0,
+        "spe": 58.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#5a4a6a",
+      "description": "A stray pup that only ever appears in the shadow of the pier, and is never seen once the lamps are lit.",
+      "evolve": {
+        "level": 16.0,
+        "to": "nightfang"
+      },
+      "id": "duskpup",
+      "learnset": [
+        "pounce",
+        "dusk_claw",
+        "umbra_coil"
+      ],
+      "name": "Duskpup",
+      "types": [
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 56.0,
+        "hp": 60.0,
+        "spa": 56.0,
+        "spd": 54.0,
+        "spe": 66.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.15,
+      "color": "#4a3a5a",
+      "description": "A feral hound of the dark water whose fangs are stained black with the rust of old ship-bells.",
+      "evolve": null,
+      "id": "nightfang",
+      "learnset": [
+        "dusk_claw",
+        "umbra_coil",
+        "marrow_strike",
+        "reef_slam"
+      ],
+      "name": "Nightfang",
+      "types": [
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 50.0,
+        "hp": 50.0,
+        "spa": 46.0,
+        "spd": 48.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.55,
+      "color": "#e8e0d0",
+      "description": "A cotton-soft pup that bounces between the saltgrass and falls asleep mid-jump, every single time.",
+      "evolve": {
+        "level": 16.0,
+        "to": "puffmane"
+      },
+      "id": "pluffpup",
+      "learnset": [
+        "pounce",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Pluffpup",
+      "types": [
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 60.0,
+        "hp": 64.0,
+        "spa": 54.0,
+        "spd": 56.0,
+        "spe": 60.0
+      },
+      "base_xp": 130.0,
+      "catch_rate": 0.18,
+      "color": "#d8d0c0",
+      "description": "A lion of cloud-wool whose mane puffs up before a storm and settles back down when it has passed.",
+      "evolve": null,
+      "id": "puffmane",
+      "learnset": [
+        "reef_slam",
+        "pounce",
+        "marrow_strike",
+        "guard_up"
+      ],
+      "name": "Puffmane",
+      "types": [
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 56.0,
+        "hp": 46.0,
+        "spa": 44.0,
+        "spd": 50.0,
+        "spe": 46.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#8a9aaa",
+      "description": "A bolt-eyed kit made of dock scrap that chews on loose nails and hums a low, rusty note when it's happy.",
+      "evolve": {
+        "level": 17.0,
+        "to": "ironclaw"
+      },
+      "id": "scrapkit",
+      "learnset": [
+        "pounce",
+        "anvil_strike",
+        "guard_up"
+      ],
+      "name": "Scrapkit",
+      "types": [
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 72.0,
+        "def": 74.0,
+        "hp": 62.0,
+        "spa": 50.0,
+        "spd": 60.0,
+        "spe": 54.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.12,
+      "color": "#6a7a8a",
+      "description": "A clawed brute of ship-steel that pins its prey to the deck and files its fangs on the railing between fights.",
+      "evolve": null,
+      "id": "ironclaw",
+      "learnset": [
+        "anvil_strike",
+        "crag_slam",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Ironclaw",
+      "types": [
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 54.0,
+        "hp": 46.0,
+        "spa": 52.0,
+        "spd": 48.0,
+        "spe": 52.0
+      },
+      "base_xp": 62.0,
+      "catch_rate": 0.5,
+      "color": "#9aa8b8",
+      "description": "A small pup of riveted plates that chews on the gridhall wiring and sparks in a delighted shower when it does.",
+      "evolve": {
+        "level": 17.0,
+        "to": "boltguard"
+      },
+      "id": "rivetpup",
+      "learnset": [
+        "pounce",
+        "anvil_strike",
+        "static_nip"
+      ],
+      "name": "Rivetpup",
+      "types": [
+        "steel",
+        "electric"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 72.0,
+        "hp": 60.0,
+        "spa": 60.0,
+        "spd": 58.0,
+        "spe": 58.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.12,
+      "color": "#7a8a9a",
+      "description": "A plated sentinel that guards the gridhall gates and answers every traveler with a polite, firm shock.",
+      "evolve": null,
+      "id": "boltguard",
+      "learnset": [
+        "anvil_strike",
+        "static_nip",
+        "static_kelp",
+        "guard_up"
+      ],
+      "name": "Boltguard",
+      "types": [
+        "steel",
+        "electric"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 48.0,
+        "hp": 48.0,
+        "spa": 54.0,
+        "spd": 50.0,
+        "spe": 52.0
+      },
+      "base_xp": 66.0,
+      "catch_rate": 0.45,
+      "color": "#4a7a8a",
+      "description": "A serpentine kit that coils in the brinemouth currents and practices its bite on the harbor nets.",
+      "evolve": {
+        "level": 19.0,
+        "to": "tempestwyrm"
+      },
+      "id": "fangwyrm",
+      "learnset": [
+        "pounce",
+        "scale_rend",
+        "bubble_jet"
+      ],
+      "name": "Fangwyrm",
+      "types": [
+        "dragon",
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 58.0,
+        "hp": 64.0,
+        "spa": 70.0,
+        "spd": 58.0,
+        "spe": 62.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.1,
+      "color": "#3a5a7a",
+      "description": "A wyrm of the deep swell that surfaces before a tempest and shakes the rain out of its whiskers.",
+      "evolve": null,
+      "id": "tempestwyrm",
+      "learnset": [
+        "scale_rend",
+        "sky_serpent",
+        "tidal_slam",
+        "seawall_stance"
+      ],
+      "name": "Tempestwyrm",
+      "types": [
+        "dragon",
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 60.0,
+        "def": 70.0,
+        "hp": 62.0,
+        "spa": 52.0,
+        "spd": 58.0,
+        "spe": 48.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#5a8a9a",
+      "description": "A broad-shouldered guardian of the shoal that stands on the reef line all day and moves the moment the tide turns.",
+      "evolve": null,
+      "id": "reefguard",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "reef_slam",
+        "seawall_stance"
+      ],
+      "name": "Reefguard",
+      "types": [
+        "water",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 56.0,
+        "hp": 58.0,
+        "spa": 70.0,
+        "spd": 60.0,
+        "spe": 46.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#8a7a5a",
+      "description": "A long-lived tortoise of the deep dunes that reads the buried bones of the coast and speaks in slow, careful grains.",
+      "evolve": null,
+      "id": "dunesage",
+      "learnset": [
+        "dune_slam",
+        "mud_surge",
+        "mind_lance",
+        "guard_up"
+      ],
+      "name": "Dunesage",
+      "types": [
+        "ground",
+        "psychic"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 54.0,
+        "hp": 56.0,
+        "spa": 74.0,
+        "spd": 62.0,
+        "spe": 50.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#8aa8c8",
+      "description": "A silver-eyed heron that stands at the brinemouth breakwater and foretells the tide three days before it comes.",
+      "evolve": null,
+      "id": "brineoracle",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "marrow_mind",
+        "mind_lance"
+      ],
+      "name": "Brineoracle",
+      "types": [
+        "water",
+        "psychic"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 54.0,
+        "hp": 56.0,
+        "spa": 58.0,
+        "spd": 52.0,
+        "spe": 66.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#3a3a4a",
+      "description": "A soot-black rook that lands on the mast of any ship it chooses and steals one small thing as its toll.",
+      "evolve": null,
+      "id": "stormrook",
+      "learnset": [
+        "gale_claw",
+        "wing_gust",
+        "dusk_claw",
+        "umbra_coil"
+      ],
+      "name": "Stormrook",
+      "types": [
+        "flying",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 58.0,
+        "hp": 58.0,
+        "spa": 48.0,
+        "spd": 52.0,
+        "spe": 54.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.12,
+      "color": "#a89878",
+      "description": "A horned boar of hardened quills that charges the saltgrass at a dead run and does not stop for anyone.",
+      "evolve": null,
+      "id": "quillhorn",
+      "learnset": [
+        "reef_slam",
+        "marrow_strike",
+        "chitin_snip",
+        "guard_up"
+      ],
+      "name": "Quillhorn",
+      "types": [
+        "normal",
+        "bug"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 74.0,
+        "hp": 66.0,
+        "spa": 54.0,
+        "spd": 62.0,
+        "spe": 44.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#5a7a8a",
+      "description": "A golem of rusted anchor-chain and drowned bronze that walks the dry seabed at low tide, carrying the harbor in its fists.",
+      "evolve": null,
+      "id": "tidegolem",
+      "learnset": [
+        "tidal_slam",
+        "anvil_strike",
+        "seawall_stance",
+        "guard_up"
+      ],
+      "name": "Tidegolem",
+      "types": [
+        "water",
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 58.0,
+        "def": 50.0,
+        "hp": 56.0,
+        "spa": 68.0,
+        "spd": 56.0,
+        "spe": 60.0
+      },
+      "base_xp": 145.0,
+      "catch_rate": 0.1,
+      "color": "#7a4a3a",
+      "description": "A smoky wraith that drifts through the quarry chimneys and leaves a faint, warm scorch on whatever it touches.",
+      "evolve": null,
+      "id": "cinderwraith",
+      "learnset": [
+        "ember_rush",
+        "ember_snarl",
+        "wisp_haunt",
+        "wraith_grasp"
+      ],
+      "name": "Cinderwraith",
+      "types": [
+        "fire",
+        "ghost"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 68.0,
+        "hp": 64.0,
+        "spa": 60.0,
+        "spd": 62.0,
+        "spe": 46.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#8ac8d8",
+      "description": "A jawed beast of frozen brine that drifts at the mouth of the brinemouth cove and chews the sea into smaller pieces.",
+      "evolve": null,
+      "id": "glaciermaw",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "tidal_slam",
+        "salt_snap"
+      ],
+      "name": "Glaciermaw",
+      "types": [
+        "ice",
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 56.0,
+        "def": 72.0,
+        "hp": 60.0,
+        "spa": 52.0,
+        "spd": 58.0,
+        "spe": 44.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#6a8a4a",
+      "description": "A slow bovine of moss and stone that grazes the saltgrass once a year and carries a small hill of it on its back.",
+      "evolve": null,
+      "id": "mossback",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "crag_slam",
+        "guard_up"
+      ],
+      "name": "Mossback",
+      "types": [
+        "grass",
+        "rock"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 54.0,
+        "hp": 58.0,
+        "spa": 58.0,
+        "spd": 52.0,
+        "spe": 52.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#8a7a3a",
+      "description": "A coiled viper of the buried dunes whose bite turns the sand around its prey into slow, hissing dust.",
+      "evolve": null,
+      "id": "dustvenom",
+      "learnset": [
+        "salt_smack",
+        "brine_needle",
+        "dune_slam",
+        "brine_veil"
+      ],
+      "name": "Dustvenom",
+      "types": [
+        "poison",
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 54.0,
+        "def": 52.0,
+        "hp": 58.0,
+        "spa": 64.0,
+        "spd": 56.0,
+        "spe": 58.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#9a8ab0",
+      "description": "A heron of the last hour of the day that stands in the shallows and folds the evening out of the water like cloth.",
+      "evolve": null,
+      "id": "duskheron",
+      "learnset": [
+        "wisp_haunt",
+        "wraith_grasp",
+        "reef_slam",
+        "guard_up"
+      ],
+      "name": "Duskheron",
+      "types": [
+        "ghost",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 68.0,
+        "def": 56.0,
+        "hp": 60.0,
+        "spa": 56.0,
+        "spd": 54.0,
+        "spe": 62.0
+      },
+      "base_xp": 145.0,
+      "catch_rate": 0.1,
+      "color": "#7a9ab0",
+      "description": "A round-bellied drake of the open sky that bellow its deep note across the marsh and startles every gull at once.",
+      "evolve": null,
+      "id": "skybellow",
+      "learnset": [
+        "scale_rend",
+        "sky_serpent",
+        "reef_slam",
+        "marrow_strike"
+      ],
+      "name": "Skybellow",
+      "types": [
+        "dragon",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 70.0,
+        "def": 72.0,
+        "hp": 60.0,
+        "spa": 48.0,
+        "spd": 56.0,
+        "spe": 50.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#6a6a7a",
+      "description": "A broad-jawed beast of forged steel that guards the dock gates and chews the mooring lines of any ship that stays too long.",
+      "evolve": null,
+      "id": "ironmaw",
+      "learnset": [
+        "anvil_strike",
+        "reef_slam",
+        "marrow_strike",
+        "guard_up"
+      ],
+      "name": "Ironmaw",
+      "types": [
+        "steel",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 46.0,
+        "def": 50.0,
+        "hp": 52.0,
+        "spa": 72.0,
+        "spd": 60.0,
+        "spe": 58.0
+      },
+      "base_xp": 145.0,
+      "catch_rate": 0.1,
+      "color": "#a8c8e8",
+      "description": "A humming wisp of charged thought that drifts through the gridhall and lights the way for anyone still awake.",
+      "evolve": null,
+      "id": "plasmawisp",
+      "learnset": [
+        "static_nip",
+        "static_kelp",
+        "marrow_mind",
+        "mind_lance"
+      ],
+      "name": "Plasmawisp",
+      "types": [
+        "electric",
+        "psychic"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 62.0,
+        "hp": 60.0,
+        "spa": 64.0,
+        "spd": 58.0,
+        "spe": 54.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#9ad0e8",
+      "description": "A scaled warden of the cold cove whose breath freezes the sea in slow, curling ribbons that never quite melt.",
+      "evolve": null,
+      "id": "frostwarden",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "scale_rend",
+        "salt_snap"
+      ],
+      "name": "Frostwarden",
+      "types": [
+        "ice",
+        "dragon"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 56.0,
+        "hp": 58.0,
+        "spa": 58.0,
+        "spd": 54.0,
+        "spe": 52.0
+      },
+      "base_xp": 145.0,
+      "catch_rate": 0.1,
+      "color": "#4a6a3a",
+      "description": "A brambled guardian of the marsh edge that reaches for travelers after dark and lets them go only when they are done walking.",
+      "evolve": null,
+      "id": "thornwarden",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "dusk_claw",
+        "saltgrass_lull"
+      ],
+      "name": "Thornwarden",
+      "types": [
+        "grass",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 72.0,
+        "def": 70.0,
+        "hp": 62.0,
+        "spa": 56.0,
+        "spd": 60.0,
+        "spe": 48.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#a05a40",
+      "description": "A golem of molten forge-steel that walks the gridhall foundry and stamps its heavy foot where the fire needs to be.",
+      "evolve": null,
+      "id": "flamegolem",
+      "learnset": [
+        "ember_rush",
+        "ember_snarl",
+        "anvil_strike",
+        "guard_up"
+      ],
+      "name": "Flamegolem",
+      "types": [
+        "fire",
+        "steel"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 70.0,
+        "hp": 66.0,
+        "spa": 50.0,
+        "spd": 58.0,
+        "spe": 44.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#6a7a4a",
+      "description": "A lumbering golem of dock-sludge and packed mud that shuffles out of the brinemouth drain and leaves a stinking, slow trail.",
+      "evolve": null,
+      "id": "sludgegolem",
+      "learnset": [
+        "salt_smack",
+        "brine_needle",
+        "dune_slam",
+        "brine_veil"
+      ],
+      "name": "Sludgegolem",
+      "types": [
+        "poison",
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 68.0,
+        "def": 54.0,
+        "hp": 56.0,
+        "spa": 52.0,
+        "spd": 50.0,
+        "spe": 62.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#7a6a4a",
+      "description": "A low, sand-colored stalker that moves across the dunes at night and is seen only as a brief, flat shadow on the ground.",
+      "evolve": null,
+      "id": "sandstalker",
+      "learnset": [
+        "dune_slam",
+        "mud_surge",
+        "dusk_claw",
+        "umbra_coil"
+      ],
+      "name": "Sandstalker",
+      "types": [
+        "ground",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 64.0,
+        "def": 52.0,
+        "hp": 54.0,
+        "spa": 58.0,
+        "spd": 54.0,
+        "spe": 68.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#c8dce8",
+      "description": "A pale, sharp-winged raptor of the cold air that rides the saltgrass wind and drops its prey in a single, clean arc.",
+      "evolve": null,
+      "id": "windfang",
+      "learnset": [
+        "gale_claw",
+        "wing_gust",
+        "brine_shard",
+        "salt_frost"
+      ],
+      "name": "Windfang",
+      "types": [
+        "flying",
+        "ice"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 66.0,
+        "hp": 58.0,
+        "spa": 70.0,
+        "spd": 62.0,
+        "spe": 44.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#8a7aa8",
+      "description": "A slab of dreaming stone that hums with the thoughts of the quarry and answers questions no one thinks out loud.",
+      "evolve": null,
+      "id": "mindstone",
+      "learnset": [
+        "marrow_mind",
+        "mind_lance",
+        "crag_slam",
+        "dust_blast"
+      ],
+      "name": "Mindstone",
+      "types": [
+        "psychic",
+        "rock"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 54.0,
+        "hp": 54.0,
+        "spa": 68.0,
+        "spd": 56.0,
+        "spe": 50.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#4a5a4a",
+      "description": "A dark flower of the marsh that opens only after nightfall and releases a slow, sweet scent that puts travelers to sleep.",
+      "evolve": null,
+      "id": "nightbloom",
+      "learnset": [
+        "reed_slash",
+        "gale_peck",
+        "dusk_claw",
+        "saltgrass_lull"
+      ],
+      "name": "Nightbloom",
+      "types": [
+        "grass",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 62.0,
+        "def": 54.0,
+        "hp": 52.0,
+        "spa": 60.0,
+        "spd": 52.0,
+        "spe": 66.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.12,
+      "color": "#5a5a6a",
+      "description": "A large, dark hornet that flies into the gridhall before a storm and drags out the loose wires to build its nest.",
+      "evolve": null,
+      "id": "stormhornet",
+      "learnset": [
+        "buzz_hiss",
+        "chitin_snip",
+        "wing_gust",
+        "gale_claw"
+      ],
+      "name": "Stormhornet",
+      "types": [
+        "bug",
+        "flying"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 56.0,
+        "def": 48.0,
+        "hp": 54.0,
+        "spa": 66.0,
+        "spd": 54.0,
+        "spe": 62.0
+      },
+      "base_xp": 145.0,
+      "catch_rate": 0.1,
+      "color": "#8a5a3a",
+      "description": "A restless wraith of embers that circles the quarry at dusk and relights the coals it finds along the way.",
+      "evolve": null,
+      "id": "emberwraith",
+      "learnset": [
+        "ember_rush",
+        "ember_snarl",
+        "wisp_haunt",
+        "marrow_mind"
+      ],
+      "name": "Emberwraith",
+      "types": [
+        "fire",
+        "ghost"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 66.0,
+        "def": 56.0,
+        "hp": 58.0,
+        "spa": 56.0,
+        "spd": 54.0,
+        "spe": 58.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#4a6a7a",
+      "description": "A fanged beast of the dark tide that hunts the brinemouth channels at night and takes its prey down below the surface.",
+      "evolve": null,
+      "id": "tidefang",
+      "learnset": [
+        "bubble_jet",
+        "tidal_slam",
+        "dusk_claw",
+        "umbra_coil"
+      ],
+      "name": "Tidefang",
+      "types": [
+        "water",
+        "dark"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 68.0,
+        "def": 66.0,
+        "hp": 60.0,
+        "spa": 48.0,
+        "spd": 54.0,
+        "spe": 48.0
+      },
+      "base_xp": 140.0,
+      "catch_rate": 0.1,
+      "color": "#8a6a4a",
+      "description": "A clawed beast of rusted ship-iron that digs through the dock yard and eats the old anchors one piece at a time.",
+      "evolve": null,
+      "id": "rustclaw",
+      "learnset": [
+        "anvil_strike",
+        "crag_slam",
+        "dune_slam",
+        "scrap_shamble"
+      ],
+      "name": "Rustclaw",
+      "types": [
+        "steel",
+        "ground"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 50.0,
+        "def": 58.0,
+        "hp": 56.0,
+        "spa": 52.0,
+        "spd": 56.0,
+        "spe": 54.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.12,
+      "color": "#c8d8d8",
+      "description": "A soft, buoyant pod that drifts on the calm water and bobs in place when it spots something worth a second look.",
+      "evolve": null,
+      "id": "driftpod",
+      "learnset": [
+        "bubble_jet",
+        "reef_slam",
+        "seawall_stance",
+        "guard_up"
+      ],
+      "name": "Driftpod",
+      "types": [
+        "normal",
+        "water"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 58.0,
+        "def": 52.0,
+        "hp": 54.0,
+        "spa": 56.0,
+        "spd": 54.0,
+        "spe": 60.0
+      },
+      "base_xp": 135.0,
+      "catch_rate": 0.12,
+      "color": "#c8b848",
+      "description": "A small, round hound of the gridhall that barks in a static burst and chews the loose wires it finds in the grass.",
+      "evolve": null,
+      "id": "statichowl",
+      "learnset": [
+        "static_nip",
+        "static_kelp",
+        "reef_slam",
+        "marrow_strike"
+      ],
+      "name": "Statichowl",
+      "types": [
+        "electric",
+        "normal"
+      ]
+    },
+    {
+      "base_stats": {
+        "atk": 52.0,
+        "def": 58.0,
+        "hp": 56.0,
+        "spa": 68.0,
+        "spd": 60.0,
+        "spe": 50.0
+      },
+      "base_xp": 150.0,
+      "catch_rate": 0.08,
+      "color": "#b8dce8",
+      "description": "A crystalline beast of the frozen cove whose mind is clear as the ice it lives in and whose song can be heard a mile off.",
+      "evolve": null,
+      "id": "crystalmaw",
+      "learnset": [
+        "brine_shard",
+        "salt_frost",
+        "mind_lance",
+        "guard_up"
+      ],
+      "name": "Crystalmaw",
+      "types": [
+        "ice",
+        "psychic"
+      ]
     }
   ]
 }
