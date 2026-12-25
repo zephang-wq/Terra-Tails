@@ -11,7 +11,7 @@ func before_all() -> void:
 
 
 func test_species_count() -> void:
-	assert_eq((bundle["species"] as Dictionary).size(), 8, "exactly 8 species")
+	assert_eq((bundle["species"] as Dictionary).size(), 48, "exactly 48 species (M-2 vertical-slice roster)")
 
 
 func test_move_count() -> void:

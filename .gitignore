@@ -6,3 +6,7 @@ Thumbs.db
 .DS_Store
 desktop.ini
 *.log
+
+# Raw generated images are intermediates; only post-processed PNGs ship.
+assets/**/*.jpg
+assets/**/*.webp
