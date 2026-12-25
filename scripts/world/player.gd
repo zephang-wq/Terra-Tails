@@ -50,9 +50,10 @@ func _ready() -> void:
 func tile() -> Vector2i:
 	if zone == null:
 		return Vector2i.ZERO
+	# Position sits at tile centers (tile + 0.5) * tile_size, so floori is exact.
 	return Vector2i(
-		clampi(roundi(position.x / float(zone.tile_size)), 0, zone.width - 1),
-		clampi(roundi(position.y / float(zone.tile_size)), 0, zone.height - 1)
+		clampi(floori(position.x / float(zone.tile_size)), 0, zone.width - 1),
+		clampi(floori(position.y / float(zone.tile_size)), 0, zone.height - 1)
 	)
 
 

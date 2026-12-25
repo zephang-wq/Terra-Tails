@@ -87,7 +87,12 @@ func _enter_zone(zone_id: String, tile: Vector2i) -> void:
 	if _player == null:
 		_player = Player.new()
 		_player.stepped.connect(_on_player_stepped)
-	add_child(_player)  # (re)adding keeps the player drawn above the zone
+		add_child(_player)
+	elif _player.get_parent() == self:
+		# Player already has Main as its parent from a previous zone. Re-adding it
+		# would raise an "already has a parent" error and silently no-op, so re-order
+		# it to the end of Main's children instead to keep it drawn above the zone.
+		move_child(_player, get_child_count() - 1)
 	_player.setup(_zone)
 	_player.set_tile(tile)
 	_player.enabled = not _busy
@@ -147,11 +152,22 @@ func _on_player_stepped(t: Vector2i) -> void:
 			if npc.action == "shop":
 				_open_shop(npc.speaker)
 			elif npc.action == "battle" and not npc.battle.get("team", []).is_empty():
-				_start_trainer_battle(
-					str(npc.battle.get("name", npc.speaker)),
-					npc.battle.get("team", []),
-					str(npc.battle.get("badge", ""))
-				)
+				var badge_id := str(npc.battle.get("badge", ""))
+				if badge_id != "" and GameState.has_badge(badge_id):
+					# Defeated leader: no re-fight, only a parting line.
+					_show_dialogue(
+						str(npc.speaker),
+						["%s: You wear the %s well. The road ahead is yours now." % [
+							str(npc.battle.get("name", str(npc.speaker))),
+							str(BADGE_NAMES.get(badge_id, badge_id)),
+						]]
+					)
+				else:
+					_start_trainer_battle(
+						str(npc.battle.get("name", npc.speaker)),
+						npc.battle.get("team", []),
+						badge_id
+					)
 			else:
 				_show_dialogue(npc.speaker, npc.lines)
 			return
