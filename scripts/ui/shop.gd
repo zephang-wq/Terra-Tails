@@ -19,15 +19,19 @@ const NAV_DOWN_KEYS := [KEY_S, KEY_DOWN]
 
 const PANEL_POS := Vector2(80, 100)
 const PANEL_SIZE := Vector2(1120, 500)
+const PANEL_TEX := "res://assets/ui/panel.png"
+const CURSOR_TEX := "res://assets/ui/cursor.png"
+const ICONS_DIR := "res://assets/ui/icons/"
 const ROW_X := 18.0
 const ROW_Y := 70.0
 const ROW_H := 64.0
 
 var _panel: Panel
 var _speaker_label: Label
+var _gold_coin: TextureRect
 var _gold_label: Label
 var _msg: Label
-var _rows: Array = []   # [{ "marker": Label, "name": Label, "price": Label, "owned": Label }]
+var _rows: Array = []   # [{ "marker": TextureRect, "icon": Control, "name": Label, "price": Label, "owned": Label }]
 var _ids: Array = []    # item ids in display order
 
 var _root: Control
@@ -45,11 +49,10 @@ func _ready() -> void:
 	_panel = Panel.new()
 	_panel.position = PANEL_POS
 	_panel.size = PANEL_SIZE
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.07, 0.12, 0.24, 0.96)
-	style.border_color = Color(0.72, 0.8, 0.95)
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(10)
+	var style := StyleBoxTexture.new()
+	style.texture = load(PANEL_TEX)
+	# Godot 4.8: nine-slice borders live on the texture margins (border_* is gone).
+	style.set_texture_margin_all(3)
 	_panel.add_theme_stylebox_override("panel", style)
 	_root.add_child(_panel)
 
@@ -58,6 +61,12 @@ func _ready() -> void:
 	_speaker_label.add_theme_font_size_override("font_size", 20)
 	_speaker_label.add_theme_color_override("font_color", Color(0.98, 0.87, 0.45))
 	_panel.add_child(_speaker_label)
+
+	_gold_coin = TextureRect.new()
+	_gold_coin.texture = load(ICONS_DIR + "coin.png")
+	_gold_coin.position = Vector2(PANEL_SIZE.x - 318 + 4, 18)
+	_gold_coin.size = Vector2(16, 16)
+	_panel.add_child(_gold_coin)
 
 	_gold_label = Label.new()
 	_gold_label.position = Vector2(PANEL_SIZE.x - 318, 16)
@@ -170,10 +179,8 @@ func _refresh() -> void:
 		var selected := i == _index
 		var hot := Color(0.98, 0.87, 0.45)
 		var base := Color(0.95, 0.96, 1.0)
-		var dim := Color(0.75, 0.8, 0.9, 0.9)
 		(r["owned"] as Label).text = "x" + str(owned)
-		(r["marker"] as Label).text = "▶" if selected else " "
-		(r["marker"] as Label).add_theme_color_override("font_color", hot if selected else dim)
+		(r["marker"] as TextureRect).visible = selected
 		(r["name"] as Label).add_theme_color_override("font_color", hot if selected else base)
 		(r["price"] as Label).add_theme_color_override("font_color", hot if selected else base)
 		(r["owned"] as Label).add_theme_color_override("font_color", base)
@@ -185,9 +192,13 @@ func _make_row(_id: String, name: String, price: int) -> Dictionary:
 	box.size = Vector2(PANEL_SIZE.x - 2 * ROW_X, ROW_H - 12)
 	_panel.add_child(box)
 
-	var marker := Label.new()
-	marker.text = " "
-	marker.add_theme_font_size_override("font_size", 20)
+	var marker := TextureRect.new()
+	marker.texture = load(CURSOR_TEX)
+	marker.custom_minimum_size = Vector2(24, 0)
+	marker.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	marker.size = Vector2(16, 16)
+	marker.visible = false
+	var icon := _make_item_icon(_id)
 	var name_label := Label.new()
 	name_label.text = name
 	name_label.add_theme_font_size_override("font_size", 20)
@@ -200,11 +211,28 @@ func _make_row(_id: String, name: String, price: int) -> Dictionary:
 	owned_label.add_theme_font_size_override("font_size", 18)
 
 	box.add_child(marker)
+	box.add_child(icon)
 	box.add_child(name_label)
 	box.add_child(spacer)
 	box.add_child(price_label)
 	box.add_child(owned_label)
-	return { "marker": marker, "name": name_label, "price": price_label, "owned": owned_label }
+	return { "marker": marker, "icon": icon, "name": name_label, "price": price_label, "owned": owned_label }
+
+
+## The row's item icon (balls/balms all have kit icons). Falls back to an
+## empty 24px slot so column alignment holds if an icon file is missing.
+func _make_item_icon(id: String) -> Control:
+	var path := ICONS_DIR + id + ".png"
+	if ResourceLoader.exists(path):
+		var tex := TextureRect.new()
+		tex.texture = load(path)
+		tex.custom_minimum_size = Vector2(24, 0)
+		tex.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		tex.size = Vector2(16, 16)
+		return tex
+	var slot := Control.new()
+	slot.custom_minimum_size = Vector2(24, 0)
+	return slot
 
 
 func _clear_rows() -> void:

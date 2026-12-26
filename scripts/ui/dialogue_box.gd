@@ -9,10 +9,12 @@ extends CanvasLayer
 signal closed
 
 const ADVANCE_KEYS := [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_Z]
+const PANEL_TEX := "res://assets/ui/panel.png"
+const CURSOR_TEX := "res://assets/ui/cursor.png"
 
 var _name: Label
 var _text: Label
-var _arrow: Label
+var _arrow: TextureRect
 var _tween: Tween
 
 var _root: Control
@@ -31,11 +33,10 @@ func _ready() -> void:
 	var panel := Panel.new()
 	panel.position = Vector2(80, 470)
 	panel.size = Vector2(1120, 220)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.07, 0.12, 0.24, 0.96)
-	style.border_color = Color(0.72, 0.8, 0.95)
-	style.set_border_width_all(3)
-	style.set_corner_radius_all(10)
+	var style := StyleBoxTexture.new()
+	style.texture = load(PANEL_TEX)
+	# Godot 4.8: nine-slice borders live on the texture margins (border_* is gone).
+	style.set_texture_margin_all(3)
 	panel.add_theme_stylebox_override("panel", style)
 	_root.add_child(panel)
 
@@ -56,11 +57,12 @@ func _ready() -> void:
 	_text.add_theme_color_override("font_color", Color(0.95, 0.96, 1.0))
 	vbox.add_child(_text)
 
-	_arrow = Label.new()
-	_arrow.text = "▼"
-	_arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_arrow.add_theme_font_size_override("font_size", 18)
-	_arrow.add_theme_color_override("font_color", Color(0.95, 0.96, 1.0))
+	# Cursor sprite (right-pointing arrow) rotated 90° CW = "continue" marker.
+	_arrow = TextureRect.new()
+	_arrow.texture = load(CURSOR_TEX)
+	_arrow.size = Vector2(16, 16)
+	_arrow.rotation = PI / 2.0
+	_arrow.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_arrow.visible = false
 	vbox.add_child(_arrow)
 

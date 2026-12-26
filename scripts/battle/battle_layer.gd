@@ -50,6 +50,8 @@ const EvolutionScript := preload("res://scripts/evolution.gd")
 signal battle_ended(result: String)
 
 const CREATURE_SPRITE_DIR := "res://assets/sprites/creatures/"
+const PANEL_TEX := "res://assets/ui/panel.png"
+const ICONS_DIR := "res://assets/ui/icons/"
 ## Battle stat-change multiplier per stage. stage >= 0 raises, < 0 lowers.
 const BUFF_MULT := 1.3
 const MAX_BUFF_STACKS := 2
@@ -304,6 +306,18 @@ func _make_menu_button(label_text: String, min_size: Vector2) -> Button:
 	btn.text = label_text
 	btn.add_theme_font_size_override("font_size", 18)
 	btn.flat = false
+	# W8 UI kit: every menu button uses the nine-slice panel sprite.
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		var sb := StyleBoxTexture.new()
+		sb.texture = load(PANEL_TEX)
+		# Godot 4.8: nine-slice borders live on the texture margins (border_* is gone).
+		sb.set_texture_margin_all(3)
+		match state:
+			"hover":
+				sb.modulate_color = Color(1.1, 1.15, 1.3)
+			"pressed":
+				sb.modulate_color = Color(0.85, 0.88, 0.95)
+		btn.add_theme_stylebox_override(state, sb)
 	return btn
 
 
@@ -412,6 +426,7 @@ func _back_to_top() -> void:
 func _open_sub(kind: String) -> void:
 	var values: Array = []
 	var labels: Array[String] = []
+	var icons: Array[String] = []   # icon file stem per row ("" = none)
 	match kind:
 		"moves":
 			var mids: Array = player.get("moves", [])
@@ -421,24 +436,28 @@ func _open_sub(kind: String) -> void:
 				var mv: Dictionary = GameData.get_move(mid)
 				values.append(mid)
 				labels.append("%s (%d/%d)" % [str(mv.get("name", "???")), int(pp.get(mid, 0)), int(mv.get("pp", 0))])
+				icons.append(str(mv.get("type", "")))
 		"balls":
 			for id in GameData.items:
 				var it: Dictionary = GameData.items[id]
 				if str(it.get("kind", "")) == "ball" and GameState.has_item(str(id)):
 					values.append(str(id))
 					labels.append("%s  x%d" % [str(it.get("name", id)), int(GameState.bag.get(str(id), 0))])
+					icons.append(str(id))
 		"party":
 			for i in range(1, GameState.party.size()):
 				var c: Dictionary = GameState.party[i]
 				if int(c.get("hp", 0)) > 0:
 					values.append(i)
 					labels.append("%s  Lv.%d" % [_name_of(c), int(c.get("level", 1))])
+					icons.append("")
 		"bag":
 			for id in GameData.items:
 				var it: Dictionary = GameData.items[id]
 				if str(it.get("kind", "")) == "heal" and GameState.has_item(str(id)):
 					values.append(str(id))
 					labels.append("%s  x%d" % [str(it.get("name", id)), int(GameState.bag.get(str(id), 0))])
+					icons.append(str(id))
 
 	if values.is_empty():
 		await _say(_empty_sub_message(kind))
@@ -450,6 +469,13 @@ func _open_sub(kind: String) -> void:
 	_sub_buttons.clear()
 	for i in labels.size():
 		var btn := _make_menu_button(labels[i], Vector2(180, 52))
+		var stem: String = icons[i]
+		if not stem.is_empty():
+			var ipath := ICONS_DIR + stem + ".png"
+			if ResourceLoader.exists(ipath):
+				btn.icon = load(ipath)
+				btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 		btn.pressed.connect(_on_sub_pressed.bind(i))
 		_sub_grid.add_child(btn)
 		_sub_buttons.append(btn)

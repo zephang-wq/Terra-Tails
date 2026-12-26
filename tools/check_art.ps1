@@ -62,11 +62,12 @@ function Test-Category([string]$dir, [string]$cat) {
 $tilesN  = Test-Category "assets\tiles"  "tiles"
 $battleN = Test-Category "assets\battle" "battle"
 $uiN     = Test-Category "assets\ui"     "ui"
+$iconsN  = Test-Category "assets\ui\icons" "ui"
 foreach ($r in $report) { Write-Output $r }
 
 Write-Output ""
 Write-Output ("expected creatures=" + $creatures.Count + " portraits=" + $portraits.Count)
-Write-Output ("checked tiles=" + $tilesN + " battle=" + $battleN + " ui=" + $uiN)
+Write-Output ("checked tiles=" + $tilesN + " battle=" + $battleN + " ui=" + $uiN + " ui_icons=" + $iconsN)
 Write-Output ("pending=" + $pending.Count + " bad=" + $bad.Count)
 foreach ($p in $pending) { Write-Output ("  PENDING " + $p) }
 foreach ($b in $bad) { Write-Output ("  BAD " + $b) }
