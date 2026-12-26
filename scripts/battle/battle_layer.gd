@@ -106,6 +106,8 @@ var _desc_title: Label
 var _desc_text: Label
 
 # UI references (built in _ready).
+## §7 flat bubble behind the message label: dark slate fill, 2-px ink border.
+var _msg_panel: Panel
 var _message: Label
 var _player_name: Label
 var _enemy_name: Label
@@ -260,14 +262,33 @@ func _build_ui() -> void:
 	_gold_label.add_theme_color_override("font_color", Color(0.95, 0.87, 0.45))
 	root.add_child(_gold_label)
 
-	# --- Message box (center) ---
+	# --- Message bubble (§7 flat slate + ink border) ---
+	# Sits in the free band LEFT of the battle menu (menu starts at x820),
+	# below the player HP block (ends y556) and the description panel (ends
+	# y570), above the hint text (y660). Always visible so the current line
+	# is never lost against the backdrop.
+	_msg_panel = Panel.new()
+	_msg_panel.position = Vector2(60, 572)
+	_msg_panel.size = Vector2(748, 84)
+	var mstyle := StyleBoxFlat.new()
+	mstyle.bg_color = C_SLATE
+	mstyle.border_width_left = 2
+	mstyle.border_width_top = 2
+	mstyle.border_width_right = 2
+	mstyle.border_width_bottom = 2
+	mstyle.border_color = C_INK
+	_msg_panel.add_theme_stylebox_override("panel", mstyle)
+	root.add_child(_msg_panel)
+
 	_message = Label.new()
-	_message.position = Vector2(340, 250)
-	_message.size = Vector2(600, 130)
+	_message.position = Vector2(16, 10)
+	_message.size = Vector2(716, 64)
 	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_message.add_theme_font_size_override("font_size", 22)
-	_message.add_theme_color_override("font_color", Color(0.97, 0.97, 1.0))
-	root.add_child(_message)
+	_message.add_theme_font_size_override("font_size", 18)
+	_message.add_theme_color_override("font_color", C_SNOW)
+	_message.add_theme_color_override("font_outline_color", C_INK)
+	_message.add_theme_constant_override("outline_size", 3)
+	_msg_panel.add_child(_message)
 
 	# --- Menu (bottom-right): top row (2 cols, 5 actions) + sub grid ---
 	var menu := VBoxContainer.new()
@@ -865,7 +886,12 @@ func _do_action(player_turn: bool, move: Dictionary) -> void:
 		return
 
 	var move_name := str(move.get("name", "???"))
-	await _say("%s used %s!" % [_name_of(atk_c), move_name])
+	# Attribute the move to its owner; in trainer battles the enemy side is
+	# credited to the trainer (era-style: "Rival's Pidgey used Gust!").
+	var who := _name_of(atk_c)
+	if not player_turn and is_trainer and trainer_name != "":
+		who = "%s's %s" % [trainer_name, who]
+	await _say("%s used %s!" % [who, move_name])
 	# PP is spent the moment a move is used (even if it later misses).
 	var cur_pp: Dictionary = atk_c.get("pp", {})
 	var mid := str(move.get("id", ""))
