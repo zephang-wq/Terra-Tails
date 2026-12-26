@@ -102,6 +102,8 @@ func _initialize() -> void:
 		[CHAR_OUT + "npc_vell.png", _make_char(GHOST, CHALK)],
 		[CHAR_OUT + "npc_bramble.png", _make_char(MEADOW, PINE)],
 		[CHAR_OUT + "npc_doran.png", _make_char(RUST, IRON)],
+		[CHAR_OUT + "npc_oria.png", _make_char(GHOST, MIST)],
+		[CHAR_OUT + "npc_veyra.png", _make_char(STEEL, IRON)],
 	]:
 		var path: String = f[0]
 		var img: Image = f[1]

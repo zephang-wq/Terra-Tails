@@ -849,7 +849,7 @@
 				"Fly with me, or do not fly at all. Halfwing creatures have no place on the Wyrmkeep."
 			],
 			"speaker": "Veyra",
-			"sprite": "res://assets/chars/npc_garrick.png",
+			"sprite": "res://assets/chars/npc_veyra.png",
 			"tile": [
 				13,
 				9

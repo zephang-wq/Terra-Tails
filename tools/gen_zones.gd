@@ -989,7 +989,7 @@ func _build_lucid_spire() -> Dictionary:
 		"npcs": [
 			{
 				"speaker": "Oria",
-				"sprite": "res://assets/chars/npc_mara.png",
+				"sprite": "res://assets/chars/npc_oria.png",
 				"tile": [13, 9],
 				"action": "battle",
 				"dialogue": [
@@ -1080,7 +1080,7 @@ func _build_wyrmkeep_peak() -> Dictionary:
 		"npcs": [
 			{
 				"speaker": "Veyra",
-				"sprite": "res://assets/chars/npc_garrick.png",
+				"sprite": "res://assets/chars/npc_veyra.png",
 				"tile": [13, 9],
 				"action": "battle",
 				"dialogue": [
