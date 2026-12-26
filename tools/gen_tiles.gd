@@ -127,18 +127,303 @@ func _initialize() -> void:
 
 # ---------- tile sheets ----------
 
-## Portmery atlas: 0 ground, 1 path, 2 sand, 3 sea, 4 roof, 5 house wall,
-## 6 tree, 7 pier plank.
+## Portmery atlas: row 0 = 0 plaza, 1 grass, 2 sand, 3 sea, 4 pier, 5 path,
+## 6 building floor, 7 hedge; row 1 (ids 8-15) = frame-2 variants of 0-3
+## (8 is an identical copy of 0) plus exact copies of 4-7.
+## The grids below are dumped 1:1 from the shipped W1 asset (commit 3fc5777),
+## so regeneration reproduces it byte-for-byte.
 func _make_portmery() -> Image:
 	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
-	_place(img, 0, _tile_ground())
-	_place(img, 1, _tile_path())
-	_place(img, 2, _tile_sand())
-	_place(img, 3, _tile_sea())
-	_place(img, 4, _tile_roof())
-	_place(img, 5, _tile_house_wall())
-	_place(img, 6, _tile_tree())
-	_place(img, 7, _tile_pier())
+	_place(img, 0, _grid([
+		"cccscccscccscccs",
+		"cmmsccwscccscccs",
+		"ccwscmcsmccsmccs",
+		"sssssssssssswsss",
+		"cccscccsccmscccs",
+		"cmcscccscccscccs",
+		"cccsccmscccscccs",
+		"ssswssssssssSsss",
+		"cccscccsSccscccs",
+		"cccsmccwcScscccs",
+		"ccmscccscccscccs",
+		"sssssssssssSssws",
+		"cccscccsccSscccs",
+		"cccmcccscwcscScs",
+		"cccsccSscccsccSs",
+		"ssssssssssssssss",
+	]))
+	_place(img, 1, _grid([
+		"MMMMMMMMMMMMMMMM",
+		"MrMMMrMoMMrMMroM",
+		"MMrrMMMMrMMMoMMM",
+		"oMrMoMrMMMMrMMMM",
+		"MMrMMMMrMMMMMoMM",
+		"MMMMrMMMMrMMMMMM",
+		"MMMMMoMMMrMMrMMM",
+		"MrMMMMMMMroMMMMo",
+		"MMMMMMMMMrMMMMMM",
+		"MMoMMMMMoMMoMMMM",
+		"MMMMMMMMMMMMMPMM",
+		"MMMMMMMMMPMMMMMM",
+		"MMMMMMMPMMMPMMMP",
+		"MMMMMMMMPMMMMMPM",
+		"MMMMMMMMMMPMPPMM",
+		"MMMMMMMMMMMMMMMM",
+	]))
+	_place(img, 2, _grid([
+		"nnnnnnnnnnnnnnnn",
+		"nhnnhnnnnhnnnnnn",
+		"nnhnnnnhnnnnnnnn",
+		"nnnnnhnnnnnnnnnn",
+		"nnnhnnnnhnnnnnnn",
+		"nnnnnnhnnnnnnnnn",
+		"nhnhhhnnnnhnnnnn",
+		"nnnnnnnnhhhnnnnn",
+		"nnhnnnnnnnnnnnnn",
+		"nnnnnnnnndnnnnnn",
+		"nnnnnnnnnnndnnnn",
+		"nnnnnnnnnnnnndnd",
+		"nnnnnnnndnnnnndn",
+		"nnnnnnnnnndndnnn",
+		"nnnnnnndnnnnndnn",
+		"nnnnnnnnnnndnndn",
+	]))
+	_place(img, 3, _grid([
+		"tttttttttttttttt",
+		"tttttttttttttttt",
+		"tffffttttttttttt",
+		"ttttttttttttfttt",
+		"lllllltttttttttt",
+		"ttttttttllllllll",
+		"tttttttttttttttt",
+		"tttttttttttttttt",
+		"ttttttttttfffftt",
+		"ttfttttttttttttt",
+		"tttttttttttttttt",
+		"tlllllllllllltAt",
+		"tttttllllllllllA",
+		"ttttttttttttffft",
+		"tttttffftttAtAAt",
+		"ttttttttttAtAttt",
+	]))
+	_place(img, 4, _grid([
+		"dddRnnnRdddRnnnn",
+		"dddRnnnRdddRnnnn",
+		"dndRnnnRdndRnnnn",
+		"dddRnhnRdddRnnnn",
+		"dddRnnnRdddRndnn",
+		"dndRnnnRdndRnnnn",
+		"dddRnnnRdddRnnnn",
+		"dddRndnRdddRnhnn",
+		"dddRnhnRdddRnndn",
+		"dndRnnnRdndRnnnn",
+		"dddRnnnRdddRnnnn",
+		"dddRnnnRdddRnhnn",
+		"dddRnhnRdddRnndn",
+		"dndRnndRdndRnnnn",
+		"dddRnnnRddddnnnn",
+		"dddRnnnRdddRnnnn",
+	]))
+	_place(img, 5, _grid([
+		"dddddddddddddddd",
+		"ddddndddddddddnd",
+		"dnddddcdddnddddd",
+		"dddddddndddddddd",
+		"dddhddhdddddnddc",
+		"dcdddddddddhdddd",
+		"ddnddddddnddddhd",
+		"dddddndddddddndd",
+		"ddddddddhddndddd",
+		"ddddcddddddddhdd",
+		"dnddddddddndcddd",
+		"ddcdddnddddddddh",
+		"dddddhdcddddddnd",
+		"dddndddddhdddddd",
+		"ddhdddddndcdnddd",
+		"dddddddddddddddd",
+	]))
+	_place(img, 6, _grid([
+		"kkkskkkskkkskkks",
+		"kwwswkkskkwskkks",
+		"kwkskwkskwkskkks",
+		"ssssssssssssssss",
+		"kkkskkkswkkskkks",
+		"kkkskkwskkkskkks",
+		"kwkskkkwkkkskkks",
+		"ssssssssssssssss",
+		"kkkskkkskkkskkkm",
+		"kkwskkkskmkskmks",
+		"kkkskkkskkkmkkms",
+		"ssssssssssssssss",
+		"kkkskkksmkkskmks",
+		"kkkskkkskkmskkms",
+		"kkkskkkskmksmkks",
+		"sssssssssssmssss",
+	]))
+	_place(img, 7, _grid([
+		"PPPPPPPPPPPPPPPP",
+		"PoMPoPMPoPPPPPPP",
+		"PPoPPMPoPPMPPMPP",
+		"PMPPPoPPMPPoPPPP",
+		"PPPoPPPPPoPPPPPP",
+		"PoPPPPPPPPPPoPPP",
+		"PPPPMPoPPPoPPPPP",
+		"PPPPPPPPPMPPPPPP",
+		"PPPMPPPPPPPPMPPP",
+		"PPPPPPPPPsPPPPPP",
+		"PPPPPMPPPPPsPPPs",
+		"PPPPPPPPsPPPPssP",
+		"PPPPPPPPPPsPPPPP",
+		"PPPPPPPPPsPPsPss",
+		"PPPPPPPPPPssPsPP",
+		"PPPPPPPPsPPPsPPP",
+	]))
+	# Row 1: id 8 = plaza frame-2 (identical to id 0); 9/10/11 = grass/sand/sea
+	# frame-2 variants; 12-15 = exact copies of 4-7.
+	_place(img, 8, _grid([
+		"cccscccscccscccs",
+		"cmmsccwscccscccs",
+		"ccwscmcsmccsmccs",
+		"sssssssssssswsss",
+		"cccscccsccmscccs",
+		"cmcscccscccscccs",
+		"cccsccmscccscccs",
+		"ssswssssssssSsss",
+		"cccscccsSccscccs",
+		"cccsmccwcScscccs",
+		"ccmscccscccscccs",
+		"sssssssssssSssws",
+		"cccscccsccSscccs",
+		"cccmcccscwcscScs",
+		"cccsccSscccsccSs",
+		"ssssssssssssssss",
+	]))
+	_place(img, 9, _grid([
+		"MMMMMMMMMMMMMMMM",
+		"MMrMrMMMMMMMMMMM",
+		"MMMMrorMoMMrMMMM",
+		"MrMMrMMMMrMMMoMM",
+		"MMMMMMMMMMMMrMMo",
+		"MMrMMrMMMMrrMMMM",
+		"MoMMMMMMrMMoMMrM",
+		"MMMrMMMoMMMrMMoM",
+		"MMMMMMoMMMMMMrMM",
+		"MMMMMMMMMMMMMMMM",
+		"MMMoMMMMMoMMMMMM",
+		"MMMMMMMMMMMMoMPM",
+		"MMMMMMMMMMMMMMMM",
+		"MMMMMMMMMMPMMPMM",
+		"MMMMMMPMMPMMPMMP",
+		"MMMMMMMMPMMPMMPM",
+	]))
+	_place(img, 10, _grid([
+		"nnnnnnnnnnnnnnnn",
+		"nnhnnnnhnnnnnnnn",
+		"nnnnhnnnnnnnnnnn",
+		"nhnnnnnnnnhnnnnn",
+		"nnnnnhhhnnnnnnnn",
+		"nnnnnhnnhnnhnnnn",
+		"nnnhnnnnnnnnnnnn",
+		"nnnnnnnnnhnnnnnn",
+		"nhnnnnhnnnnnnnnn",
+		"nnnnnnnnnhhhndnn",
+		"nnnnnnnnnnnnnnnd",
+		"nnnnnnnndnnnnnnn",
+		"nnnnnnnnnndndnnn",
+		"nnnnnnnndnnnnndn",
+		"nnnnnnnnndndndnd",
+		"nnnnnnnnnnnndnnn",
+	]))
+	_place(img, 11, _grid([
+		"tttttttttttttttt",
+		"tttffffttttttttt",
+		"tttttttttttttttt",
+		"ttlllllllltttttt",
+		"tttttttttttttftt",
+		"ttttttttfffftttt",
+		"lllllllllllttttt",
+		"tttttttttttttttt",
+		"tttttftttttttttt",
+		"tttttttttttfffft",
+		"ttttllllllllllll",
+		"tttttttttttttttA",
+		"ttfffttttttttttt",
+		"llllllllltttttAA",
+		"ttttttttttAtAttt",
+		"tttttttttttAtAAt",
+	]))
+	_place(img, 12, _grid([
+		"dddRnnnRdddRnnnn",
+		"dddRnnnRdddRnnnn",
+		"dndRnnnRdndRnnnn",
+		"dddRnhnRdddRnnnn",
+		"dddRnnnRdddRndnn",
+		"dndRnnnRdndRnnnn",
+		"dddRnnnRdddRnnnn",
+		"dddRndnRdddRnhnn",
+		"dddRnhnRdddRnndn",
+		"dndRnnnRdndRnnnn",
+		"dddRnnnRdddRnnnn",
+		"dddRnnnRdddRnhnn",
+		"dddRnhnRdddRnndn",
+		"dndRnndRdndRnnnn",
+		"dddRnnnRddddnnnn",
+		"dddRnnnRdddRnnnn",
+	]))
+	_place(img, 13, _grid([
+		"dddddddddddddddd",
+		"ddddndddddddddnd",
+		"dnddddcdddnddddd",
+		"dddddddndddddddd",
+		"dddhddhdddddnddc",
+		"dcdddddddddhdddd",
+		"ddnddddddnddddhd",
+		"dddddndddddddndd",
+		"ddddddddhddndddd",
+		"ddddcddddddddhdd",
+		"dnddddddddndcddd",
+		"ddcdddnddddddddh",
+		"dddddhdcddddddnd",
+		"dddndddddhdddddd",
+		"ddhdddddndcdnddd",
+		"dddddddddddddddd",
+	]))
+	_place(img, 14, _grid([
+		"kkkskkkskkkskkks",
+		"kwwswkkskkwskkks",
+		"kwkskwkskwkskkks",
+		"ssssssssssssssss",
+		"kkkskkkswkkskkks",
+		"kkkskkwskkkskkks",
+		"kwkskkkwkkkskkks",
+		"ssssssssssssssss",
+		"kkkskkkskkkskkkm",
+		"kkwskkkskmkskmks",
+		"kkkskkkskkkmkkms",
+		"ssssssssssssssss",
+		"kkkskkksmkkskmks",
+		"kkkskkkskkmskkms",
+		"kkkskkkskmksmkks",
+		"sssssssssssmssss",
+	]))
+	_place(img, 15, _grid([
+		"PPPPPPPPPPPPPPPP",
+		"PoMPoPMPoPPPPPPP",
+		"PPoPPMPoPPMPPMPP",
+		"PMPPPoPPMPPoPPPP",
+		"PPPoPPPPPoPPPPPP",
+		"PoPPPPPPPPPPoPPP",
+		"PPPPMPoPPPoPPPPP",
+		"PPPPPPPPPMPPPPPP",
+		"PPPMPPPPPPPPMPPP",
+		"PPPPPPPPPsPPPPPP",
+		"PPPPPMPPPPPsPPPs",
+		"PPPPPPPPsPPPPssP",
+		"PPPPPPPPPPsPPPPP",
+		"PPPPPPPPPsPPsPss",
+		"PPPPPPPPPPssPsPP",
+		"PPPPPPPPsPPPsPPP",
+	]))
 	return img
 
 
@@ -240,18 +525,6 @@ func _place(sheet: Image, index: int, tile: Image) -> void:
 			sheet.set_pixel(ox + x, oy + y, tile.get_pixel(x, y))
 
 
-func _tile_ground() -> Image:
-	var img := _fill(SHELL)
-	for y in T:
-		for x in T:
-			var h := _hash(x, y, 1)
-			if h % 9 == 0:
-				img.set_pixel(x, y, DUNE)
-			elif h % 13 == 0:
-				img.set_pixel(x, y, CONCRETE)
-	return img
-
-
 func _tile_path() -> Image:
 	var img := _fill(CONCRETE)
 	for x in T:
@@ -296,20 +569,6 @@ func _tile_sea() -> Image:
 	return img
 
 
-func _tile_roof() -> Image:
-	var img := _fill(SLATE)
-	for x in T:
-		img.set_pixel(x, 0, SNOW)
-		img.set_pixel(x, 4, STEEL)
-		img.set_pixel(x, 8, STEEL)
-		img.set_pixel(x, 12, STEEL)
-	for y in T:
-		for x in T:
-			if _hash(x, y, 6) % 15 == 0:
-				img.set_pixel(x, y, ALLOY)
-	return img
-
-
 func _tile_house_wall() -> Image:
 	var img := _fill(CONCRETE)
 	for x in T:
@@ -326,25 +585,6 @@ func _tile_house_wall() -> Image:
 		for x in T:
 			if _hash(x, y, 7) % 19 == 0:
 				img.set_pixel(x, y, DUNE)
-	return img
-
-
-func _tile_tree() -> Image:
-	var img := _fill(MOSS)
-	for y in T:
-		for x in T:
-			var h := _hash(x, y, 8)
-			if h % 5 == 0 and x + y < 16:
-				img.set_pixel(x, y, MEADOW)
-			elif h % 7 == 0 and x + y >= 12:
-				img.set_pixel(x, y, PINE)
-	# Trunk band.
-	for x in range(6, 10):
-		for y in range(12, T):
-			img.set_pixel(x, y, DUNE)
-	for x in range(7, 9):
-		img.set_pixel(x, 13, SHELL)
-		img.set_pixel(x, 14, SHELL)
 	return img
 
 
@@ -709,6 +949,45 @@ func _fill(c: Color) -> Image:
 	var img := Image.create(T, T, false, Image.FORMAT_RGBA8)
 	img.fill(c)
 	return img
+
+
+## Builds a 16x16 tile from an exact 16-row character grid (one char per
+## pixel, mapped by _grid_color). Used by _make_portmery() to reproduce
+## the shipped W1 asset cell-for-cell.
+func _grid(rows: Array) -> Image:
+	var img := Image.create(T, T, false, Image.FORMAT_RGBA8)
+	for y in T:
+		var row: String = rows[y]
+		for x in T:
+			img.set_pixel(x, y, _grid_color(row[x]))
+	return img
+
+
+## One grid character -> palette color.
+func _grid_color(ch: String) -> Color:
+	match ch:
+		"i": return INK
+		"s": return SLATE
+		"c": return CONCRETE
+		"m": return MIST
+		"k": return CHALK
+		"w": return SNOW
+		"A": return ABYSS
+		"t": return TIDE
+		"l": return LAGOON
+		"f": return FOAM
+		"d": return DUNE
+		"n": return SAND
+		"h": return SHELL
+		"P": return PINE
+		"o": return MOSS
+		"M": return MEADOW
+		"r": return SPROUT
+		"S": return STEEL
+		"R": return RUST
+		_:
+			push_error("gen_tiles: unknown grid char '%s'" % ch)
+			return INK
 
 
 func _rect(img: Image, x0: int, y0: int, x1: int, y1: int, c: Color) -> void:
