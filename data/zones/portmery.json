@@ -1070,6 +1070,33 @@
 				26,
 				13
 			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/picket_fence.png",
+			"tile": [
+				6,
+				9
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/picket_fence.png",
+			"tile": [
+				17,
+				9
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/picket_fence.png",
+			"tile": [
+				27,
+				9
+			]
 		}
 	],
 	"solid": [

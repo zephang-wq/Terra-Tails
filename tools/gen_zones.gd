@@ -177,6 +177,17 @@ func _build_portmery() -> Dictionary:
 			{"sprite": "res://assets/tiles/props/flower.png", "tile": [10, 13], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/flower.png", "tile": [20, 14], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/flower.png", "tile": [26, 13], "center": true, "solid_w": 1},
+			# White picket fences marking the front-yard line in front of each
+			# house: a run along the grass strip (row 9) between the main road
+			# (rows 7-8) and the plaza, one per building. Pointed pickets and
+			# all-white rails (picket_fence.png) — distinct from the round-topped
+			# tan-railed fence.png prop. Anchor tiles verified grass (id 1), off
+			# the roads (cols 2-3, 15-16 on row 9), spawn [16,12], portal [2,22]
+			# and all flowers; solid_w: 1 marks only the anchor solid so the
+			# front road stays fully walkable.
+			{"sprite": "res://assets/tiles/props/picket_fence.png", "tile": [6, 9], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/picket_fence.png", "tile": [17, 9], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/picket_fence.png", "tile": [27, 9], "center": true, "solid_w": 1},
 		],
 		"tileset": "res://assets/tiles/portmery.png",
 		"width": W,
@@ -742,6 +753,15 @@ func _build_marsh() -> Dictionary:
 			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 8], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 16], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 20], "center": true, "solid_w": 1},
+			# Apple trees in the open mud clearings — the marsh's only broadleaf
+			# trees (apple_tree.png: rounded crown, red fruit) against the
+			# conical pine wall. Anchors verified walkable mud (id 0), clear of
+			# solid pools (id 4) / rocks (id 7) / silt (id 3), the tall-grass
+			# encounter rects, spawn [4,12], portals [2,12]/[30,12], Old Fen
+			# [14,15] and every border tree (>=7 tiles away).
+			{"sprite": "res://assets/tiles/props/apple_tree.png", "tile": [17, 10], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/apple_tree.png", "tile": [9, 17], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/apple_tree.png", "tile": [26, 9], "center": true, "solid_w": 1},
 		],
 		"tileset": "res://assets/tiles/marsh.png",
 		"width": W,

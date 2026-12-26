@@ -1806,6 +1806,33 @@
 				31,
 				20
 			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/apple_tree.png",
+			"tile": [
+				17,
+				10
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/apple_tree.png",
+			"tile": [
+				9,
+				17
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/apple_tree.png",
+			"tile": [
+				26,
+				9
+			]
 		}
 	],
 	"solid": [
