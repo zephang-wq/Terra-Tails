@@ -114,6 +114,8 @@ var _enemy_name: Label
 var _gold_label: Label
 var _player_hp_text: Label
 var _player_hp_fill: ColorRect
+## Thin blue XP bar directly under the player HP bar (player only).
+var _player_xp_fill: ColorRect
 var _enemy_hp_fill: ColorRect
 var _player_bar_max := PLAYER_BAR_W
 var _enemy_bar_max := ENEMY_BAR_W
@@ -254,6 +256,18 @@ func _build_ui() -> void:
 	var pbar := _make_bar(Vector2(60, 540), PLAYER_BAR_W, Color(0.3, 0.8, 0.35))
 	root.add_child(pbar.bg)
 	_player_hp_fill = pbar.fill
+
+	# XP bar (player only): thin blue bar directly under the HP bar.
+	var xbg := ColorRect.new()
+	xbg.position = Vector2(60, 560)
+	xbg.size = Vector2(PLAYER_BAR_W, 8)
+	xbg.color = Color(0.12, 0.15, 0.22)
+	_player_xp_fill = ColorRect.new()
+	_player_xp_fill.position = Vector2.ZERO
+	_player_xp_fill.size = Vector2(PLAYER_BAR_W, 8)
+	_player_xp_fill.color = Color(0.27, 0.45, 0.89)
+	xbg.add_child(_player_xp_fill)
+	root.add_child(xbg)
 
 	# --- Gold display (top-left) ---
 	_gold_label = Label.new()
@@ -1206,11 +1220,24 @@ func _update_hp() -> void:
 	_player_hp_text.text = "HP  %d / %d" % [p_hp, p_max]
 	if not _hp_ready:
 		_player_hp_fill.size.x = _player_bar_max * float(p_hp) / float(p_max)
+		_player_xp_fill.size.x = _player_bar_max * _xp_fraction()
 		_enemy_hp_fill.size.x = _enemy_bar_max * float(e_hp) / float(e_max)
 		_hp_ready = true
 		return
 	_tween_bar(_player_hp_fill, _player_bar_max * float(p_hp) / float(p_max))
+	_tween_bar(_player_xp_fill, _player_bar_max * _xp_fraction())
 	_tween_bar(_enemy_hp_fill, _enemy_bar_max * float(e_hp) / float(e_max))
+
+
+## Progress of the player creature toward its next level (0.0–1.0).
+func _xp_fraction() -> float:
+	var level := maxi(int(player.get("level", 1)), 1)
+	if level >= MAX_LEVEL:
+		return 1.0
+	var need := XpScript.xp_to_reach(level + 1) - XpScript.xp_to_reach(level)
+	if need <= 0:
+		return 0.0
+	return clampf(float(int(player.get("xp", 0))) / float(need), 0.0, 1.0)
 
 
 ## Animate a bar's width toward `target_w`.
