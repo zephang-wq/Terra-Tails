@@ -40,9 +40,9 @@ func _build_labels() -> void:
 	title.text = "Terra Tails"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.set_anchors_preset(Control.PRESET_FULL_RECT)
-	title.offset_top = 220.0
-	title.offset_bottom = 360.0
+	title.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	title.offset_top = 160.0
+	title.offset_bottom = 300.0
 	title.add_theme_font_size_override("font_size", 88)
 	title.add_theme_color_override("font_color", COLOR_TITLE)
 	title.add_theme_color_override("font_outline_color", COLOR_INK)
@@ -54,9 +54,12 @@ func _build_labels() -> void:
 	_prompt.text = "Press E to Start"
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_prompt.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_prompt.offset_top = 420.0
-	_prompt.offset_bottom = 480.0
+	# Top-anchored like the title so the band sits just below it on-screen.
+	# (PRESET_FULL_RECT + positive offset_bottom pushed it past the 720px
+	# viewport and made it invisible — same bug the title had.)
+	_prompt.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_prompt.offset_top = 330.0
+	_prompt.offset_bottom = 390.0
 	_prompt.add_theme_font_size_override("font_size", 30)
 	_prompt.add_theme_color_override("font_color", COLOR_PROMPT)
 	_prompt.add_theme_color_override("font_outline_color", COLOR_INK)

@@ -430,8 +430,12 @@ func _build_hud() -> void:
 
 	_zone_label = Label.new()
 	_zone_label.position = Vector2(24, 14)
-	_zone_label.add_theme_font_size_override("font_size", 26)
-	_zone_label.add_theme_color_override("font_color", Color(0.98, 0.98, 1.0))
+	_zone_label.add_theme_font_size_override("font_size", 30)
+	_zone_label.add_theme_color_override("font_color", Color.WHITE)
+	# Ink outline (same #14161F the title screen and fades use) so the map name
+	# reads against any sky/water/terrain behind it — see title.gd.
+	_zone_label.add_theme_color_override("font_outline_color", Color("#14161F"))
+	_zone_label.add_theme_constant_override("outline_size", 6)
 	root.add_child(_zone_label)
 
 	var hint := Label.new()
