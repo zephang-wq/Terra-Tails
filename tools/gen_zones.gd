@@ -973,6 +973,7 @@ func _build_lucid_spire() -> Dictionary:
 		"solid": [2, 4, 5, 7],
 		"encounter": [6],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/lucid_spire.png",
 		"portals": [
 			{
 				"tile": [2, 12],
@@ -1064,6 +1065,7 @@ func _build_wyrmkeep_peak() -> Dictionary:
 		"solid": [1, 2, 5, 6],
 		"encounter": [4],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/wyrmkeep_peak.png",
 		"portals": [
 			{
 				"tile": [2, 12],

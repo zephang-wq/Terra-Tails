@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/lucid_spire.png",
 	"encounter": [
 		6
 	],

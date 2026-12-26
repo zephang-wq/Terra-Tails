@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/wyrmkeep_peak.png",
 	"encounter": [
 		4
 	],
