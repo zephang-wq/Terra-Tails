@@ -60,6 +60,11 @@ const MESSAGE_DELAY := 0.7
 const WIN_GOLD_BASE := 30
 const WIN_GOLD_PER_LEVEL := 10
 
+## Era-style flat UI (STYLE.md §7), the same palette as shop.gd.
+const C_INK := Color("#14161F")     # ink    — outlines, borders, text ink
+const C_SLATE := Color("#2A2D3E")   # slate  — panel fill
+const C_SNOW := Color("#F2F4F8")    # snow   — bright base text
+
 const PLAYER_BAR_W := 200.0
 const ENEMY_BAR_W := 240.0
 
@@ -94,6 +99,11 @@ var _top_buttons: Array[Button] = []
 var _sub_buttons: Array[Button] = []
 var _top_row: GridContainer
 var _sub_grid: GridContainer
+## Move-description panel, shown to the LEFT of the battle menu while a move
+## in the Fight submenu is highlighted (keyboard selection or mouse hover).
+var _desc_panel: Panel
+var _desc_title: Label
+var _desc_text: Label
 
 # UI references (built in _ready).
 var _message: Label
@@ -299,6 +309,42 @@ func _build_ui() -> void:
 	hint.add_theme_color_override("font_color", Color(0.7, 0.75, 0.85))
 	root.add_child(hint)
 
+	# --- Move-description panel (§7 flat slate + ink border) ---
+	# Sits to the LEFT of the bottom-right menu; visible only while a move in
+	# the Fight submenu is highlighted (keyboard selection or mouse hover).
+	_desc_panel = Panel.new()
+	_desc_panel.position = Vector2(396, 450)
+	_desc_panel.size = Vector2(412, 120)
+	var dstyle := StyleBoxFlat.new()
+	dstyle.bg_color = C_SLATE
+	dstyle.border_width_left = 2
+	dstyle.border_width_top = 2
+	dstyle.border_width_right = 2
+	dstyle.border_width_bottom = 2
+	dstyle.border_color = C_INK
+	_desc_panel.add_theme_stylebox_override("panel", dstyle)
+	_desc_panel.visible = false
+	root.add_child(_desc_panel)
+
+	_desc_title = Label.new()
+	_desc_title.position = Vector2(16, 12)
+	_desc_title.size = Vector2(380, 26)
+	_desc_title.add_theme_font_size_override("font_size", 18)
+	_desc_title.add_theme_color_override("font_color", C_SNOW)
+	_desc_title.add_theme_color_override("font_outline_color", C_INK)
+	_desc_title.add_theme_constant_override("outline_size", 4)
+	_desc_panel.add_child(_desc_title)
+
+	_desc_text = Label.new()
+	_desc_text.position = Vector2(16, 44)
+	_desc_text.size = Vector2(380, 68)
+	_desc_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_desc_text.add_theme_font_size_override("font_size", 15)
+	_desc_text.add_theme_color_override("font_color", C_SNOW)
+	_desc_text.add_theme_color_override("font_outline_color", C_INK)
+	_desc_text.add_theme_constant_override("outline_size", 3)
+	_desc_panel.add_child(_desc_text)
+
 
 func _make_menu_button(label_text: String, min_size: Vector2) -> Button:
 	var btn := Button.new()
@@ -319,6 +365,25 @@ func _make_menu_button(label_text: String, min_size: Vector2) -> Button:
 				sb.modulate_color = Color(0.85, 0.88, 0.95)
 		btn.add_theme_stylebox_override(state, sb)
 	return btn
+
+
+## Show the highlighted move's description; hide the panel otherwise.
+## `index` is a row in the Fight submenu (`_sub_values`); pass -1 to hide.
+func _refresh_move_desc(index: int) -> void:
+	if _desc_panel == null:
+		return
+	if index < 0 or _menu_state != "sub" or _sub_kind != "moves" \
+			or index >= _sub_values.size():
+		_desc_panel.visible = false
+		return
+	var mv: Dictionary = GameData.get_move(str(_sub_values[index]))
+	_desc_title.text = "%s  ·  %s %s" % [
+		str(mv.get("name", "???")),
+		str(mv.get("type", "normal")),
+		str(mv.get("category", "")),
+	]
+	_desc_text.text = str(mv.get("description", ""))
+	_desc_panel.visible = true
 
 
 func _make_bar(pos: Vector2, max_w: float, _fill_color: Color) -> Dictionary:
@@ -400,6 +465,8 @@ func _set_selection(index: int) -> void:
 			btns[i].modulate = Color(1.15, 1.2, 1.35)
 		else:
 			btns[i].modulate = Color.WHITE
+	# Keep the move-description panel in sync with the highlighted row.
+	_refresh_move_desc(_selection if _menu_state == "sub" and _sub_kind == "moves" else -1)
 
 
 func _show_menu(shown: bool) -> void:
@@ -407,6 +474,8 @@ func _show_menu(shown: bool) -> void:
 		return
 	_top_row.visible = shown and _menu_state == "top"
 	_sub_grid.visible = shown and _menu_state == "sub"
+	if _desc_panel != null:
+		_desc_panel.visible = shown and _menu_state == "sub" and _sub_kind == "moves"
 	if shown:
 		_set_selection(0)
 
@@ -477,6 +546,10 @@ func _open_sub(kind: String) -> void:
 				btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 		btn.pressed.connect(_on_sub_pressed.bind(i))
+		if kind == "moves":
+			# Hovering a move also moves the keyboard selection and shows its
+			# description, so mouse and keyboard stay in sync.
+			btn.mouse_entered.connect(_set_selection.bind(i))
 		_sub_grid.add_child(btn)
 		_sub_buttons.append(btn)
 
