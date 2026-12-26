@@ -13,6 +13,8 @@
 ##   res://assets/chars/player.png     4x2 grid of 16x16 frames, 8 directions
 ##   res://assets/chars/npc_*.png      ditto (mara, pell, tess,
 ##                                     garrick, nessa, maren, vell)
+##   res://assets/chars/npc_bramble.png ditto (Verdmere grass leader)
+##   res://assets/chars/npc_doran.png   ditto (Brawlgate fighting leader)
 ##
 ## Frame order (shared with scripts/world/player_body.gd):
 ##   0 down, 1 down-right, 2 right, 3 up-right, 4 up, 5 up-left, 6 left, 7 down-left
@@ -98,6 +100,8 @@ func _initialize() -> void:
 		[CHAR_OUT + "npc_nessa.png", _make_char(ABYSS, TIDE)],
 		[CHAR_OUT + "npc_maren.png", _make_char(IRON, SPARK)],
 		[CHAR_OUT + "npc_vell.png", _make_char(GHOST, CHALK)],
+		[CHAR_OUT + "npc_bramble.png", _make_char(MEADOW, PINE)],
+		[CHAR_OUT + "npc_doran.png", _make_char(RUST, IRON)],
 	]:
 		var path: String = f[0]
 		var img: Image = f[1]

@@ -806,7 +806,7 @@ func _build_verdmere_grove() -> Dictionary:
 		"npcs": [
 			{
 				"speaker": "Bramble",
-				"sprite": "res://assets/chars/npc_pell.png",
+				"sprite": "res://assets/chars/npc_bramble.png",
 				"tile": [13, 9],
 				"action": "battle",
 				"dialogue": [
@@ -898,7 +898,7 @@ func _build_brawlgate_den() -> Dictionary:
 		"npcs": [
 			{
 				"speaker": "Doran",
-				"sprite": "res://assets/chars/npc_tess.png",
+				"sprite": "res://assets/chars/npc_doran.png",
 				"tile": [13, 9],
 				"action": "battle",
 				"dialogue": [
