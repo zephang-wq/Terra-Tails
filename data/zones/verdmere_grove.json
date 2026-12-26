@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/verdmere_grove.png",
 	"encounter": [
 		1
 	],

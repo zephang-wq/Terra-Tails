@@ -789,6 +789,7 @@ func _build_verdmere_grove() -> Dictionary:
 		"solid": [2, 4, 7],
 		"encounter": [1],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/verdmere_grove.png",
 		"portals": [
 			{
 				"tile": [2, 12],
@@ -880,6 +881,7 @@ func _build_brawlgate_den() -> Dictionary:
 		"solid": [2, 4, 5, 7],
 		"encounter": [6],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/brawlgate_den.png",
 		"portals": [
 			{
 				"tile": [2, 12],
