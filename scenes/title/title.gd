@@ -54,12 +54,15 @@ func _build_labels() -> void:
 	_prompt.text = "Press E to Start"
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	# Top-anchored like the title so the band sits just below it on-screen.
-	# (PRESET_FULL_RECT + positive offset_bottom pushed it past the 720px
-	# viewport and made it invisible — same bug the title had.)
+	# Top-anchored like the title. The band sits over the open water in the
+	# lower-middle of the backdrop — clean, high-contrast blue — so the gold
+	# prompt reads clearly against it. (The old 330..390 band landed on the
+	# cluttered horizon/town and was hard to read; PRESET_FULL_RECT + a
+	# positive offset_bottom pushed it past the 720px viewport and made it
+	# invisible — same bug the title had.)
 	_prompt.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_prompt.offset_top = 330.0
-	_prompt.offset_bottom = 390.0
+	_prompt.offset_top = 450.0
+	_prompt.offset_bottom = 510.0
 	_prompt.add_theme_font_size_override("font_size", 30)
 	_prompt.add_theme_color_override("font_color", COLOR_PROMPT)
 	_prompt.add_theme_color_override("font_outline_color", COLOR_INK)
