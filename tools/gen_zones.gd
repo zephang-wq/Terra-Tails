@@ -164,11 +164,14 @@ func _build_portmery() -> Dictionary:
 			# FireRed-style red flower clusters on the grass (id 1). 24px-wide
 			# sprites, bottom-anchored and centered on their tile (4px overhang
 			# each side reads as a leafy tuft). solid_w: 1 marks only the anchor
-			# tile solid (same as the trees) — the overhang stays walkable. All
-			# positions verified grass (id 1), clear of buildings/NPCs/spawn/portal,
-			# and no two within Chebyshev distance 2.
-			{"sprite": "res://assets/tiles/props/flower.png", "tile": [7, 2],  "center": true, "solid_w": 1},
-			{"sprite": "res://assets/tiles/props/flower.png", "tile": [25, 2], "center": true, "solid_w": 1},
+			# tile solid (same as the trees) — the overhang stays walkable.
+			# Positions verified grass (id 1), clear of the building footprints
+			# (the 96px house sprites anchored on row 6 overhang ~1 tile per side
+			# and rise ~6 tiles, so row-2 spots under cols 2-9 / 13-19 / 22-29
+			# land ON the houses — [7,2] and [25,2] moved to [9,3]/[21,3] in the
+			# open gaps between buildings), clear of NPCs/spawn/portal.
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [9, 3],  "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [21, 3], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/flower.png", "tile": [10, 4], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/flower.png", "tile": [21, 5], "center": true, "solid_w": 1},
 			{"sprite": "res://assets/tiles/props/flower.png", "tile": [11, 10], "center": true, "solid_w": 1},

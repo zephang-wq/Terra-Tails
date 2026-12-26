@@ -986,8 +986,8 @@
 			"solid_w": 1,
 			"sprite": "res://assets/tiles/props/flower.png",
 			"tile": [
-				7,
-				2
+				9,
+				3
 			]
 		},
 		{
@@ -995,8 +995,8 @@
 			"solid_w": 1,
 			"sprite": "res://assets/tiles/props/flower.png",
 			"tile": [
-				25,
-				2
+				21,
+				3
 			]
 		},
 		{
