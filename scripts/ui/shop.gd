@@ -2,8 +2,9 @@
 ##
 ## Modeled on DialogueBox: full-window shop listing every item for sale
 ## (from GameData) with its price and the amount owned. Browse with
-## W/S/Up/Down, buy with E/Enter/Space/Z, close with Q/Escape. Purchases
-## debit gold via GameState.spend() and stack into the bag via add_item().
+## W/S/Up/Down or by hovering a row, buy with E/Enter/Space/Z or by
+## clicking a row, close with Q/Escape. Purchases debit gold via
+## GameState.spend() and stack into the bag via add_item().
 ##
 ## UI is "Black-style" per docs/STYLE.md §7: a flat slate panel with a crisp
 ## 2-px ink border, bright-fill text with a dark ink outline (the same
@@ -111,7 +112,7 @@ func _ready() -> void:
 	var hint := Label.new()
 	hint.position = Vector2(20, PANEL_SIZE.y - 44)
 	hint.size = Vector2(PANEL_SIZE.x - 40, 22)
-	hint.text = "W/S: browse    E: buy    Q: leave"
+	hint.text = "W/S or hover: browse    E or click: buy    Q: leave"
 	hint.add_theme_font_size_override("font_size", 15)
 	_apply_text_style(hint, C_CHALK, 3)
 	_panel.add_child(hint)
@@ -163,6 +164,7 @@ func close() -> void:
 		return
 	_open = false
 	_root.visible = false
+	_reset_cursor()
 	closed.emit()
 
 
@@ -213,6 +215,38 @@ func _buy() -> void:
 		_msg.text = "Bought " + name + "! (-" + str(price) + " g)"
 	_msg.visible = true
 	_refresh()
+
+
+## Mouse: hovering a row moves the selection there (same highlight as W/S).
+func _on_row_entered(index: int) -> void:
+	if not _open or index >= _rows.size():
+		return
+	if index != _index:
+		_index = index
+		_refresh()
+	_set_cursor_hand()
+
+
+func _on_row_exited() -> void:
+	_reset_cursor()
+
+
+## Mouse: left-click a row to buy it (same path as the E/Enter/Space/Z keys).
+func _on_row_input(event: InputEvent, index: int) -> void:
+	if not _open:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_index = index
+		_buy()
+		get_viewport().set_input_as_handled()
+
+
+func _set_cursor_hand() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+
+func _reset_cursor() -> void:
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
 ## Gold line + owned counts + selection highlight + can't-afford dimming.
@@ -268,6 +302,14 @@ func _make_row(_id: String, name: String, price: int) -> Dictionary:
 	var box := PanelContainer.new()
 	box.position = Vector2(ROW_X, ROW_Y + float(_rows.size()) * ROW_H)
 	box.size = Vector2(PANEL_SIZE.x - 2 * ROW_X, ROW_H - 12)
+	# Mouse support: this row is hover-selectable and click-to-buy. gui_input
+	# reaches the deepest control under the cursor and bubbles up to the row,
+	# so one handler here covers the whole row (icon, labels, gaps).
+	# `_rows.size()` is this row's index (begin() appends it after this call).
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.mouse_entered.connect(_on_row_entered.bind(_rows.size()))
+	box.mouse_exited.connect(_on_row_exited)
+	box.gui_input.connect(_on_row_input.bind(_rows.size()))
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = Color(0, 0, 0, 0)
 	bg.content_margin_left = 12

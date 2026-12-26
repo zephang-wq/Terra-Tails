@@ -1,8 +1,9 @@
 ## DialogueBox — Black-style bottom dialogue panel (CanvasLayer).
 ##
-## Shows lines one at a time; advance with E, Enter, Space, or Z.
-## Emits `closed` once the final line is dismissed. While open, the panel
-## swallows nothing — but the owning Main gates player input on `is_open()`.
+## Shows lines one at a time; advance with E, Enter, Space, Z, or a left
+## click anywhere on the panel. Emits `closed` once the final line is
+## dismissed. While open, the panel swallows nothing — but the owning Main
+## gates player input on `is_open()`.
 class_name DialogueBox
 extends CanvasLayer
 
@@ -12,6 +13,7 @@ const ADVANCE_KEYS := [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_Z]
 const PANEL_TEX := "res://assets/ui/panel.png"
 const CURSOR_TEX := "res://assets/ui/cursor.png"
 
+var _panel: Panel
 var _name: Label
 var _text: Label
 var _arrow: TextureRect
@@ -30,21 +32,25 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_root)
 
-	var panel := Panel.new()
-	panel.position = Vector2(80, 470)
-	panel.size = Vector2(1120, 220)
+	_panel = Panel.new()
+	_panel.position = Vector2(80, 470)
+	_panel.size = Vector2(1120, 220)
 	var style := StyleBoxTexture.new()
 	style.texture = load(PANEL_TEX)
 	# Godot 4.8: nine-slice borders live on the texture margins (border_* is gone).
 	style.set_texture_margin_all(3)
-	panel.add_theme_stylebox_override("panel", style)
-	_root.add_child(panel)
+	_panel.add_theme_stylebox_override("panel", style)
+	# A left click anywhere on the panel advances the dialogue. gui_input
+	# bubbles up from the labels to the panel, so one handler covers all of it.
+	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	_panel.gui_input.connect(_on_panel_input)
+	_root.add_child(_panel)
 
 	var vbox := VBoxContainer.new()
 	vbox.position = Vector2(18, 14)
 	vbox.size = Vector2(1084, 192)
 	vbox.add_theme_constant_override("separation", 6)
-	panel.add_child(vbox)
+	_panel.add_child(vbox)
 
 	_name = Label.new()
 	_name.add_theme_font_size_override("font_size", 20)
@@ -111,6 +117,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		# The key is ours while the panel is open: stop it propagating so
 		# Main's face+press interact can't retrigger in the same frame
 		# (closing on the last line must not immediately reopen dialogue).
+		get_viewport().set_input_as_handled()
+
+
+## Mouse: left-click the panel to advance (same path as the E/Enter/Space/Z keys).
+func _on_panel_input(event: InputEvent) -> void:
+	if not _open:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_advance()
 		get_viewport().set_input_as_handled()
 
 

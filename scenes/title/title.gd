@@ -2,8 +2,9 @@
 ##
 ## Bare Node + this script (same pattern as Main.tscn / main.gd): a
 ## full-viewport background image, a centered "Terra Tails" title, and a
-## gently blinking "Press E to Start" prompt. E (or Enter / Space) fades
-## through the W0 Transition helper and swaps to the main scene.
+## gently blinking "Press E or Click to Start" prompt. E (or Enter / Space)
+## or a left click fades through the W0 Transition helper and swaps to the
+## main scene.
 extends Node
 
 const MAIN_SCENE := "res://scenes/main/Main.tscn"
@@ -51,7 +52,7 @@ func _build_labels() -> void:
 	add_child(title)
 
 	_prompt = Label.new()
-	_prompt.text = "Press E to Start"
+	_prompt.text = "Press E or Click to Start"
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	# Top-anchored like the title. The band sits over the open water in the
@@ -84,6 +85,10 @@ func _input(event: InputEvent) -> void:
 		match event.keycode:
 			KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 				_start_game()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		# A left click anywhere on the title starts the game too (all title
+		# controls are MOUSE_FILTER_IGNORE, so this always reaches us).
+		_start_game()
 
 
 ## Start: fade to ink via the W0 Transition helper, then swap to the main
