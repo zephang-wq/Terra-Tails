@@ -518,6 +518,7 @@ func _build_gridhall() -> Dictionary:
 		"solid": [2, 3, 4, 5, 7],
 		"encounter": [6],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/gridhall.png",
 		"portals": [
 			{
 				"tile": [2, 12],
@@ -700,6 +701,7 @@ func _build_hollow() -> Dictionary:
 		"solid": [1, 2, 5, 6],
 		"encounter": [4],
 		"spawn": [4, 12],
+		"backdrop": "res://assets/battle/hollow.png",
 		"portals": [
 			{
 				"tile": [2, 12],

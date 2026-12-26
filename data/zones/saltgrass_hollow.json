@@ -1,4 +1,5 @@
 {
+	"backdrop": "res://assets/battle/hollow.png",
 	"encounter": [
 		4
 	],
