@@ -66,7 +66,7 @@ func _ready() -> void:
 		_show_dialogue("Mara", [
 			"Welcome to Portmery, traveler! I heard the harbor crew just gave you a Cinderpup.",
 			"The Seawall Route runs past the pier. Wild pals hide in the tall grass out there.",
-			"Step on a pal — or a person — to talk. Hold Shift to run.",
+			"Face a pal or a person and press E to talk. Hold Shift to run.",
 		])
 
 
@@ -102,6 +102,12 @@ func _enter_zone(zone_id: String, tile: Vector2i) -> void:
 	_player.setup(_zone)
 	_player.set_tile(tile)
 	_player.enabled = not _busy
+	# Clamp the overworld camera to this zone so the whole map stays in
+	# frame and fills the viewport (zoom already set on the player's camera).
+	_player.camera.limit_left = 0
+	_player.camera.limit_top = 0
+	_player.camera.limit_right = int(_zone.width * _zone.tile_size)
+	_player.camera.limit_bottom = int(_zone.height * _zone.tile_size)
 
 	Encounters.set_zone(zone_id)
 	GameState.player_zone = zone_id
@@ -177,7 +183,7 @@ func _zone_backdrop() -> String:
 
 
 # ---------------------------------------------------------------------------
-# Player stepping: portal -> NPC -> encounter
+# Player stepping: portal -> encounter (NPCs are face + press, not step-on)
 # ---------------------------------------------------------------------------
 
 func _on_player_stepped(t: Vector2i) -> void:
@@ -204,37 +210,69 @@ func _on_player_stepped(t: Vector2i) -> void:
 			_swap_zone(dest, dest_tile)
 		return
 
-	# 2) NPC (step on their tile to talk — or to shop, for action NPCs).
-	for npc in _zone.npcs:
-		if npc.tile == t:
-			if npc.action == "shop":
-				_open_shop(npc.speaker)
-			elif npc.action == "battle" and not npc.battle.get("team", []).is_empty():
-				var badge_id := str(npc.battle.get("badge", ""))
-				if badge_id != "" and GameState.has_badge(badge_id):
-					# Defeated leader: no re-fight, only a parting line.
-					_show_dialogue(
-						str(npc.speaker),
-						["%s: You wear the %s well. The road ahead is yours now." % [
-							str(npc.battle.get("name", str(npc.speaker))),
-							str(BADGE_NAMES.get(badge_id, badge_id)),
-						]]
-					)
-				else:
-					_start_trainer_battle(
-						str(npc.battle.get("name", npc.speaker)),
-						npc.battle.get("team", []),
-						badge_id
-					)
-			else:
-				_show_dialogue(npc.speaker, npc.lines)
-			return
-
-	# 3) Wild encounter (tall grass only).
+	# 2) Wild encounter (tall grass only). NPCs are no longer stepped on:
+	# you face them and press — see _unhandled_input / _interact_npc.
 	if _zone.is_encounter_tile(t.x, t.y) and Encounters.on_step():
 		var entry := Encounters.roll_encounter(GameState.player_zone, _rng)
 		if not entry.is_empty():
 			_start_battle(str(entry.get("species_id", "")), int(entry.get("level", 3)))
+
+
+# ---------------------------------------------------------------------------
+# Interact (face + press)
+# ---------------------------------------------------------------------------
+
+## FireRed-style interaction: stand next to an NPC, face them, press a key.
+## Portals and wild encounters remain step-on.
+const INTERACT_KEYS := [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_Z]
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if k.keycode not in INTERACT_KEYS:
+		return
+	# While dialogue, shop or battle is up, that system owns the key. The
+	# guard also covers the dispatch order where this handler runs before
+	# the panel has finished closing (the panels additionally call
+	# set_input_as_handled(), so the event never reaches this code path
+	# from their side).
+	if _busy or _dialogue.is_open() or _shop.is_open():
+		return
+	if _zone == null or _player == null:
+		return
+	var target := _player.tile() + _player.facing
+	for npc in _zone.npcs:
+		if npc.tile == target:
+			_interact_npc(npc)
+			return
+
+
+## Dispatch to the NPC currently faced: talk, shop or battle — the same
+## logic the old step-on flow used.
+func _interact_npc(npc: Npc) -> void:
+	if npc.action == "shop":
+		_open_shop(npc.speaker)
+	elif npc.action == "battle" and not npc.battle.get("team", []).is_empty():
+		var badge_id := str(npc.battle.get("badge", ""))
+		if badge_id != "" and GameState.has_badge(badge_id):
+			# Defeated leader: no re-fight, only a parting line.
+			_show_dialogue(
+				str(npc.speaker),
+				["%s: You wear the %s well. The road ahead is yours now." % [
+					str(npc.battle.get("name", str(npc.speaker))),
+					str(BADGE_NAMES.get(badge_id, badge_id)),
+				]]
+			)
+		else:
+			_start_trainer_battle(
+				str(npc.battle.get("name", npc.speaker)),
+				npc.battle.get("team", []),
+				badge_id
+			)
+	else:
+		_show_dialogue(npc.speaker, npc.lines)
 
 
 # ---------------------------------------------------------------------------
@@ -398,7 +436,7 @@ func _build_hud() -> void:
 
 	var hint := Label.new()
 	hint.position = Vector2(24, 48)
-	hint.text = "WASD/Arrows: move    Shift: run    Step on people/pals to talk"
+	hint.text = "WASD/Arrows: move    Shift: run    Face a person or pal, press E to talk"
 	hint.add_theme_font_size_override("font_size", 15)
 	hint.add_theme_color_override("font_color", Color(0.75, 0.8, 0.9, 0.9))
 	root.add_child(hint)

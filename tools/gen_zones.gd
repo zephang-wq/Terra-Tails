@@ -2,7 +2,7 @@
 ##
 ## Builds the tile grids for the M-2 vertical-slice world:
 ##   Portmery (town hub)
-##   Seawall Route (beach with tall-grass encounters)
+##   Seawall Route (beach with deep-sand encounters)
 ##   Crestgate Quarry (Rock gym — Garrick)
 ##   Brinemouth Docks (Water gym — Nessa)
 ##   Gridhall (Electric gym — Maren)
@@ -22,12 +22,12 @@
 ## Tile ids match the 8x2 sheets produced by tools/gen_tiles.gd:
 ##   portmery:  0 plaza, 1 grass (anim), 2 sand (anim), 3 sea (anim), 4 pier,
 ##              5 path, 6 building floor, 7 hedge; row 1 (8-15) = anim frames / filler
-##   seawall:   0 sand, 1 tall grass (encounter), 2 sea, 3 seawall block,
+##   seawall:   0 sand, 1 deep sand (encounter), 2 sea, 3 seawall block,
 ##              4 dune, 5 rock, 6 house wall, 7 driftwood
 ##   quarry:    0 grit, 1 path, 2 rock wall, 3 blast dune, 4 blast pit,
 ##              5 timber beam, 6 weeds (encounter), 7 supply crates
 ##   docks:     0 sand, 1 sea, 2 pier plank, 3 driftwood crate,
-##              4 seawall block, 5 dune, 6 moored boat, 7 reeds (encounter)
+##              4 seawall block, 5 dune, 6 moored boat, 7 deep sand (encounter)
 ##   gridhall:  0 concrete, 1 iron panel, 2 steel wall, 3 live conduit,
 ##              4 power pylon, 5 hazard stripe, 6 weeds (encounter), 7 crates
 ##   marsh:     0 mud, 1 tall grass (encounter), 2 pine wall, 3 silt bank,
@@ -107,25 +107,77 @@ func _build_portmery() -> Dictionary:
 	_rect(g, 14, 4, 19, 6, 6)
 	_rect(g, 24, 4, 29, 6, 6)
 
-	# Central plaza.
-	_rect(g, 9, 9, 22, 15, 0)
+	# Central plaza — natural meadow grass (id 1), the same calm ground as the
+	# rest of the town, replacing the old busy cobblestone.
+	_rect(g, 9, 9, 22, 15, 1)
 
-	# Path corridors: from the plaza up past the buildings, and down to the beach.
-	_rect(g, 15, 7, 16, 9, 5)
-	_rect(g, 15, 15, 16, 18, 5)
-
-	# Beach (sand) down to the waterline.
-	_rect(g, 1, 15, 19, 23, 2)
-
-	# Sea on the lower right.
+	# Terrain first, so the roads painted below stay on top of the sand:
+	# beach (sand) filling the lower town, up to the waterline.
+	_rect(g, 1, 15, W - 2, H - 1, 2)
+	# Sea in the lower-right; the waterline runs up the right edge.
 	_rect(g, 20, 18, W - 2, H - 1, 3)
 
-	# Pier planks reaching into the sea.
-	_rect(g, 10, 16, 11, 21, 4)
+	# Connected road network (all id 5 path), drawn last so it reads on top of
+	# grass and sand: a main road in front of the three houses, a left road down
+	# to the Seawall portal, and the middle road through the plaza to the pier —
+	# so every house door and the exit share one route.
+	_rect(g, 2, 7, 29, 8, 5)    # main road (horizontal) in front of the houses
+	_rect(g, 2, 7, 3, 22, 5)   # left road down to the portal [2,22]
+	_rect(g, 15, 7, 16, 9, 5)  # middle road: main road -> plaza
+	_rect(g, 15, 15, 16, 18, 5) # middle road: plaza -> beach/pier
+
+	# Pier reaching from the beach out into the sea. Wooden deck on top, with
+	# the sea-facing south face (id 12) and east face (id 13) as the pier rim,
+	# so it reads as a raised wooden pier, not flat planks.
+	_rect(g, 15, 19, 23, 19, 4)   # deck (top row)
+	_cell(g, 24, 19, 13)          # east face (right edge)
+	_rect(g, 15, 20, 24, 20, 12)  # south face (bottom edge, incl. corner)
+	# Dock end: the sand tile at [19,18] sits right at the waterline next to
+	# the deck — it should read as wood (the pier reaching the sea), not beach.
+	_cell(g, 19, 18, 4)           # deck tile at the dock end (overwrites sand)
 
 	return {
 		"id": "portmery",
 		"name": "Portmery",
+		"props": [
+			# Three buildings on the solid building floors (base row 6). The 96px
+			# sprites overhang the 6-wide floors by ~1 tile each side — the eaves
+			# read as overhang, and _build_props marks the base span solid.
+			{"sprite": "res://assets/tiles/props/house.png", "tile": [5, 6], "center": true},
+			{"sprite": "res://assets/tiles/props/shop.png", "tile": [16, 6], "center": true},
+			{"sprite": "res://assets/tiles/props/cottage.png", "tile": [26, 6], "center": true},
+			# Hedge trees in the gaps between the (now taller) house roofs, so
+			# canopies don't overlap the gables; base on the solid hedge row.
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [10, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [22, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 12], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 20], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 12], "center": true, "solid_w": 1},
+			# Beach props at the water's edge: a barrel and a crate of supplies
+			# left on the sand below the pier, spread apart (5 cols) so they
+			# read as two separate bits of driftwood cargo. Row 21-22, cols
+			# 1-19 are the sand strip before the sea at col 20.
+			{"sprite": "res://assets/tiles/props/barrel.png", "tile": [14, 21]},
+			{"sprite": "res://assets/tiles/props/crate.png", "tile": [19, 22]},
+			# FireRed-style red flower clusters on the grass (id 1). 24px-wide
+			# sprites, bottom-anchored and centered on their tile (4px overhang
+			# each side reads as a leafy tuft). solid_w: 1 marks only the anchor
+			# tile solid (same as the trees) — the overhang stays walkable. All
+			# positions verified grass (id 1), clear of buildings/NPCs/spawn/portal,
+			# and no two within Chebyshev distance 2.
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [7, 2],  "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [25, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [10, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [21, 5], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [11, 10], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [19, 11], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [16, 10], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [10, 13], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [20, 14], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/flower.png", "tile": [26, 13], "center": true, "solid_w": 1},
+		],
 		"tileset": "res://assets/tiles/portmery.png",
 		"width": W,
 		"height": H,
@@ -147,26 +199,26 @@ func _build_portmery() -> Dictionary:
 			{
 				"speaker": "Mara",
 				"sprite": "res://assets/chars/npc_mara.png",
-				"tile": [13, 7],
+				"tile": [5, 8],
 				"dialogue": [
 					"Hi! Welcome to Portmery. The harbor's quiet today.",
-					"Take the path west to Seawall Route — the tall grass there is full of wild creatures.",
+					"Take the path west to Seawall Route — the deep sand there is full of wild creatures.",
 				],
 			},
 			{
 				"speaker": "Pell",
 				"sprite": "res://assets/chars/npc_pell.png",
-				"tile": [20, 7],
+				"tile": [16, 8],
 				"action": "shop",
 				"dialogue": [
 					"I trade odd bits by the pier. Tidepool shells, mostly.",
-					"If you see a Tidepinch foraging in the seawall grass, don't spook it. It's worth a whole crate of shells.",
+					"If you see a Tidepinch foraging in the deep sand by the seawall, don't spook it. It's worth a whole crate of shells.",
 				],
 			},
 			{
 				"speaker": "Tess",
 				"sprite": "res://assets/chars/npc_tess.png",
-				"tile": [9, 12],
+				"tile": [26, 8],
 				"dialogue": [
 					"I'm Tess! I train with a Cinderpup — you should ask Mara about hers.",
 					"Psst — holding Shift makes you run super fast. Try it on the beach!",
@@ -179,7 +231,7 @@ func _build_portmery() -> Dictionary:
 # ---------------------------------------------------------------------------
 # Seawall Route — beach under the sea wall (32 x 24)
 #   - seawall + dune strip at the top, kiosk on the wall line
-#   - sand with scattered tall-grass patches (encounter tiles)
+#   - sand with scattered deep-sand patches (encounter tiles)
 #   - sea on the right, rocks + driftwood as obstacles
 #   - portal bottom-left -> Portmery
 # ---------------------------------------------------------------------------
@@ -197,7 +249,7 @@ func _build_seawall() -> Dictionary:
 	# Sea on the right.
 	_rect(g, 26, 3, W - 1, 21, 2)
 
-	# Tall-grass patches (encounter tiles).
+	# Deep-sand patches (encounter tiles).
 	_rect(g, 4, 5, 7, 7, 1)
 	_rect(g, 10, 10, 14, 12, 1)
 	_rect(g, 18, 16, 22, 18, 1)
@@ -244,8 +296,8 @@ func _build_seawall() -> Dictionary:
 				"sprite": "res://assets/chars/npc_mara.png",
 				"tile": [10, 4],
 				"dialogue": [
-					"I watch the tideline here all day. Don't worry — the grassy patches are the only spots creatures hide.",
-					"Step into the tall grass and you'll meet one. If you lose, you'll wake up back in Portmery with your creatures healed.",
+					"I watch the tideline here all day. Don't worry — the deep sand is the only spot creatures hide.",
+					"Step into the deep sand and you'll meet one. If you lose, you'll wake up back in Portmery with your creatures healed.",
 				],
 			},
 		],
@@ -319,7 +371,7 @@ func _build_quarry() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "seawall_route",
-				"dest_tile": [4, 23],
+				"dest_tile": [22, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -355,7 +407,7 @@ func _build_quarry() -> Dictionary:
 # ---------------------------------------------------------------------------
 # Brinemouth Docks — Water gym, Nessa (32 x 24)
 #   - seawall-block border, sea on the right, piers reaching out
-#   - driftwood crates, moored boats, dune terrain, reeds (encounter)
+#   - driftwood crates, moored boats, dune terrain, deep sand (encounter)
 #   - back portal -> Quarry, forward -> Gridhall
 # ---------------------------------------------------------------------------
 
@@ -372,10 +424,15 @@ func _build_docks() -> Dictionary:
 	# Sea (solid) on the right, leaving col 30 open for the forward portal.
 	_rect(g, 24, 3, 29, 20, 1)
 
-	# Pier planks (walkable) reaching into the sea.
-	_rect(g, 18, 8, 25, 9, 2)
-	_rect(g, 20, 14, 26, 15, 2)
-	_rect(g, 22, 5, 25, 6, 2)
+	# Pier planks (walkable) reaching into the sea; the sea-facing right rim
+	# of each segment is painted as the pier's vertical edge (id 8), so the
+	# piers read as wooden structures, not flat metal.
+	_rect(g, 18, 8, 24, 9, 2)
+	_rect(g, 20, 14, 25, 15, 2)
+	_rect(g, 22, 5, 24, 6, 2)
+	_rect(g, 25, 8, 25, 9, 8)    # east face, segment 1
+	_rect(g, 26, 14, 26, 15, 8)  # east face, segment 2
+	_rect(g, 25, 5, 25, 6, 8)    # east face, segment 3
 
 	# Dune terrain (walkable).
 	_rect(g, 3, 4, 6, 5, 5)
@@ -406,6 +463,15 @@ func _build_docks() -> Dictionary:
 	return {
 		"id": "brinemouth_docks",
 		"name": "Brinemouth Docks",
+		"props": [
+			# Pier props: a crate or barrel on each pier segment (goods staged
+			# along the dock), plus a crate on the open sand east of the gym
+			# clearing. _build_props marks their base tiles solid.
+			{"sprite": "res://assets/tiles/props/crate.png", "tile": [23, 9]},
+			{"sprite": "res://assets/tiles/props/barrel.png", "tile": [23, 5]},
+			{"sprite": "res://assets/tiles/props/barrel.png", "tile": [24, 14]},
+			{"sprite": "res://assets/tiles/props/crate.png", "tile": [17, 11]},
+		],
 		"tileset": "res://assets/tiles/docks.png",
 		"width": W,
 		"height": H,
@@ -419,7 +485,7 @@ func _build_docks() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "crestgate_quarry",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -523,7 +589,7 @@ func _build_gridhall() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "brinemouth_docks",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -602,9 +668,81 @@ func _build_marsh() -> Dictionary:
 	_rect(g, 22, 18, 25, 20, 1)
 	_rect(g, 4, 18, 6, 20, 1)
 
+	# Foreground vegetation — row 1 of the marsh atlas (ids 8-15). Decorative
+	# only: drawn above the player (z=10) and NOT part of `grid`, so it never
+	# affects walkability, encounters or portals. Blank cells are the fully
+	# transparent tile 8 (never -1, which the fit-sheet test rejects).
+	#   9 tree, 10 bush, 11 reed cluster, 12 shrub, 13 rock, 14 driftwood,
+	#   15 flower.
+	var fg := _blank(W, H, 8) # transparent "no decoration"
+	# Corner trees frame the wetland.
+	_cell(fg, 2, 2, 9)
+	_cell(fg, 29, 2, 9)
+	_cell(fg, 2, 21, 9)
+	_cell(fg, 29, 21, 9)
+	# Edge bushes.
+	_cell(fg, 3, 6, 10)
+	_cell(fg, 28, 6, 10)
+	_cell(fg, 3, 18, 10)
+	_cell(fg, 28, 18, 10)
+	# Reed clusters hugging the pools and open water.
+	_cell(fg, 7, 6, 11)
+	_cell(fg, 9, 8, 11)
+	_cell(fg, 19, 8, 11)
+	_cell(fg, 21, 10, 11)
+	_cell(fg, 11, 17, 11)
+	_cell(fg, 13, 19, 11)
+	# Shrub / grass tufts scattered across the mud.
+	_cell(fg, 5, 11, 12)
+	_cell(fg, 10, 13, 12)
+	_cell(fg, 15, 7, 12)
+	_cell(fg, 22, 15, 12)
+	_cell(fg, 26, 13, 12)
+	_cell(fg, 6, 20, 12)
+	_cell(fg, 12, 21, 12)
+	_cell(fg, 18, 20, 12)
+	_cell(fg, 24, 21, 12)
+	# Decorative rocks (distinct from the solid base rocks).
+	_cell(fg, 11, 3, 13)
+	_cell(fg, 20, 18, 13)
+	_cell(fg, 8, 18, 13)
+	# Fallen driftwood.
+	_cell(fg, 13, 2, 14)
+	_cell(fg, 22, 2, 14)
+	_cell(fg, 5, 15, 14)
+	_cell(fg, 26, 15, 14)
+	# Flower beds brighten the clearing.
+	_cell(fg, 9, 5, 15)
+	_cell(fg, 14, 10, 15)
+	_cell(fg, 19, 6, 15)
+	_cell(fg, 25, 7, 15)
+	_cell(fg, 7, 14, 15)
+	_cell(fg, 12, 8, 15)
+	_cell(fg, 16, 19, 15)
+	_cell(fg, 21, 11, 15)
+
 	return {
 		"id": "saltgrass_marsh",
 		"name": "Saltgrass Marsh",
+		"props": [
+			# Pine-wall border trees (base on the solid pine-wall id 2). Kept off
+			# the existing foreground corner trees [2,2]/[29,2]/[2,21]/[29,21]
+			# and the portal tiles [2,12]/[30,12].
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [5, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [9, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [13, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [17, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [21, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [25, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 8], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 16], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 20], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 8], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 16], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 20], "center": true, "solid_w": 1},
+		],
 		"tileset": "res://assets/tiles/marsh.png",
 		"width": W,
 		"height": H,
@@ -612,13 +750,14 @@ func _build_marsh() -> Dictionary:
 		"grid": g,
 		"solid": [2, 4, 7],
 		"encounter": [1],
+		"foreground": fg,
 		"spawn": [4, 12],
 		"backdrop": "res://assets/battle/marsh.png",
 		"portals": [
 			{
 				"tile": [2, 12],
 				"dest_zone": "gridhall",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -693,6 +832,26 @@ func _build_hollow() -> Dictionary:
 	return {
 		"id": "saltgrass_hollow",
 		"name": "Saltgrass Hollow",
+		"props": [
+			# Forest wall framing the Hollow (base on the solid pine-wall id 1).
+			# Kept off the portal tiles [2,12]/[30,12] and the gym clearing.
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [1, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [5, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [9, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [13, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [17, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [21, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [25, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [29, 2], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 8], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 16], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [0, 20], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 4], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 8], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 16], "center": true, "solid_w": 1},
+			{"sprite": "res://assets/tiles/props/tree.png", "tile": [31, 20], "center": true, "solid_w": 1},
+		],
 		"tileset": "res://assets/tiles/hollow.png",
 		"width": W,
 		"height": H,
@@ -706,7 +865,7 @@ func _build_hollow() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "saltgrass_marsh",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -794,7 +953,7 @@ func _build_verdmere_grove() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "saltgrass_hollow",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -886,7 +1045,7 @@ func _build_brawlgate_den() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "verdmere_grove",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -978,7 +1137,7 @@ func _build_lucid_spire() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "brawlgate_den",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -1070,7 +1229,7 @@ func _build_wyrmkeep_peak() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "lucid_spire",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -1161,7 +1320,7 @@ func _build_tidewright_sanctum() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "wyrmkeep_peak",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 			{
 				"tile": [30, 12],
@@ -1251,7 +1410,7 @@ func _build_champion_hall() -> Dictionary:
 			{
 				"tile": [2, 12],
 				"dest_zone": "tidewright_sanctum",
-				"dest_tile": [4, 12],
+				"dest_tile": [28, 12],
 			},
 		],
 		"npcs": [

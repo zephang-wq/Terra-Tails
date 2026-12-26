@@ -860,7 +860,7 @@
 	"portals": [
 		{
 			"dest_tile": [
-				4,
+				28,
 				12
 			],
 			"dest_zone": "saltgrass_hollow",

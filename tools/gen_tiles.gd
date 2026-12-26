@@ -10,7 +10,7 @@
 ##   res://assets/tiles/gridhall.png   Gridhall biome sheet
 ##   res://assets/tiles/marsh.png      Saltgrass Marsh biome sheet
 ##   res://assets/tiles/hollow.png     Saltgrass Hollow biome sheet
-##   res://assets/chars/player.png     4x2 grid of 16x16 frames, 8 directions
+##   res://assets/chars/player.png     4x2 grid of 16x32 frames, 8 directions
 ##   res://assets/chars/npc_*.png      ditto (mara, pell, tess,
 ##                                     garrick, nessa, maren, vell)
 ##   res://assets/chars/npc_bramble.png ditto (Verdmere grass leader)
@@ -92,23 +92,27 @@ func _initialize() -> void:
 		[OUT + "gridhall.png", _make_gridhall()],
 		[OUT + "marsh.png", _make_marsh()],
 		[OUT + "hollow.png", _make_hollow()],
-		[CHAR_OUT + "player.png", _make_char(TIDE, SLATE)],
-		[CHAR_OUT + "npc_mara.png", _make_char(RUST, SLATE)],
-		[CHAR_OUT + "npc_pell.png", _make_char(GHOST, SNOW)],
-		[CHAR_OUT + "npc_tess.png", _make_char(SPARK, SLATE)],
-		[CHAR_OUT + "npc_garrick.png", _make_char(RUST, DUNE)],
-		[CHAR_OUT + "npc_nessa.png", _make_char(ABYSS, TIDE)],
-		[CHAR_OUT + "npc_maren.png", _make_char(IRON, SPARK)],
-		[CHAR_OUT + "npc_vell.png", _make_char(GHOST, CHALK)],
-		[CHAR_OUT + "npc_bramble.png", _make_char(MEADOW, PINE)],
-		[CHAR_OUT + "npc_doran.png", _make_char(RUST, IRON)],
-		[CHAR_OUT + "npc_oria.png", _make_char(GHOST, MIST)],
-		[CHAR_OUT + "npc_veyra.png", _make_char(STEEL, IRON)],
+		# _make_char(shirt, hair, pants, hat_color, hat_on) -- each character
+		# gets a distinct outfit (shirt / hair / pants / optional cap) so the
+		# rival, gym leaders and champion read differently at a glance.
+		[CHAR_OUT + "player.png", _make_char(TIDE, SLATE, PINE, CHALK, true)],
+		[CHAR_OUT + "npc_mara.png", _make_char(FIRE, SNOW, SLATE, INK, false)],
+		[CHAR_OUT + "npc_pell.png", _make_char(SNOW, CHALK, STEEL, INK, false)],
+		[CHAR_OUT + "npc_tess.png", _make_char(SPARK, RUST, SLATE, INK, false)],
+		[CHAR_OUT + "npc_garrick.png", _make_char(DUNE, GHOST, STEEL, CONCRETE, true)],
+		[CHAR_OUT + "npc_nessa.png", _make_char(TIDE, SNOW, ABYSS, INK, false)],
+		[CHAR_OUT + "npc_maren.png", _make_char(MEADOW, CHALK, PINE, SNOW, true)],
+		[CHAR_OUT + "npc_vell.png", _make_char(GHOST, SNOW, SLATE, INK, false)],
+		[CHAR_OUT + "npc_bramble.png", _make_char(MOSS, RUST, DUNE, INK, false)],
+		[CHAR_OUT + "npc_doran.png", _make_char(IRON, GHOST, SLATE, RUST, true)],
+		[CHAR_OUT + "npc_oria.png", _make_char(FOAM, SNOW, TIDE, INK, false)],
+		[CHAR_OUT + "npc_veyra.png", _make_char(STEEL, CHALK, ABYSS, GHOST, true)],
 	]:
 		var path: String = f[0]
 		var img: Image = f[1]
 		var expected_w := COLS * T if path.begins_with(OUT) else 4 * T
-		var expected_h := ROWS * T if path.begins_with(OUT) else 2 * T
+		# Characters are 4 columns x 2 rows of 16x32 frames -> 64x64 sheet.
+		var expected_h := ROWS * T if path.begins_with(OUT) else 4 * T
 		if img.get_width() != expected_w or img.get_height() != expected_h:
 			push_error("gen_tiles: %s is %dx%d, expected %dx%d" % [path, img.get_width(), img.get_height(), expected_w, expected_h])
 			ok = false
@@ -129,11 +133,12 @@ func _initialize() -> void:
 
 # ---------- tile sheets ----------
 
-## Portmery atlas: row 0 = 0 plaza, 1 grass, 2 sand, 3 sea, 4 pier, 5 path,
-## 6 building floor, 7 hedge; row 1 (ids 8-15) = frame-2 variants of 0-3
-## (8 is an identical copy of 0) plus exact copies of 4-7.
-## The grids below are dumped 1:1 from the shipped W1 asset (commit 3fc5777),
-## so regeneration reproduces it byte-for-byte.
+## Portmery atlas: row 0 = 0 plaza, 1 grass, 2 sand, 3 sea, 4 pier deck,
+## 5 path, 6 building floor, 7 hedge; row 1 = 8 frame-2 of 0 (copy),
+## 9-11 frame-2 of 1-3, 12 pier deck edge (south face), 13 pier deck edge
+## (east face), 14-15 copies of 6-7.
+## Most grids are dumped 1:1 from the shipped W1 asset (commit 3fc5777); the
+## sea tiles (3 + frame-2 11) were re-touched to add a dark top rim + ripples.
 func _make_portmery() -> Image:
 	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
 	_place(img, 0, _grid([
@@ -191,22 +196,22 @@ func _make_portmery() -> Image:
 		"nnnnnnnnnnndnndn",
 	]))
 	_place(img, 3, _grid([
+		"AAAAAAAAAAAAAAAA",
+		"AAAlllllllllllAA",
+		"tttttttttttttttt",
+		"tttttttttffffttt",
+		"tttttttttttttttt",
+		"ttlllllllllllltt",
 		"tttttttttttttttt",
 		"tttttttttttttttt",
-		"tffffttttttttttt",
-		"ttttttttttttfttt",
-		"lllllltttttttttt",
-		"ttttttttllllllll",
+		"ttttfffftttttttt",
+		"tttttttttttttttt",
+		"ttlllllllllllltt",
 		"tttttttttttttttt",
 		"tttttttttttttttt",
 		"ttttttttttfffftt",
-		"ttfttttttttttttt",
 		"tttttttttttttttt",
-		"tlllllllllllltAt",
-		"tttttllllllllllA",
-		"ttttttttttttffft",
-		"tttttffftttAtAAt",
-		"ttttttttttAtAttt",
+		"tttttttttttttttt",
 	]))
 	_place(img, 4, _grid([
 		"dddRnnnRdddRnnnn",
@@ -337,59 +342,25 @@ func _make_portmery() -> Image:
 		"nnnnnnnnnnnndnnn",
 	]))
 	_place(img, 11, _grid([
+		"AAAAAAAAAAAAAAAA",
+		"AAAlllllllllllAA",
 		"tttttttttttttttt",
 		"tttffffttttttttt",
 		"tttttttttttttttt",
-		"ttlllllllltttttt",
-		"tttttttttttttftt",
-		"ttttttttfffftttt",
-		"lllllllllllttttt",
+		"ttlllllllllllltt",
 		"tttttttttttttttt",
-		"tttttftttttttttt",
-		"tttttttttttfffft",
-		"ttttllllllllllll",
-		"tttttttttttttttA",
-		"ttfffttttttttttt",
-		"llllllllltttttAA",
-		"ttttttttttAtAttt",
-		"tttttttttttAtAAt",
+		"tttttttttttttttt",
+		"ttttttttfffftttt",
+		"tttttttttttttttt",
+		"ttttttttlllllltt",
+		"tttttttttttttttt",
+		"tttttttttttttttt",
+		"ttfffftttttttttt",
+		"tttttttttttttttt",
+		"ttttttttlllllltt",
 	]))
-	_place(img, 12, _grid([
-		"dddRnnnRdddRnnnn",
-		"dddRnnnRdddRnnnn",
-		"dndRnnnRdndRnnnn",
-		"dddRnhnRdddRnnnn",
-		"dddRnnnRdddRndnn",
-		"dndRnnnRdndRnnnn",
-		"dddRnnnRdddRnnnn",
-		"dddRndnRdddRnhnn",
-		"dddRnhnRdddRnndn",
-		"dndRnnnRdndRnnnn",
-		"dddRnnnRdddRnnnn",
-		"dddRnnnRdddRnhnn",
-		"dddRnhnRdddRnndn",
-		"dndRnndRdndRnnnn",
-		"dddRnnnRddddnnnn",
-		"dddRnnnRdddRnnnn",
-	]))
-	_place(img, 13, _grid([
-		"dddddddddddddddd",
-		"ddddndddddddddnd",
-		"dnddddcdddnddddd",
-		"dddddddndddddddd",
-		"dddhddhdddddnddc",
-		"dcdddddddddhdddd",
-		"ddnddddddnddddhd",
-		"dddddndddddddndd",
-		"ddddddddhddndddd",
-		"ddddcddddddddhdd",
-		"dnddddddddndcddd",
-		"ddcdddnddddddddh",
-		"dddddhdcddddddnd",
-		"dddndddddhdddddd",
-		"ddhdddddndcdnddd",
-		"dddddddddddddddd",
-	]))
+	_place(img, 12, _tile_pier_edge_bottom())
+	_place(img, 13, _tile_pier_edge_right())
 	_place(img, 14, _grid([
 		"kkkskkkskkkskkks",
 		"kwwswkkskkwskkks",
@@ -429,12 +400,12 @@ func _make_portmery() -> Image:
 	return img
 
 
-## Seawall atlas: 0 sand, 1 tall grass, 2 sea, 3 seawall block, 4 dune,
-## 5 rock, 6 house wall, 7 driftwood.
+## Seawall atlas: 0 sand, 1 deep sand (encounter), 2 sea, 3 seawall block,
+## 4 dune, 5 rock, 6 house wall, 7 driftwood.
 func _make_seawall() -> Image:
 	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
 	_place(img, 0, _tile_sand())
-	_place(img, 1, _tile_tall_grass())
+	_place(img, 1, _tile_deep_sand())
 	_place(img, 2, _tile_sea())
 	_place(img, 3, _tile_seawall())
 	_place(img, 4, _tile_dune())
@@ -460,7 +431,7 @@ func _make_quarry() -> Image:
 
 
 ## Brinemouth Docks atlas: 0 sand, 1 sea, 2 pier plank, 3 driftwood crate,
-## 4 seawall block, 5 dune, 6 moored boat, 7 reeds.
+## 4 seawall block, 5 dune, 6 moored boat, 7 deep sand (encounter), 8 pier deck edge.
 func _make_docks() -> Image:
 	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
 	_place(img, 0, _tile_sand())
@@ -470,7 +441,8 @@ func _make_docks() -> Image:
 	_place(img, 4, _tile_seawall())
 	_place(img, 5, _tile_dune())
 	_place(img, 6, _tile_boat())
-	_place(img, 7, _tile_tall_grass())
+	_place(img, 7, _tile_deep_sand())
+	_place(img, 8, _tile_pier_edge_right())
 	return img
 
 
@@ -489,8 +461,14 @@ func _make_gridhall() -> Image:
 	return img
 
 
-## Saltgrass Marsh atlas: 0 mud, 1 tall grass, 2 pine wall, 3 silt bank,
-## 4 pool, 5 reeds, 6 driftwood, 7 rock.
+## Saltgrass Marsh atlas:
+##   row 0 (base grid): 0 mud, 1 tall grass, 2 pine wall, 3 silt bank,
+##   4 pool, 5 reeds, 6 driftwood, 7 rock.
+##   row 1 (foreground): 8 empty, 9 tree, 10 bush, 11 reeds, 12 shrub,
+##   13 rock, 14 driftwood, 15 flower.
+## The foreground row is decoration only (drawn above the player); blank
+## foreground cells use the fully transparent tile 8 (never -1, which the
+## fit-sheet test rejects).
 func _make_marsh() -> Image:
 	var img := Image.create(COLS * T, ROWS * T, false, Image.FORMAT_RGBA8)
 	_place(img, 0, _tile_mud())
@@ -501,6 +479,14 @@ func _make_marsh() -> Image:
 	_place(img, 5, _tile_reed())
 	_place(img, 6, _tile_driftwood())
 	_place(img, 7, _tile_rock())
+	_place(img, 8, _veg_empty())
+	_place(img, 9, _veg_tree())
+	_place(img, 10, _veg_bush())
+	_place(img, 11, _veg_reeds())
+	_place(img, 12, _veg_shrub())
+	_place(img, 13, _veg_rock())
+	_place(img, 14, _veg_driftwood())
+	_place(img, 15, _veg_flower())
 	return img
 
 
@@ -527,17 +513,26 @@ func _place(sheet: Image, index: int, tile: Image) -> void:
 			sheet.set_pixel(ox + x, oy + y, tile.get_pixel(x, y))
 
 
+## Tan, log-segmented trail (FireRed dirt-path look): darker top/bottom lips,
+## a light lit top, vertical seam joints, plus a little grit.
 func _tile_path() -> Image:
-	var img := _fill(CONCRETE)
+	var img := _fill(SAND)
 	for x in T:
-		img.set_pixel(x, 4, CHALK)
-		img.set_pixel(x, 11, CHALK)
+		img.set_pixel(x, 0, DUNE)
+		img.set_pixel(x, 1, DUNE)
+		img.set_pixel(x, 5, SHELL)
+		img.set_pixel(x, 6, SHELL)
+		img.set_pixel(x, 14, DUNE)
+		img.set_pixel(x, 15, DUNE)
+	for y in T:
+		for x in [2, 7, 12, 15]:
+			img.set_pixel(x, y, DUNE)
 	for y in T:
 		for x in T:
-			if _hash(x, y, 2) % 11 == 0:
-				img.set_pixel(x, y, MIST)
-			elif _hash(x, y, 3) % 17 == 0:
+			if _hash(x, y, 2) % 13 == 0:
 				img.set_pixel(x, y, DUNE)
+			elif _hash(x, y, 3) % 23 == 0:
+				img.set_pixel(x, y, SHELL)
 	return img
 
 
@@ -550,6 +545,26 @@ func _tile_sand() -> Image:
 				img.set_pixel(x, y, SHELL)
 			elif h % 13 == 0:
 				img.set_pixel(x, y, DUNE)
+	return img
+
+
+## Deep sand: a darker, wind-carved patch used as the encounter tile in
+## sandy biomes (seawall, docks). DUNE base with a lit top edge, SAND and
+## SHELL drift, and a few dark INK pebble/shadow specks — light from top-left.
+func _tile_deep_sand() -> Image:
+	var img := _fill(DUNE)
+	for x in T:
+		img.set_pixel(x, 0, SAND)
+		img.set_pixel(x, 1, SAND)
+	for y in T:
+		for x in T:
+			var h := _hash(x, y, 13)
+			if h % 7 == 0:
+				img.set_pixel(x, y, SAND)
+			elif h % 11 == 0:
+				img.set_pixel(x, y, SHELL)
+			elif h % 23 == 0:
+				img.set_pixel(x, y, INK)
 	return img
 
 
@@ -590,15 +605,107 @@ func _tile_house_wall() -> Image:
 	return img
 
 
+## Pier deck: horizontal wooden planks — DUNE/SAND base with RUST seams
+## and grain, per-plank tone variation, nails, top-left light.
 func _tile_pier() -> Image:
-	var img := _fill(IRON)
-	for y in T:
-		for x in [3, 7, 11, 15]:
-			img.set_pixel(x, y, STEEL)
-	for y in T:
+	var img := _fill(DUNE)
+	for plank in 4:
+		var top := plank * 4
+		var body: Color = [DUNE, SAND, DUNE, SAND][plank]
+		for y in range(top + 1, top + 4):
+			for x in T:
+				img.set_pixel(x, y, body)
+		# seam shadow above the plank
 		for x in T:
-			if _hash(x, y, 9) % 23 == 0:
-				img.set_pixel(x, y, ALLOY)
+			img.set_pixel(x, top, RUST)
+		# lit lip on the left (light from top-left)
+		img.set_pixel(0, top + 1, SHELL)
+		img.set_pixel(1, top + 1, SHELL)
+		img.set_pixel(2, top + 1, SAND)
+		# grain streaks
+		for x in T:
+			var h := _hash(x, plank, 21)
+			if h % 7 == 0:
+				img.set_pixel(x, top + 1, RUST)
+				img.set_pixel(x, top + 2, RUST)
+			elif h % 11 == 0:
+				img.set_pixel(x, top + 3, RUST)
+		# nails at both plank ends
+		var nail := ALLOY if _hash(plank, 7, 22) % 2 == 0 else IRON
+		img.set_pixel(2, top + 2, nail)
+		img.set_pixel(13, top + 2, nail)
+	return img
+
+
+## Pier deck edge, south side: deck top, lit lip, then the dark plank face
+## with vertical grain and nail heads — gives the pier a front in 2.5D.
+func _tile_pier_edge_bottom() -> Image:
+	var img := _fill(DUNE)
+	# deck top: one plank
+	for y in range(1, 4):
+		for x in T:
+			img.set_pixel(x, y, SAND)
+	for x in T:
+		img.set_pixel(x, 0, RUST)
+	img.set_pixel(0, 1, SHELL)
+	img.set_pixel(1, 1, SHELL)
+	for x in T:
+		if _hash(x, 31, 23) % 7 == 0:
+			img.set_pixel(x, 2, RUST)
+	img.set_pixel(2, 2, ALLOY)
+	img.set_pixel(13, 2, ALLOY)
+	# lit lip then shadow line
+	for x in T:
+		img.set_pixel(x, 4, SHELL)
+		img.set_pixel(x, 5, RUST)
+	# plank face (darker), vertical grain + nails
+	for y in range(6, 16):
+		for x in T:
+			if _hash(x, y, 24) % 5 == 0:
+				img.set_pixel(x, y, RUST)
+			elif _hash(x, y, 25) % 13 == 0:
+				img.set_pixel(x, y, IRON)
+	for x in T:
+		img.set_pixel(x, 15, RUST)
+	img.set_pixel(3, 9, ALLOY)
+	img.set_pixel(9, 9, ALLOY)
+	img.set_pixel(12, 13, ALLOY)
+	return img
+
+
+## Pier deck edge, east side: deck top, lit lip, then the dark plank face
+## with horizontal grain streaks and nail heads.
+func _tile_pier_edge_right() -> Image:
+	var img := _fill(DUNE)
+	# deck top: one plank
+	for x in range(1, 4):
+		for y in T:
+			img.set_pixel(x, y, SAND)
+	for y in T:
+		img.set_pixel(0, y, RUST)
+	img.set_pixel(1, 0, SHELL)
+	img.set_pixel(1, 1, SHELL)
+	for y in T:
+		if _hash(y, 31, 23) % 7 == 0:
+			img.set_pixel(2, y, RUST)
+	img.set_pixel(2, 2, ALLOY)
+	img.set_pixel(2, 13, ALLOY)
+	# lit lip then shadow line
+	for y in T:
+		img.set_pixel(4, y, SHELL)
+		img.set_pixel(5, y, RUST)
+	# plank face (darker), horizontal grain + nails
+	for y in T:
+		for x in range(6, 16):
+			if _hash(x, y, 24) % 5 == 0:
+				img.set_pixel(x, y, RUST)
+			elif _hash(x, y, 25) % 13 == 0:
+				img.set_pixel(x, y, IRON)
+	for y in T:
+		img.set_pixel(15, y, RUST)
+	img.set_pixel(9, 3, ALLOY)
+	img.set_pixel(9, 9, ALLOY)
+	img.set_pixel(13, 12, ALLOY)
 	return img
 
 
@@ -806,28 +913,175 @@ func _tile_mud() -> Image:
 		for x in T:
 			var h := _hash(x, y, 23)
 			if h % 7 == 0:
-				img.set_pixel(x, y, PINE)
+				img.set_pixel(x, y, PINE)        # dark soil shadow
 			elif h % 13 == 0:
-				img.set_pixel(x, y, MEADOW)
+				img.set_pixel(x, y, MEADOW)      # lighter meadow patch
 			elif h % 29 == 0:
-				img.set_pixel(x, y, DUNE)
+				img.set_pixel(x, y, DUNE)        # mud
+			elif h % 31 == 0:
+				img.set_pixel(x, y, SNOW)        # salt crystal
+			elif h % 37 == 0:
+				img.set_pixel(x, y, CHALK)       # salt glint
+	# A couple of small wet pools give the ground a marshy sheen.
+	img.set_pixel(3, 5, TIDE)
+	img.set_pixel(4, 5, LAGOON)
+	img.set_pixel(11, 11, TIDE)
+	img.set_pixel(12, 11, LAGOON)
 	return img
 
 
 func _tile_reed() -> Image:
 	var img := _fill(MEADOW)
-	for x in range(1, T, 3):
-		var tip := 2 + (x % 4)
-		img.set_pixel(x, tip, SPROUT)
-		img.set_pixel(x, tip + 1, SPROUT)
-		img.set_pixel(x, tip + 2, MOSS)
-		img.set_pixel(x, tip + 3, MOSS)
+	# Marshy ground texture first, then the reeds on top so they stay crisp.
 	for y in T:
 		for x in T:
-			if _hash(x, y, 24) % 5 == 0 and y >= 10:
+			var h := _hash(x, y, 24)
+			if h % 5 == 0 and y >= 11:
 				img.set_pixel(x, y, PINE)
-			elif _hash(x, y, 25) % 23 == 0:
-				img.set_pixel(x, y, DUNE)
+			elif h % 23 == 0 and y >= 12:
+				img.set_pixel(x, y, SNOW)        # salt fleck
+			elif h % 29 == 0:
+				img.set_pixel(x, y, DUNE)        # mud
+	# Slender reeds topped with cattail heads.
+	for x in [2, 5, 8, 11, 14]:
+		var top: int = 2 + (x % 4)
+		img.set_pixel(x, top, DUNE)
+		img.set_pixel(x, top + 1, RUST)
+		for y in range(top + 2, 15):
+			img.set_pixel(x, y, SPROUT if y == top + 2 else (MOSS if y % 2 == 0 else PINE))
+	return img
+
+
+# ---------------------------------------------------------------------------
+# Saltgrass Marsh — foreground vegetation (row 1, ids 8-15).
+# All transparent where blank (Color.TRANSPARENT) so they composite over the
+# base grid; palette-exact; 16x16. These are decoration only.
+# ---------------------------------------------------------------------------
+
+## Fully transparent cell — the marsh's "no decoration" foreground id (8).
+func _veg_empty() -> Image:
+	var img := Image.create(T, T, false, Image.FORMAT_RGBA8)
+	img.fill(Color.TRANSPARENT)
+	return img
+
+
+func _veg_tree() -> Image:
+	var img := _veg_empty()
+	_rect(img, 3, 1, 12, 9, PINE)                # rounded canopy
+	_px(img, 3, 1, Color.TRANSPARENT)
+	_px(img, 12, 1, Color.TRANSPARENT)
+	_px(img, 3, 9, Color.TRANSPARENT)
+	_px(img, 12, 9, Color.TRANSPARENT)
+	_rect(img, 4, 2, 11, 8, MOSS)
+	_px(img, 5, 3, MEADOW)
+	_px(img, 6, 3, MEADOW)
+	_px(img, 6, 4, SPROUT)
+	_px(img, 7, 4, SPROUT)
+	_rect(img, 7, 9, 8, 14, RUST)                # trunk
+	_px(img, 7, 11, IRON)
+	_px(img, 7, 13, IRON)
+	_px(img, 6, 14, PINE)                        # base shadow
+	_px(img, 9, 14, PINE)
+	return img
+
+
+func _veg_bush() -> Image:
+	var img := _veg_empty()
+	_rect(img, 3, 8, 12, 14, PINE)
+	_px(img, 3, 8, Color.TRANSPARENT)
+	_px(img, 12, 8, Color.TRANSPARENT)
+	_rect(img, 4, 9, 11, 13, MOSS)
+	_px(img, 5, 10, MEADOW)
+	_px(img, 6, 10, MEADOW)
+	_px(img, 7, 9, MEADOW)
+	_px(img, 6, 11, SPROUT)
+	_px(img, 8, 11, SPROUT)
+	_px(img, 5, 12, FIRE)                        # berries
+	_px(img, 9, 12, FIRE)
+	return img
+
+
+func _veg_reeds() -> Image:
+	var img := _veg_empty()
+	for x in [3, 6, 9, 12]:
+		var top: int = 2 + (x % 4)
+		_px(img, x, top, SPROUT)                 # seed head
+		_px(img, x, top + 1, MEADOW)
+		_px(img, x, top + 2, MOSS)
+		for y in range(top + 3, 15):
+			_px(img, x, y, MOSS if y % 2 == 0 else PINE)
+	_rect(img, 2, 14, 13, 15, PINE)             # base clump
+	_px(img, 2, 15, Color.TRANSPARENT)
+	_px(img, 13, 15, Color.TRANSPARENT)
+	_px(img, 3, 14, MOSS)
+	_px(img, 10, 14, MOSS)
+	return img
+
+
+func _veg_shrub() -> Image:
+	var img := _veg_empty()
+	for bx in [2, 4, 6, 8, 10, 12, 14]:
+		var h: int = 5 + ((bx as int) + _hash(bx, 3, 70)) % 4
+		for dy in range(h):
+			var y := 15 - dy
+			var c := MOSS
+			if dy >= h - 2:
+				c = MEADOW
+			if dy == h - 1:
+				c = SPROUT                        # light tip
+			_px(img, bx, y, c)
+	_px(img, 3, 15, PINE)
+	_px(img, 13, 15, PINE)
+	return img
+
+
+func _veg_rock() -> Image:
+	var img := _veg_empty()
+	_rect(img, 3, 8, 12, 13, SLATE)
+	_px(img, 3, 8, Color.TRANSPARENT)
+	_px(img, 12, 8, Color.TRANSPARENT)
+	_px(img, 3, 13, Color.TRANSPARENT)
+	_px(img, 12, 13, Color.TRANSPARENT)
+	_rect(img, 4, 9, 11, 12, CONCRETE)
+	_px(img, 5, 9, MIST)
+	_px(img, 6, 9, MIST)
+	_px(img, 7, 9, SNOW)
+	_px(img, 8, 10, MOSS)                        # moss on the rock
+	_px(img, 9, 11, MOSS)
+	return img
+
+
+func _veg_driftwood() -> Image:
+	var img := _veg_empty()
+	_rect(img, 1, 11, 14, 12, DUNE)              # fallen branch
+	_px(img, 1, 11, Color.TRANSPARENT)
+	_px(img, 14, 12, Color.TRANSPARENT)
+	_px(img, 2, 11, SHELL)
+	_px(img, 3, 11, SHELL)
+	_px(img, 6, 12, RUST)
+	_px(img, 9, 12, RUST)
+	_px(img, 12, 12, RUST)
+	_px(img, 11, 10, DUNE)                       # broken stub
+	_px(img, 12, 10, DUNE)
+	_px(img, 12, 9, PINE)                        # sprout
+	return img
+
+
+func _veg_flower() -> Image:
+	var img := _veg_empty()
+	_px(img, 6, 12, MOSS)                        # stems
+	_px(img, 6, 13, PINE)
+	_px(img, 9, 11, MOSS)
+	_px(img, 9, 12, PINE)
+	_px(img, 5, 9, GHOST)                        # purple bloom
+	_px(img, 6, 9, GHOST)
+	_px(img, 7, 9, GHOST)
+	_px(img, 6, 8, FIRE)
+	_px(img, 6, 10, FIRE)
+	_px(img, 8, 8, SPARK)                        # yellow bloom
+	_px(img, 9, 8, SPARK)
+	_px(img, 10, 8, SPARK)
+	_px(img, 9, 9, SPARK)
 	return img
 
 
@@ -892,57 +1146,76 @@ func _tile_wisp() -> Image:
 
 # ---------- characters ----------
 
-## 4x2 atlas of 16x16 frames, 8 directions, 2px ink outline per STYLE.md.
-func _make_char(shirt: Color, hair: Color) -> Image:
-	var img := Image.create(4 * T, 2 * T, false, Image.FORMAT_RGBA8)
+## 4x2 atlas of 16x32 frames, 8 directions. A tall FireRed-style figure with a
+## distinct per-character outfit (shirt / hair / pants / optional cap), a thin
+## ink silhouette so it reads against any terrain.
+func _make_char(shirt: Color, hair: Color, pants: Color, hat: Color, hat_on: bool) -> Image:
+	var FH := 32  # frame height (width stays T = 16)
+	var img := Image.create(4 * T, 2 * FH, false, Image.FORMAT_RGBA8)
 	var dir_order := [
 		"down", "down-right", "right", "up-right",
 		"up", "up-left", "left", "down-left",
 	]
 	for i in dir_order.size():
 		var fx := (i % 4) * T
-		var fy := (i / 4) * T
-		_paint_frame(img, fx, fy, dir_order[i], shirt, hair)
+		var fy := (i / 4) * FH
+		_paint_frame(img, fx, fy, dir_order[i], shirt, hair, pants, hat, hat_on)
 	return img
 
 
-func _paint_frame(img: Image, ox: int, oy: int, dir: String, shirt: Color, hair: Color) -> void:
-	# 2px ink outline box, then inner shape (top-left lighting: highlight
-	# edge stays top/left by using SHELL face + light shirt base).
-	_rect(img, ox + 3, oy + 1, ox + 12, oy + 14, INK)
-	# Hair (top 2 rows of the head).
-	_rect(img, ox + 4, oy + 2, ox + 11, oy + 3, hair)
-	# Face.
-	_rect(img, ox + 4, oy + 4, ox + 11, oy + 6, SHELL)
-	# Torso.
-	_rect(img, ox + 4, oy + 7, ox + 11, oy + 11, shirt)
-	# Legs.
-	_rect(img, ox + 5, oy + 12, ox + 6, oy + 13, IRON)
-	_rect(img, ox + 9, oy + 12, ox + 10, oy + 13, IRON)
+func _paint_frame(
+	img: Image, ox: int, oy: int, dir: String,
+	shirt: Color, hair: Color, pants: Color, hat: Color, hat_on: bool
+) -> void:
+	var face_top := 4 if hat_on else 5   # rows of the head the face occupies
+	var eye_y := 6 if hat_on else 7
+	# --- Head ---
+	if hat_on:
+		_rect(img, ox + 4, oy, ox + 11, oy + 2, hat)     # cap crown
+		_rect(img, ox + 3, oy + 3, ox + 12, oy + 3, hat)  # cap brim
+		_rect(img, ox + 4, oy + face_top, ox + 11, oy + 9, SHELL)
+	else:
+		_rect(img, ox + 4, oy, ox + 11, oy + face_top - 1, hair)  # hair
+		_rect(img, ox + 4, oy + face_top, ox + 11, oy + 9, SHELL) # face
+	# Ink silhouette around the head (defines it against the background).
+	_rect(img, ox + 3, oy, ox + 3, oy + 9, INK)
+	_rect(img, ox + 12, oy, ox + 12, oy + 9, INK)
+	_rect(img, ox + 3, oy + 10, ox + 12, oy + 10, INK)  # neck / collar line
+	# --- Torso (shirt: arms + body) ---
+	_rect(img, ox + 3, oy + 11, ox + 12, oy + 19, shirt)
+	# Belt.
+	_rect(img, ox + 4, oy + 20, ox + 11, oy + 20, IRON)
+	# --- Legs (pants) ---
+	_rect(img, ox + 5, oy + 21, ox + 6, oy + 29, pants)
+	_rect(img, ox + 9, oy + 21, ox + 10, oy + 29, pants)
+	# --- Shoes ---
+	_rect(img, ox + 4, oy + 30, ox + 6, oy + 31, STEEL)
+	_rect(img, ox + 9, oy + 30, ox + 11, oy + 31, STEEL)
+	# --- Eyes / back-of-head by direction ---
 	match dir:
 		"down":
-			_px(img, ox + 5, oy + 5, INK)
-			_px(img, ox + 10, oy + 5, INK)
+			_px(img, ox + 6, oy + eye_y, INK)
+			_px(img, ox + 9, oy + eye_y, INK)
 		"down-right":
-			_px(img, ox + 8, oy + 5, INK)
-			_px(img, ox + 10, oy + 5, INK)
+			_px(img, ox + 8, oy + eye_y, INK)
+			_px(img, ox + 10, oy + eye_y, INK)
 		"right":
-			_px(img, ox + 9, oy + 5, INK)
-			_px(img, ox + 10, oy + 5, INK)
+			_px(img, ox + 9, oy + eye_y, INK)
+			_px(img, ox + 10, oy + eye_y, INK)
 		"up":
-			_rect(img, ox + 4, oy + 4, ox + 11, oy + 6, hair) # back of head
+			_rect(img, ox + 4, oy + face_top, ox + 11, oy + 9, hair)
 		"up-right":
-			_rect(img, ox + 4, oy + 4, ox + 11, oy + 6, hair)
-			_px(img, ox + 10, oy + 5, INK)
+			_rect(img, ox + 4, oy + face_top, ox + 11, oy + 9, hair)
+			_px(img, ox + 10, oy + eye_y, INK)
 		"up-left":
-			_rect(img, ox + 4, oy + 4, ox + 11, oy + 6, hair)
-			_px(img, ox + 5, oy + 5, INK)
+			_rect(img, ox + 4, oy + face_top, ox + 11, oy + 9, hair)
+			_px(img, ox + 5, oy + eye_y, INK)
 		"left":
-			_px(img, ox + 5, oy + 5, INK)
-			_px(img, ox + 6, oy + 5, INK)
+			_px(img, ox + 5, oy + eye_y, INK)
+			_px(img, ox + 6, oy + eye_y, INK)
 		"down-left":
-			_px(img, ox + 5, oy + 5, INK)
-			_px(img, ox + 7, oy + 5, INK)
+			_px(img, ox + 5, oy + eye_y, INK)
+			_px(img, ox + 7, oy + eye_y, INK)
 
 
 # ---------- helpers ----------

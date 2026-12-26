@@ -860,8 +860,8 @@
 	"portals": [
 		{
 			"dest_tile": [
-				4,
-				23
+				22,
+				12
 			],
 			"dest_zone": "seawall_route",
 			"tile": [

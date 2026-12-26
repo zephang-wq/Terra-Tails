@@ -827,8 +827,8 @@
 	"npcs": [
 		{
 			"dialogue": [
-				"I watch the tideline here all day. Don't worry — the grassy patches are the only spots creatures hide.",
-				"Step into the tall grass and you'll meet one. If you lose, you'll wake up back in Portmery with your creatures healed."
+				"I watch the tideline here all day. Don't worry — the deep sand is the only spot creatures hide.",
+				"Step into the deep sand and you'll meet one. If you lose, you'll wake up back in Portmery with your creatures healed."
 			],
 			"speaker": "Mara",
 			"sprite": "res://assets/chars/npc_mara.png",

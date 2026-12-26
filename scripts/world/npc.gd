@@ -1,6 +1,6 @@
 ## Npc — a static overworld character with a fixed dialogue set.
 ##
-## Character sprites are a 4x2 grid of 16x16 frames
+## Character sprites are a 4x2 grid of 16x32 frames
 ## (down, down-right, right, up-right / up, up-left, left, down-left;
 ## frame i at cell (i%4, i/4)). NPCs always face down (frame 0).
 ## The owning Zone positions the Npc from its tile + the zone's tile size.
@@ -37,8 +37,10 @@ func _ready() -> void:
 	if not path.is_empty() and ResourceLoader.exists(path):
 		sp.texture = load(path)
 		sp.region_enabled = true
-		sp.region_rect = Rect2(0, 0, 16, 16)
+		sp.region_rect = Rect2(0, 0, 16, 32)  # frame 0: down, 16x32
 	else:
 		push_error("Npc '%s': missing sprite '%s'" % [speaker, path])
 	sp.centered = true
+	sp.offset = Vector2(0, -8)  # feet at tile bottom (FireRed look)
+	sp.z_index = Zone.CHARACTER_Z_INDEX  # reads on top of background props
 	add_child(sp)

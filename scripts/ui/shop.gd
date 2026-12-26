@@ -138,14 +138,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or k.echo:
 		return
+	var handled := false
 	if k.keycode in NAV_UP_KEYS:
 		_move(-1)
+		handled = true
 	elif k.keycode in NAV_DOWN_KEYS:
 		_move(1)
+		handled = true
 	elif k.keycode in BUY_KEYS:
 		_buy()
+		handled = true
 	elif k.keycode in CLOSE_KEYS:
 		close()
+		handled = true
+	if handled:
+		# The key is ours while the shop is open: stop it propagating so
+		# Main's face+press interact can't retrigger in the same frame
+		# (closing on E/Q must not immediately reopen the shop or start a
+		# dialogue).
+		get_viewport().set_input_as_handled()
 
 
 func _move(delta: int) -> void:

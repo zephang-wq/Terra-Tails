@@ -108,6 +108,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if k.keycode in ADVANCE_KEYS:
 		_advance()
+		# The key is ours while the panel is open: stop it propagating so
+		# Main's face+press interact can't retrigger in the same frame
+		# (closing on the last line must not immediately reopen dialogue).
+		get_viewport().set_input_as_handled()
 
 
 func _advance() -> void:

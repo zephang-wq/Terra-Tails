@@ -14,16 +14,34 @@ region: city, seawall, marsh, foundry, quarry, stadium). All art reads as
 ## 1. Grid & scale
 
 - **Base tile:** 16×16 px. All overworld tiles are 16×16.
-- **Rendering zoom:** 2× (a 16×16 tile occupies 32×32 screen pixels) at the
-  1280×720 design resolution.
+- **Rendering zoom:** 3× (a 16×16 tile occupies 48×48 screen pixels) at the
+  1280×720 design resolution. Integer zoom keeps 16px tiles crisp under
+  nearest-neighbour scaling.
 - **Battle sprites:** 64×64 px (a 4×4 grid of base tiles), drawn to sit on a
   flat ground line in the lower third of the frame.
-- **NPC/player overworld sprites:** 16×16 (one base tile), drawn upright.
+- **Overworld characters (player + NPCs):** 16×32 px (one tile wide, two
+  tiles tall), drawn upright and bottom-anchored on the tile they stand on.
+  Each sheet is a 4×2 grid of 8 facing frames (one pose per direction).
 - **Alignment rule:** anything that must line up (tile edges, character
   feet, battle ground line) snaps to a **multiple of 16 px** in the source
   asset. Internal detail may use any pixel.
 - **Safe margin:** battle sprites keep at least 4 px of transparent margin
   around the artwork so attack animations don't clip.
+- **2.5D layering (z-index):** the overworld is layered FireRed-style.
+  `z_index` is per-CanvasItem in Godot 4 and set explicitly on each node
+  (lowest drawn first):
+  - `0` — ground tiles + portal markers
+  - `1` — background props (tall trees, houses, fences), drawn *behind* the
+    character so their canopy/roof overlaps the tile row above
+  - `5` — the player and NPCs, reading on top of background props
+  - `10` — an optional foreground layer (e.g. tall grass) that overdraws the
+    character
+- **Props:** overworld objects are Sprite2D children (not TileMapLayer cells),
+  bottom-anchored on the base tile they sit on, sized to their source sprite.
+  Each prop also marks its base-row tile(s) solid via `solid_pos`, so the
+  character collides with the footprint instead of walking through it; a
+  prop's `"solid_w"` (clamped to `[1, width]`) sets how many base-row tiles
+  are blocked.
 
 ## 2. Palette
 
@@ -123,11 +141,23 @@ only where a gradient would be jarring).
 
 ## 6. Animation
 
-- **Overworld:** 2 frames per direction (walk), 16×16.
-- **Battle:** idle ×2, attack ×2, hurt ×1, faint ×1 — 64×64 frames.
-- Water and tall grass: 2-frame loop (tile animation).
-- Frame timing: 8 ticks per frame at 60 fps (i.e. 7.5 fps walk cycle) is the
-  default; battle idle is 12 ticks per frame.
+- **Overworld:** 8 facing frames per character (a 4×2 grid), 16×32 each. The
+  "walk" is position movement (4 tiles/s, 8 tiles/s while SHIFT is held); the
+  facing frame swaps to match the last direction moved.
+- **Battle:** idle ×2, attack ×2, hurt ×1, faint ×1 — 64×64 frames; battle
+  animations run on their own per-action timing.
+- Water, sand and tall grass: 2-frame loop (tile animation).
+- **Tile-animation cadence:** each frame holds for `ANIM_TICKS_PER_FRAME`
+  ticks (currently **40**) on the 60 Hz clock (`ANIM_FPS`) — ~0.67 s per
+  frame, so a full 2-frame wave takes ~1.3 s. This is a gentle sway, not the
+  old fast flicker.
+- **Ripple:** tiles no longer flip in unison. Each tile's loop is
+  phase-shifted by `((tx + ty) * ANIM_RIPPLE_STEP)` ticks (currently **4**
+  per diagonal tile), so a 10-tile-wide diagonal band of the second frame
+  sweeps across the zone at 15 tiles/s (FireRed-style shimmer). Pure integer
+  math — no RNG, no shaders — so it is deterministic and mobile-cheap.
+  `ANIM_TICKS_PER_FRAME` sets the wave speed, `ANIM_RIPPLE_STEP` the sweep
+  width; the portal pulse runs on a separate timer and is unaffected.
 
 ## 7. UI language (Black-style)
 
@@ -138,7 +168,8 @@ only where a gradient would be jarring).
   type mapping above.
 - Bottom-anchored dialogue/action panels; buttons are flat rectangles with
   a 2-px border that brightens one palette step on hover/select.
-- Touch targets ≥ 44×44 screen px (2×) for the Android build.
+- Touch targets ≥ 44×44 screen px for the Android build (a comfortable finger
+  target, independent of the 3× render zoom).
 
 ## 8. Pipeline
 

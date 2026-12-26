@@ -14,8 +14,10 @@ extends GutTest
 ##   - BattleLayer.start() and backdrop_path BEFORE add_child; the UI
 ##     root Control is bl.get_child(0).
 ##   - Animation is stepped deterministically via zone.advance_animation();
-##     the internal Timer ticks every 8/60 s, so it cannot fire within the
-##     one awaited frame below.
+##     the internal Timer is a 60 Hz tick clock (1 / ANIM_FPS per tick), so it
+##     is stopped before any manual stepping to keep it from racing the
+##     asserts (a few stray ticks are harmless: every assertion below is
+##     period-relative, not tick-absolute).
 
 const SHEET_PATH := "user://art_rt_sheet.png"
 const BACKDROP_PATH := "user://art_rt_backdrop.png"
@@ -136,6 +138,37 @@ func test_row_major_render_maps_grid_ids_to_sheet_cells() -> void:
 
 
 # ---------------------------------------------------------------------------
+# NPC placement — NPC nodes must render at their tile's center, scaled by
+# tile_size (same convention as the player). Regression: the old formula
+# treated tile coords as raw pixels, so every NPC clustered at the zone's
+# top-left corner and was invisible in-game while interaction (data-level)
+# still worked.
+# ---------------------------------------------------------------------------
+
+func test_npc_nodes_render_at_their_tile_center() -> void:
+	var npc_tiles := [Vector2i(3, 1), Vector2i(0, 0)]
+	var npcs: Array[Dictionary] = []
+	for t in npc_tiles:
+		npcs.append({
+			"speaker": "Ada",
+			"sprite": "res://assets/chars/npc_mara.png",
+			"tile": [t.x, t.y],
+			"dialogue": ["hi"],
+		})
+	var z := Zone.new()
+	z.setup("npc_pos", _zone_data([
+		[0, 8, 16, 31],
+		[31, 16, 8, 0],
+	], {"npcs": npcs}))
+	add_child_autofree(z)
+	await get_tree().process_frame  # NPCs are positioned in _ready
+	for i in z.npcs.size():
+		var expected := (Vector2(npc_tiles[i]) + Vector2(0.5, 0.5)) * 16.0
+		assert_eq((z.npcs[i] as Node2D).position, expected,
+			"NPC %d at tile %s must sit at the tile center scaled by tile_size" % [i, str(npc_tiles[i])])
+
+
+# ---------------------------------------------------------------------------
 # Foreground — a second TileMapLayer above NPCs/player, only when keyed
 # ---------------------------------------------------------------------------
 
@@ -165,7 +198,9 @@ func test_foreground_absent_keeps_single_layer() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Animated tiles — frame 2 is the cell 8 below (id + 8), stepped by hand
+# Animated tiles — frame 2 is the cell 8 below (id + 8), stepped by hand.
+# The clock is a 60 Hz tick counter; each tile holds a frame for
+# ANIM_TICKS_PER_FRAME ticks, so half a period is what flips one tile.
 # ---------------------------------------------------------------------------
 
 func test_animated_tiles_flip_between_cell_and_cell_plus_8() -> void:
@@ -180,7 +215,7 @@ func test_animated_tiles_flip_between_cell_and_cell_plus_8() -> void:
 	var timer := z._anim_timer
 	assert_not_null(timer, "an animated zone must own its tick Timer")
 	if timer != null:
-		assert_eq(timer.wait_time, 8.0 / 60.0, "the Timer must tick every 8 frames at 60 fps")
+		assert_eq(timer.wait_time, 1.0 / Zone.ANIM_FPS, "the Timer must be a 60 Hz tick clock (1 tick per ANIM_FPS frame)")
 		# Godot consumes Timer.autostart when it fires (the 4.8 source resets
 		# the flag to false right after start()), so the running state is the
 		# contract, not the flag.
@@ -189,14 +224,51 @@ func test_animated_tiles_flip_between_cell_and_cell_plus_8() -> void:
 	var frame_a := layer.get_cell_atlas_coords(Vector2i.ZERO)
 	assert_true(frame_a == Vector2i(0, 2) or frame_a == Vector2i(0, 3),
 		"the animated cell must sit on one of the two frame cells, got %s" % frame_a)
-	z.advance_animation()
+	z.advance_animation(Zone.ANIM_TICKS_PER_FRAME)
 	var frame_b := layer.get_cell_atlas_coords(Vector2i.ZERO)
-	assert_true(frame_b != frame_a, "advance_animation() must flip to the other frame")
+	assert_true(frame_b != frame_a, "half a period (ANIM_TICKS_PER_FRAME ticks) must flip the tile to the other frame")
 	assert_true(frame_b == Vector2i(0, 2) or frame_b == Vector2i(0, 3),
 		"after the flip the cell must still be a valid frame cell, got %s" % frame_b)
-	z.advance_animation()
+	z.advance_animation(Zone.ANIM_TICKS_PER_FRAME)
 	var frame_c := layer.get_cell_atlas_coords(Vector2i.ZERO)
-	assert_eq(frame_c, frame_a, "a second advance must flip back to the starting frame")
+	assert_eq(frame_c, frame_a, "a full period must return the tile to its starting frame")
+
+
+func test_anim_frame_b_is_pure_integer_phase() -> void:
+	# No scene needed: the ripple phase is a static, deterministic function.
+	assert_false(Zone.anim_frame_b(0, 0, 0), "tile (0,0) at tick 0 is on frame A")
+	assert_true(Zone.anim_frame_b(0, 0, 40), "tile (0,0) at tick 40 is on frame B")
+	assert_true(Zone.anim_frame_b(0, 0, 79), "tile (0,0) holds frame B until the period wraps")
+	assert_false(Zone.anim_frame_b(0, 0, 80), "the phase wraps: tick 80 is tick 0 again")
+	assert_true(Zone.anim_frame_b(10, 0, 0), "tile (10,0) sits half a period out of phase with (0,0)")
+	assert_false(Zone.anim_frame_b(10, 0, 40), "... and is back in phase at tick 40")
+
+
+func test_ripple_phases_tiles_by_grid_position() -> void:
+	# 11 animated tiles in a row: tile (0,0) has phase offset 0, tile (10,0)
+	# has offset 10 * ANIM_RIPPLE_STEP = 40 — exactly half a period — so the
+	# two must show different frames at the very same tick (the diagonal
+	# shimmer that replaces the old unison flip).
+	var row: Array = []
+	for i in 11:
+		row.append(16)
+	var z := Zone.new()
+	z.setup("art_rt_ripple", _zone_data([row], {"animated": [16]}))
+	add_child_autofree(z)
+	await get_tree().process_frame
+	var layer := z._base_layer
+	assert_not_null(layer, "the base TileMapLayer must be built")
+	if layer == null:
+		return
+	if z._anim_timer != null:
+		z._anim_timer.stop()
+	var a := layer.get_cell_atlas_coords(Vector2i(0, 0))
+	var b := layer.get_cell_atlas_coords(Vector2i(10, 0))
+	assert_true(a != b,
+		"tiles half a phase-period apart must show different frames at the same tick (got %s vs %s)" % [a, b])
+	z.advance_animation(2 * Zone.ANIM_TICKS_PER_FRAME)
+	assert_eq(layer.get_cell_atlas_coords(Vector2i(0, 0)), a, "tile (0,0) must return to its starting frame after a full period")
+	assert_eq(layer.get_cell_atlas_coords(Vector2i(10, 0)), b, "tile (10,0) must return to its starting frame after a full period")
 
 
 # ---------------------------------------------------------------------------

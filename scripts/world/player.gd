@@ -16,11 +16,18 @@ signal stepped(tile: Vector2i)
 const WALK_SPEED := 4.0
 const RUN_SPEED := 8.0
 const SPRITE_PATH := "res://assets/chars/player.png"
-const FRAME := 16  # sprite frames are 16x16 in a 4x2 grid
+const FRAME_W := 16  # sprite frames are 16 wide x 32 tall, 4x2 grid
+const FRAME_H := 32
+## Overworld camera zoom. An integer keeps 16px tiles crisp under nearest-
+## neighbour filtering; 3 is the smallest integer whose scaled zone
+## (512x384 -> 1536x1152) covers the 1280x720 viewport in both axes, so the
+## map always fills the screen and the camera follows the player + clamps.
+const CAMERA_ZOOM := 3.0
 
 var zone: Zone
 var facing := Vector2i(0, 1)
 var enabled := false
+var camera: Camera2D  # follows the player; clamped to the zone in main.gd
 
 var _sprite: Sprite2D
 var _moving := false
@@ -41,9 +48,25 @@ func _ready() -> void:
 	if ResourceLoader.exists(SPRITE_PATH):
 		_sprite.texture = load(SPRITE_PATH)
 		_sprite.region_enabled = true
-	_sprite.region_rect = Rect2(0, 0, FRAME, FRAME)
+	_sprite.region_rect = Rect2(0, 0, FRAME_W, FRAME_H)
 	_sprite.centered = true
+	# FireRed-style anchoring: a 16x32 sprite centred on the tile would
+	# straddle it; offset up 8px so the feet sit at the tile's bottom edge
+	# and the body overlaps the tile behind (depth reads top-to-bottom).
+	_sprite.offset = Vector2(0, -8)
+	_sprite.z_index = Zone.CHARACTER_Z_INDEX  # reads on top of background props
 	add_child(_sprite)
+
+	# Overworld camera. Child of the player so it follows the avatar
+	# (anchor DRAG = default). Zoom is an integer so 16px tiles stay crisp
+	# under nearest-neighbour; limits are set per-zone by main.gd so the map
+	# fills the whole 1280x720 window and the camera clamps at the edges.
+	camera = Camera2D.new()
+	camera.zoom = Vector2(CAMERA_ZOOM, CAMERA_ZOOM)
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 6.0
+	camera.make_current()
+	add_child(camera)
 
 
 ## The tile the player currently stands on (or last arrived at).
@@ -165,7 +188,7 @@ func _set_frame() -> void:
 		f = 6
 	elif facing == Vector2i(-1, 1):
 		f = 7
-	_sprite.region_rect = Rect2((f % 4) * FRAME, (f / 4) * FRAME, FRAME, FRAME)
+	_sprite.region_rect = Rect2((f % 4) * FRAME_W, (f / 4) * FRAME_H, FRAME_W, FRAME_H)
 
 
 func _center(t: Vector2i) -> Vector2:

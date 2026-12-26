@@ -860,7 +860,7 @@
 	"portals": [
 		{
 			"dest_tile": [
-				4,
+				28,
 				12
 			],
 			"dest_zone": "saltgrass_marsh",
@@ -881,6 +881,152 @@
 			"tile": [
 				30,
 				12
+			]
+		}
+	],
+	"props": [
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				1,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				5,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				9,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				13,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				17,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				21,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				25,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				29,
+				2
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				0,
+				4
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				0,
+				8
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				0,
+				16
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				0,
+				20
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				31,
+				4
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				31,
+				8
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				31,
+				16
+			]
+		},
+		{
+			"center": true,
+			"solid_w": 1,
+			"sprite": "res://assets/tiles/props/tree.png",
+			"tile": [
+				31,
+				20
 			]
 		}
 	],
